@@ -1,0 +1,33 @@
+{
+  "mode": "READ_ONLY",
+  "database": "bakatkita_phase03_audit_close_20261130_test",
+  "mysql_version": "8.4.3",
+  "database_name": "bakatkita_phase03_audit_close_20261130_test",
+  "ledgerRows": 10,
+  "ledgerMatchesFiles": true,
+  "latestRows": [
+    {
+      "version": "0009",
+      "name": "program_database_foundation",
+      "checksum": "76bb66216175dd4a39d6226aa60b15d3bb4384f9ed7dc6a388f54bfdcfad544c",
+      "status": "APPLIED"
+    },
+    {
+      "version": "0010",
+      "name": "program_integrity_hardening",
+      "checksum": "6dc8ec3af36a44869aae1a2cec5deefc04cf44d0c00c18d12874afcab95972bf",
+      "status": "APPLIED"
+    }
+  ],
+  "program01": [
+    {
+      "slug": "html-css-fundamentals",
+      "price_idr": 0,
+      "status": "DRAFT",
+      "version_no": 1,
+      "version_status": "DRAFT",
+      "class_status": "DRAFT"
+    }
+  ],
+  "pilotOk": true
+}

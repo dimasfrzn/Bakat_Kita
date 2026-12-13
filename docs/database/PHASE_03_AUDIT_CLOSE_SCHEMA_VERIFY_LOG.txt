@@ -1,0 +1,13 @@
+﻿READ_ONLY_SCHEMA_VERIFY host=127.0.0.1 port=3306 database=bakatkita_phase03_audit_close_20261130_test
+MySQL 8.4.3, database bakatkita_phase03_audit_close_20261130_test (read-only)
+{
+  tables: 57,
+  foreignKeys: 107,
+  compositeForeignKeys: 45,
+  uniqueKeys: 91,
+  checks: 31,
+  generatedColumns: 22,
+  triggers: 8,
+  migrationDerivedColumnDefinitions: 447
+}
+Schema matches its executable contract.

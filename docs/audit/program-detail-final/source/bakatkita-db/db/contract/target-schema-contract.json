@@ -1,0 +1,120 @@
+{
+  "contract_version": 1,
+  "schema_scope": {
+    "mode": "planned_target",
+    "status": "DESIGNED_WITH_OPEN_ITEMS",
+    "mysql_required": "8.4.3",
+    "description": "Target catalog and owner decisions only. This file is not evidence of an installed schema and is never selected by the legacy live verifier.",
+    "legacy_contract": "schema-contract.json",
+    "target_comparison": "Pure fixture/snapshot comparison only; caller must explicitly supply metadata.",
+    "expected_engine": "InnoDB",
+    "expected_table_collation": "utf8mb4_0900_ai_ci",
+    "implementation_status": "PENDING_IMPLEMENTATION",
+    "mysql_behavior_status": "NOT_VERIFIED",
+    "canonical_catalog": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_F_ENROLLMENT_CONSTRAINT_AND_PROGRAM_DOMAIN_CATALOG.md",
+    "data_dictionary": "../../../docs/srs/phase-2-curriculum/PROGRAM_DOMAIN_PHYSICAL_DATA_DICTIONARY.md",
+    "fk_index_catalog": "../../../docs/srs/phase-2-curriculum/PROGRAM_DOMAIN_FK_AND_INDEX_CATALOG.md",
+    "catalog_complete": false,
+    "specification_status_model": {
+      "version": 1,
+      "required_target_tables": ["programs", "program_skills", "curriculum_versions", "lessons", "lesson_resources", "lesson_progress", "lesson_reflections"],
+      "required_categories": ["columns", "primary_keys", "unique_keys", "foreign_keys", "checks", "generated_columns", "indexes", "triggers", "service_invariants", "timestamp_policy"],
+      "required_global_objects": ["migration_ledger", "K-41"]
+    },
+    "required_specifications": [],
+    "specification_manifest": [
+      {"object":"table:programs","specification_status":"PROPOSED","source_decision":"PO-H01/PO-H02","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"Canonical physical Program table; complete physical definition pending.","verification_status":"NOT VERIFIED","blocker":"Exact columns, identity, keys, collation and timestamp policy remain open.","dependency":"Physical review","specification_complete":false,"review_status":"PENDING","reviewer":null},
+      {"object":"table:program_skills","specification_status":"PROPOSED","source_decision":"K-39 and PO-H semantics","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"Program-to-skill association; exact physical contract pending.","verification_status":"NOT VERIFIED","blocker":"Association key and parent candidate keys remain open.","dependency":"Physical review","specification_complete":false,"review_status":"PENDING","reviewer":null},
+      {"object":"table:curriculum_versions","specification_status":"PROPOSED","source_decision":"PO-H03/PO-H04/PO-H05; K-32","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"Version owned by Program with lifecycle and K-32 uniqueness.","verification_status":"NOT VERIFIED","blocker":"Exact columns, K-32 key design and FK contract remain open.","dependency":"Physical review; K-41 publication gate","specification_complete":false,"review_status":"PENDING","reviewer":null},
+      {"object":"table:lessons","specification_status":"BLOCKED","source_decision":"PO-H06; K-41","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"Stable Lesson identity owned by Module; K-41 criteria contract unresolved.","verification_status":"NOT VERIFIED","blocker":"Lesson content and K-41 completion criteria/evidence/validator are unresolved.","dependency":"K-41 Owner decision and technical contract","specification_complete":false,"review_status":"PENDING","reviewer":null},
+      {"object":"table:lesson_resources","specification_status":"PROPOSED","source_decision":"PO-H07","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"One owned ready File or external HTTP/HTTPS locator per resource.","verification_status":"NOT VERIFIED","blocker":"Exact column, locator constraint and File mapping remain open.","dependency":"Physical review; mapping evidence","specification_complete":false,"review_status":"PENDING","reviewer":null},
+      {"object":"table:lesson_progress","specification_status":"BLOCKED","source_decision":"PO-H09; K-14/K-15/K-41","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"Historical Enrollment/Class/Version/Module/Lesson ownership preserved.","verification_status":"NOT VERIFIED","blocker":"Status/timestamp contract and K-41 evidence integration remain unresolved.","dependency":"K-41 Owner decision and technical contract","specification_complete":false,"review_status":"PENDING","reviewer":null},
+      {"object":"table:lesson_reflections","specification_status":"PROPOSED","source_decision":"PO-H08; K-13","evidence_source":"SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md","expected_state":"One unscored plain-text reflection per Enrollment/Lesson under K-13.","verification_status":"NOT VERIFIED","blocker":"Exact physical identity/body/timestamp/FK contract remains open.","dependency":"Physical review","specification_complete":false,"review_status":"PENDING","reviewer":null}
+    ],
+    "catalog_completeness_status": "PARTIAL after Sprint 5B-J; PO-H01–PO-H10 semantics are ratified, but all seven new-table column contracts remain incomplete; parent candidate keys/indexes, K-41-dependent design, source row mappings, consumer cutover, trigger expectations, exact target migration ledger, and physical MySQL behavior remain open",
+    "sprint_5b_i_ratification_report": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_I_OWNER_DECISION_RATIFICATION_REPORT.md",
+    "sprint_5b_j_physical_schema_report": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md",
+    "sprint_5b_j_mapping_report": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_J_LEGACY_MAPPING_PREFLIGHT_REPORT.md",
+    "sprint_5b_j_consumer_report": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_J_CONSUMER_HANDOFF_GAP_REPORT.md",
+    "sprint_5b_j_freeze_report": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_J_SCHEMA_FREEZE_GATE_REPORT.md",
+    "official_decision_log": "../../../docs/srs/phase-2-curriculum/DECISION_LOG.md",
+    "sprint_5b_g_consumer_audit": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_G_CONSUMER_COMPATIBILITY_AUDIT.md",
+    "sprint_5b_g_field_closure": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_G_PROGRAM_DOMAIN_FIELD_CLOSURE.md",
+    "sprint_5b_g_fk_mapping_review": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_G_FK_INDEX_AND_MAPPING_REVIEW.md",
+    "sprint_5b_g_verifier_report": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_G_VERIFIER_COVERAGE_REPORT.md",
+    "sprint_5b_g_migration_review": "../../../docs/srs/phase-2-curriculum/SPRINT_5B_G_MIGRATION_0009_REVIEW.md"
+  },
+  "owner_decisions": {
+    "K-06": {
+      "table": "enrollments",
+      "attempt_no": { "type": "INT UNSIGNED", "nullable": false, "default": null, "check": "attempt_no > 0" },
+      "transitional_column": { "type": "INT UNSIGNED", "nullable": true, "default": null, "status": "EXPAND; legacy rows remain NULL until approved deterministic backfill" },
+      "check_constraint": { "candidate_name": "chk_enrollments_attempt_positive", "expression": "attempt_no > 0", "null_compatible_during_expand": true, "status": "DESIGNED; draft only" },
+      "unique": { "columns": ["user_id", "class_id", "attempt_no"], "candidate_name": "uq_enrollments_user_class_attempt", "status": "DESIGNED; install with retirement of legacy pair uniqueness at contract cutover to avoid redundant indexes" },
+      "preserve": ["active_user_key", "uqg_enrollments_1", "SELECT ... FOR UPDATE", "single transaction", "deterministic backfill after preflight"],
+      "allocation": "No unlocked MAX+1; overflow/insert conflict rolls back with controlled error.",
+      "K-42-separation": "project_progress.current_attempt_no and submissions.attempt_no remain BIGINT UNSIGNED."
+    },
+    "K-09": {
+      "table": "enrollments",
+      "columns": {
+        "archived_at": { "type": "DATETIME", "nullable": true, "default": null, "timezone": "UTC; explicit UTC_TIMESTAMP() per K-26" },
+        "archived_by": { "type": "BIGINT UNSIGNED", "nullable": true, "default": null, "references": ["users", ["id"]], "fk_name": "fk_enrollments_archived_by", "on_delete": "RESTRICT", "on_update": "RESTRICT", "child_index": ["archived_by"], "child_index_name": "idx_enrollments_archived_by" },
+        "archive_reason": { "type": "VARCHAR(500)", "nullable": true, "default": null, "trim_before_storage": true, "minimum_characters_after_trim": 1, "maximum_characters": 500 }
+      },
+      "check": { "candidate_name": "chk_enrollments_archive_metadata", "expression": "((status='ARCHIVED' AND archived_at IS NOT NULL AND archived_by IS NOT NULL AND archive_reason IS NOT NULL) OR (status<>'ARCHIVED' AND archived_at IS NULL AND archived_by IS NULL AND archive_reason IS NULL))", "status": "DESIGNED; withhold until legacy archive preflight and remediation" },
+      "transition": "All three columns stay nullable during EXPAND. Do not install archived_by FK or conditional CHECK until legacy rows are profiled and remediated through approved mapping.",
+      "service_rules": ["Admin and participant self-archive both require reason", "trim and reject blank/overlength", "authorization and actor identity", "status and metadata in one transaction", "preserve progress/history"],
+      "owner_decision_date": "2026-11-22"
+    },
+    "K-32": { "table": "curriculum_versions", "generated": { "name": "published_program_id", "storage": "STORED", "nullable": true, "expression": "IF(status='PUBLISHED',program_id,NULL)" }, "unique": [["published_program_id"]], "invariant": "At most one PUBLISHED CurriculumVersion per Program." },
+    "K-39": { "table": "classes", "unique": [["curriculum_version_id"]], "invariant": "At most one Class per CurriculumVersion across all statuses." },
+    "K-42": {
+      "project_progress": {
+        "current_attempt_no": { "type": "BIGINT UNSIGNED", "nullable": false, "default": 0 },
+        "max_attempts": { "source_type": "TINYINT UNSIGNED", "target_type_status": "PENDING_TECHNICAL_REVIEW", "nullable": true, "default": null, "meaning": "NULL means no business limit; numeric limits are service validated" },
+        "allocation": "Lock project_progress, increment and insert submission in one transaction; rollback on overflow or failure. Review the existing CHECK because comparison to NULL is UNKNOWN."
+      },
+      "submissions": { "attempt_no": { "type": "BIGINT UNSIGNED", "nullable": false, "default": null } },
+      "status": "DECIDED; migration delta not implemented or MySQL verified"
+    },
+    "K-41": { "status": "BLOCKED", "publication": "disabled until criteria, evidence, and tested server validator are approved; PO-H06 has decided all pilot Lessons are required with explicit requiredness, which does not close K-41" },
+    "PO-H01": { "status": "DECIDED", "semantic_policy": "Globally unique lowercase URL-safe Program slug; editable while DRAFT; immutable after publication; alias/redirect policy not approved", "physical_schema_status": "PENDING_TECHNICAL_REVIEW" },
+    "PO-H02": { "status": "DECIDED", "semantic_policy": "Required title, optional description, no separate Program publication status; public availability derives from qualifying PUBLISHED CurriculumVersion", "physical_schema_status": "PENDING_TECHNICAL_REVIEW" },
+    "PO-H03": { "status": "DECIDED", "semantic_policy": "Positive INT UNSIGNED version number unique per Program; allocate under Program-row lock in a transaction; never reuse; gaps allowed", "physical_schema_status": "PENDING_TECHNICAL_REVIEW" },
+    "PO-H04": { "status": "DECIDED", "semantic_policy": "DRAFT/PUBLISHED/ARCHIVED; Version and paired Class publish atomically; prior PUBLISHED Version archives in the same transaction; Class status remains separate and old Class is not automatically archived", "physical_schema_status": "PENDING_TECHNICAL_REVIEW", "publication_status": "BLOCKED_BY_K41" },
+    "PO-H05": { "status": "DECIDED", "semantic_policy": "Version title snapshot fixed at publication; Program title remains current catalog title; historical Enrollment uses its followed Version snapshot", "historical_values": "REQUIRE_EVIDENCE; DO_NOT_GUESS", "physical_schema_status": "PENDING_TECHNICAL_REVIEW" },
+    "PO-H06": { "status": "DECIDED", "semantic_policy": "Stable BIGINT UNSIGNED Lesson ID owned by Module; positive unique per-Module position; every pilot Lesson required with explicit requiredness; Lesson lifecycle follows Version; published changes require a new Version; K-14 ordering applies", "content_schema": "UNSPECIFIED", "physical_schema_status": "PENDING_TECHNICAL_REVIEW", "K-41": "BLOCKED" },
+    "PO-H07": { "status": "DECIDED", "semantic_policy": "LessonResource has exactly one system-managed File or valid HTTP/HTTPS URL locator; external links only, no server preview/proxy/fetch; authorization follows Lesson; locked resources hidden; verify File ownership/readiness", "legacy_mapping": "PENDING_EVIDENCE", "physical_schema_status": "PENDING_TECHNICAL_REVIEW" },
+    "PO-H08": { "status": "DECIDED", "semantic_policy": "K-13 reaffirmed: one unscored plain-text Reflection per Enrollment/Lesson, trimmed configurable 20–2000 characters, lifecycle and access as K-13, no revision table, not required for every Lesson", "physical_shape": "PENDING_TECHNICAL_REVIEW" },
+    "PO-H09": { "status": "DECIDED", "semantic_policy": "Stable BIGINT UNSIGNED ID, one LessonProgress per Enrollment/Lesson, preserve Enrollment/Class/Version/Module/Lesson ownership; server-owned status/timestamps; no is_locked, client completion claims or evidence before K-41; completed remains completed on reopen; reopen only while ACTIVE", "status_vocabulary_and_timestamp_columns": "PENDING_TECHNICAL_REVIEW", "K-41": "BLOCKED" },
+    "PO-H10": { "status": "DECIDED", "semantic_policy": "Immutable owner-approved source-ID mapping ledger; quarantine ambiguous/orphan/unproven rows; no heuristics or automatic latest-Version selection; preserve legacy data; only validated constraint-valid mappings may be considered", "row_mappings": "PENDING_SOURCE_DATA_PREFLIGHT", "migration_authorization": "NOT_AUTHORIZED" }
+  },
+  "catalog_coverage": {
+    "physical_fk_matrix": "SPRINT_5B_B1_PHYSICAL_SCHEMA_COMPLETION.md §1, reconciled by Sprint 5B-C report",
+    "parent_child_index_matrix": "SPRINT_5B_B1_PHYSICAL_SCHEMA_COMPLETION.md §2, reconciled by Sprint 5B-C report",
+    "target_entities": ["programs", "program_skills", "curriculum_versions", "classes", "modules", "lessons", "lesson_resources", "enrollments", "roadmaps", "roadmap_items", "module_progress", "material_progress", "lesson_progress", "lesson_reflections", "quizzes", "quiz_questions", "quiz_question_options", "quiz_attempts", "quiz_attempt_answers", "projects", "project_progress", "submissions", "review_assignments", "reviews", "review_scores", "certificates", "satisfaction_surveys"],
+    "column_level_gaps": ["Exact new entity field lists and physical types/nullability/defaults are incomplete", "Exact Program slug and title snapshot SQL definitions are open", "Lesson content schema is unspecified", "K-41 criteria/evidence/validator fields are blocked", "existing row backfill values and nullable legacy tuples are not profiled", "consumer handoff and deterministic row mappings are not closed"],
+    "ordinary_index_purpose_catalog": "See Sprint 5B-F catalog. Only repository-query-backed candidates are listed; cardinality and live duplicate-index metadata remain NOT VERIFIED.",
+    "new_entity_column_status": "All seven Program Domain table specifications remain partial after Sprint 5B-J. See Sprint 5B-J physical closure report and data dictionary; approved semantics are separated from proposed SQL choices; do not infer DDL from entity names.",
+    "consumer_compatibility_status": "PENDING; Enrollment, Dashboard, Roadmap/Learning and Skill Gap still use Path/Class/legacy ownership; Admin/Mentor and project/review/certificate workflows are absent in current source inventory.",
+    "mapping_status": "PENDING; Sprint 5B-J defines a static evidence-led preflight design only. No source rows were inspected, no mappings/backfill are authorized or executed.",
+    "k06_k09_physical_design": "Constraint names, ordered tuples, types, and null compatibility are captured under owner_decisions; implementation and MySQL behavior remain NOT_VERIFIED.",
+    "duplicate_index_policy": "Verifier reports identical ordered index definitions (same uniqueness, visibility, columns, and prefix lengths) under different names. Prefix overlap is catalog-review evidence, not automatically treated as an exact duplicate.",
+    "entity_physical_specification_status": {
+      "programs": { "status": "PROPOSED_WITH_BLOCKERS", "blockers": ["SQL types/lengths/collation for slug/title/description", "identity generation, timestamps, exact keys"] },
+      "program_skills": { "status": "PROPOSED_WITH_BLOCKERS", "blockers": ["association identity/key choice", "exact parent candidate key and complete column contract"] },
+      "curriculum_versions": { "status": "PROPOSED_WITH_BLOCKERS", "blockers": ["status representation/default/check", "title snapshot field definition", "exact K-32 generated physical design and parent keys"] },
+      "lessons": { "status": "BLOCKED", "blockers": ["content schema", "requiredness field representation", "K-41 criteria/evidence/validator"] },
+      "lesson_resources": { "status": "PROPOSED_WITH_BLOCKERS", "blockers": ["physical identity and URL field sizing", "exact locator CHECK/FK/index design", "legacy mappings"] },
+      "lesson_progress": { "status": "BLOCKED", "blockers": ["status vocabulary and timestamps", "exact FK candidate keys/indexes", "K-41 completion/evidence integration"] },
+      "lesson_reflections": { "status": "PROPOSED_WITH_BLOCKERS", "blockers": ["physical identity/body field/type/character enforcement", "exact FK candidate keys/indexes and timestamps"] }
+    },
+    "trigger_expectation_status": "PENDING_TECHNICAL_DESIGN; no target trigger inventory is finalized",
+    "target_migration_ledger_status": "PENDING; exact authorized migration versions/checksums and applied-ledger expectations must be specified before contract completion",
+    "verifier_status_model": "CURRENT_VERIFIER_DOES_NOT_EMIT_PER-OBJECT_MISSING_SPECIFICATION_PROPOSED_DECIDED_BLOCKED_STATES; incomplete target contract is generically NOT_VERIFIED",
+    "source_data_status": "NOT_INSPECTED; no row-level mappings, counts, duplicate/orphan checks, or File readiness checks are claimed"
+  },
+  "tables": [],
+  "verification_statuses": ["MATCHED_FIXTURE", "PENDING_IMPLEMENTATION", "NOT_VERIFIED", "MISMATCH", "BLOCKED"]
+}

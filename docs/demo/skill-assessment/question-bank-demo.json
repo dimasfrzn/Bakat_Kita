@@ -1,0 +1,3718 @@
+{
+  "title": "BakatKita Demo Skill Assessment Question Bank",
+  "audience": "DEMO_ONLY",
+  "questions": [
+    {
+      "questionId": "html-css-q01",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebuah kontrol aksi dikenali screen reader sebagai teks biasa dan tidak dapat diaktifkan dengan keyboard. Elemen HTML mana yang paling tepat untuk menggantinya?",
+      "options": [
+        {
+          "optionId": "html-css-q01-o1",
+          "text": "<button type=\"button\">"
+        },
+        {
+          "optionId": "html-css-q01-o2",
+          "text": "<div onclick=\"...\">"
+        },
+        {
+          "optionId": "html-css-q01-o3",
+          "text": "<span role=\"text\">"
+        },
+        {
+          "optionId": "html-css-q01-o4",
+          "text": "<b tabindex=\"-1\">"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q02",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Judul utama halaman perlu tampil paling menonjol dan dikenali struktur dokumen. Markup mana yang paling sesuai?",
+      "options": [
+        {
+          "optionId": "html-css-q02-o1",
+          "text": "<strong class=\"besar\">Judul</strong>"
+        },
+        {
+          "optionId": "html-css-q02-o2",
+          "text": "<h1>Judul</h1>"
+        },
+        {
+          "optionId": "html-css-q02-o3",
+          "text": "<div class=\"title\">Judul</div>"
+        },
+        {
+          "optionId": "html-css-q02-o4",
+          "text": "<p><b>Judul</b></p>"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q03",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dua kolom harus tetap berdampingan lalu membungkus pada layar sempit. Layout CSS mana yang paling sesuai?",
+      "options": [
+        {
+          "optionId": "html-css-q03-o1",
+          "text": "position: absolute untuk setiap kolom"
+        },
+        {
+          "optionId": "html-css-q03-o2",
+          "text": "float: left tanpa aturan lebar"
+        },
+        {
+          "optionId": "html-css-q03-o3",
+          "text": "display: grid dengan kolom responsif"
+        },
+        {
+          "optionId": "html-css-q03-o4",
+          "text": "white-space: nowrap pada container"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q04",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Teks putih pada latar kuning pucat sulit dibaca. Perbaikan paling langsung adalah?",
+      "options": [
+        {
+          "optionId": "html-css-q04-o1",
+          "text": "Memperbesar letter-spacing saja"
+        },
+        {
+          "optionId": "html-css-q04-o2",
+          "text": "Menambahkan underline pada semua teks"
+        },
+        {
+          "optionId": "html-css-q04-o3",
+          "text": "Mengurangi ukuran font"
+        },
+        {
+          "optionId": "html-css-q04-o4",
+          "text": "Menggunakan warna teks lebih gelap dengan kontras memadai"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q05",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Gambar dekoratif tidak menyampaikan informasi. Nilai alt yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "html-css-q05-o1",
+          "text": "String kosong alt=\"\""
+        },
+        {
+          "optionId": "html-css-q05-o2",
+          "text": "Nama file gambar"
+        },
+        {
+          "optionId": "html-css-q05-o3",
+          "text": "Deskripsi panjang seluruh halaman"
+        },
+        {
+          "optionId": "html-css-q05-o4",
+          "text": "Menghilangkan atribut alt"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q06",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Box model memakai ukuran konten 200px, padding kiri-kanan 20px, border kiri-kanan 2px, tanpa margin. Lebar luar dengan content-box adalah?",
+      "options": [
+        {
+          "optionId": "html-css-q06-o1",
+          "text": "200px"
+        },
+        {
+          "optionId": "html-css-q06-o2",
+          "text": "244px"
+        },
+        {
+          "optionId": "html-css-q06-o3",
+          "text": "220px"
+        },
+        {
+          "optionId": "html-css-q06-o4",
+          "text": "240px"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q07",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Form memiliki label “Email” yang harus terhubung ke input. Cara yang benar adalah?",
+      "options": [
+        {
+          "optionId": "html-css-q07-o1",
+          "text": "Label diletakkan setelah input tanpa atribut"
+        },
+        {
+          "optionId": "html-css-q07-o2",
+          "text": "Placeholder dianggap sebagai label"
+        },
+        {
+          "optionId": "html-css-q07-o3",
+          "text": "Label memakai for yang sama dengan id input"
+        },
+        {
+          "optionId": "html-css-q07-o4",
+          "text": "Gunakan title pada form saja"
+        }
+      ]
+    },
+    {
+      "questionId": "html-css-q08",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "html-css",
+      "skillName": "HTML & CSS",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Navbar desktop berisi banyak tautan dan meluber di ponsel. Pendekatan responsif yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "html-css-q08-o1",
+          "text": "Menyembunyikan semua tautan di semua ukuran"
+        },
+        {
+          "optionId": "html-css-q08-o2",
+          "text": "Memperkecil font sampai sangat kecil"
+        },
+        {
+          "optionId": "html-css-q08-o3",
+          "text": "Memaksa lebar halaman mengikuti navbar"
+        },
+        {
+          "optionId": "html-css-q08-o4",
+          "text": "Mengatur layout dengan breakpoint dan menyediakan navigasi mobile yang dapat diakses"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q01",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa nilai akhir `x` setelah `let x = 2; x += 3 * 4;`?",
+      "options": [
+        {
+          "optionId": "javascript-q01-o1",
+          "text": "14"
+        },
+        {
+          "optionId": "javascript-q01-o2",
+          "text": "20"
+        },
+        {
+          "optionId": "javascript-q01-o3",
+          "text": "24"
+        },
+        {
+          "optionId": "javascript-q01-o4",
+          "text": "9"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q02",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Fungsi menerima angka teks dari form dan perlu menjumlahkan dua nilai numerik. Langkah aman sebelum penjumlahan adalah?",
+      "options": [
+        {
+          "optionId": "javascript-q02-o1",
+          "text": "Menggabungkan string dengan +"
+        },
+        {
+          "optionId": "javascript-q02-o2",
+          "text": "Mengubah input menjadi angka dan memvalidasi hasilnya"
+        },
+        {
+          "optionId": "javascript-q02-o3",
+          "text": "Menghapus semua nol"
+        },
+        {
+          "optionId": "javascript-q02-o4",
+          "text": "Memakai eval pada input"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q03",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Pada `const user = {name: \"A\"}; user.name = \"B\";`, apa yang terjadi?",
+      "options": [
+        {
+          "optionId": "javascript-q03-o1",
+          "text": "Error karena semua properti const beku"
+        },
+        {
+          "optionId": "javascript-q03-o2",
+          "text": "Objek otomatis menjadi null"
+        },
+        {
+          "optionId": "javascript-q03-o3",
+          "text": "Properti dapat berubah, tetapi binding user tidak dapat diarahkan ulang"
+        },
+        {
+          "optionId": "javascript-q03-o4",
+          "text": "Nama berubah hanya pada salinan"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q04",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Kapan callback `.then()` pada Promise dijalankan?",
+      "options": [
+        {
+          "optionId": "javascript-q04-o1",
+          "text": "Sebelum fungsi sinkron selesai"
+        },
+        {
+          "optionId": "javascript-q04-o2",
+          "text": "Hanya ketika Promise rejected"
+        },
+        {
+          "optionId": "javascript-q04-o3",
+          "text": "Setiap kali halaman dirender"
+        },
+        {
+          "optionId": "javascript-q04-o4",
+          "text": "Setelah Promise fulfilled"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q05",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Daftar harga perlu menghasilkan array baru dengan biaya layanan Rp2.000 ditambahkan ke setiap nilai, tanpa mengubah array asal. Metode mana yang paling sesuai?",
+      "options": [
+        {
+          "optionId": "javascript-q05-o1",
+          "text": "prices.map(price => price + 2000)"
+        },
+        {
+          "optionId": "javascript-q05-o2",
+          "text": "prices.forEach(price => price + 2000)"
+        },
+        {
+          "optionId": "javascript-q05-o3",
+          "text": "prices.filter(price => price + 2000)"
+        },
+        {
+          "optionId": "javascript-q05-o4",
+          "text": "prices.sort((a, b) => a + 2000)"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q06",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa hasil `typeof null` pada JavaScript?",
+      "options": [
+        {
+          "optionId": "javascript-q06-o1",
+          "text": "\"null\""
+        },
+        {
+          "optionId": "javascript-q06-o2",
+          "text": "\"object\""
+        },
+        {
+          "optionId": "javascript-q06-o3",
+          "text": "\"undefined\""
+        },
+        {
+          "optionId": "javascript-q06-o4",
+          "text": "\"boolean\""
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q07",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebuah fungsi async mengambil JSON. Pola mana yang menangani kegagalan jaringan, status HTTP gagal, dan parsing respons?",
+      "options": [
+        {
+          "optionId": "javascript-q07-o1",
+          "text": "const r = await fetch(url); return r.json();"
+        },
+        {
+          "optionId": "javascript-q07-o2",
+          "text": "setTimeout(() => fetch(url), 0);"
+        },
+        {
+          "optionId": "javascript-q07-o3",
+          "text": "try { const r = await fetch(url); if (!r.ok) throw new Error(); return await r.json(); } catch (e) { handleError(e); }"
+        },
+        {
+          "optionId": "javascript-q07-o4",
+          "text": "JSON.parse(await fetch(url))"
+        }
+      ]
+    },
+    {
+      "questionId": "javascript-q08",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "javascript",
+      "skillName": "JavaScript",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa yang dilakukan `Array.filter()`?",
+      "options": [
+        {
+          "optionId": "javascript-q08-o1",
+          "text": "Mengubah setiap item dan selalu mempertahankan panjang array"
+        },
+        {
+          "optionId": "javascript-q08-o2",
+          "text": "Mengurutkan array di tempat"
+        },
+        {
+          "optionId": "javascript-q08-o3",
+          "text": "Menghapus item dari array asli secara langsung"
+        },
+        {
+          "optionId": "javascript-q08-o4",
+          "text": "Menghasilkan array baru dari item yang memenuhi predicate"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q01",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Komponen perlu menyimpan nilai input yang berubah saat pengguna mengetik. Mekanisme React yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "framework-react-q01-o1",
+          "text": "useState dan handler onChange"
+        },
+        {
+          "optionId": "framework-react-q01-o2",
+          "text": "Variabel global yang diubah langsung"
+        },
+        {
+          "optionId": "framework-react-q01-o3",
+          "text": "Mengubah DOM dengan innerHTML setiap ketikan"
+        },
+        {
+          "optionId": "framework-react-q01-o4",
+          "text": "useMemo sebagai penyimpanan state"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q02",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Mengapa efek yang memasang event listener global biasanya mengembalikan fungsi cleanup?",
+      "options": [
+        {
+          "optionId": "framework-react-q02-o1",
+          "text": "Untuk memaksa komponen selalu unmount"
+        },
+        {
+          "optionId": "framework-react-q02-o2",
+          "text": "Untuk menghapus listener saat efek dibersihkan agar tidak bocor atau terduplikasi"
+        },
+        {
+          "optionId": "framework-react-q02-o3",
+          "text": "Untuk mengubah props menjadi state"
+        },
+        {
+          "optionId": "framework-react-q02-o4",
+          "text": "Untuk mematikan semua event React"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q03",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Komponen anak hanya perlu menampilkan nama yang dikirim induk. Cara yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "framework-react-q03-o1",
+          "text": "Membaca variabel lokal induk secara langsung"
+        },
+        {
+          "optionId": "framework-react-q03-o2",
+          "text": "Menyimpan nama di window"
+        },
+        {
+          "optionId": "framework-react-q03-o3",
+          "text": "Menerima nama melalui props"
+        },
+        {
+          "optionId": "framework-react-q03-o4",
+          "text": "Mengambilnya dari document.title"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q04",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Mengapa memanggil setter state berkali-kali berdasarkan nilai state lama dapat memakai updater function?",
+      "options": [
+        {
+          "optionId": "framework-react-q04-o1",
+          "text": "Updater mencegah render selamanya"
+        },
+        {
+          "optionId": "framework-react-q04-o2",
+          "text": "Updater mengubah state menjadi immutable otomatis"
+        },
+        {
+          "optionId": "framework-react-q04-o3",
+          "text": "Updater menggantikan semua props"
+        },
+        {
+          "optionId": "framework-react-q04-o4",
+          "text": "Updater menerima state sebelumnya yang terbaru"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q05",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebuah daftar item diurutkan ulang. Key yang paling tepat adalah?",
+      "options": [
+        {
+          "optionId": "framework-react-q05-o1",
+          "text": "Nilai unik dan stabil milik item"
+        },
+        {
+          "optionId": "framework-react-q05-o2",
+          "text": "Indeks posisi jika urutan selalu berubah"
+        },
+        {
+          "optionId": "framework-react-q05-o3",
+          "text": "Math.random() saat render"
+        },
+        {
+          "optionId": "framework-react-q05-o4",
+          "text": "Nama komponen yang sama untuk semua item"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q06",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa konsekuensi menaruh nilai yang berubah di dependency array useEffect?",
+      "options": [
+        {
+          "optionId": "framework-react-q06-o1",
+          "text": "Nilai otomatis menjadi konstan"
+        },
+        {
+          "optionId": "framework-react-q06-o2",
+          "text": "Efek berjalan ulang ketika nilai dependency berubah"
+        },
+        {
+          "optionId": "framework-react-q06-o3",
+          "text": "Komponen berhenti menerima props"
+        },
+        {
+          "optionId": "framework-react-q06-o4",
+          "text": "Efek berubah menjadi event handler"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q07",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Form perlu menampilkan input terkontrol. Kombinasi yang benar adalah?",
+      "options": [
+        {
+          "optionId": "framework-react-q07-o1",
+          "text": "defaultValue dan tidak ada handler"
+        },
+        {
+          "optionId": "framework-react-q07-o2",
+          "text": "innerHTML dan ref wajib"
+        },
+        {
+          "optionId": "framework-react-q07-o3",
+          "text": "value dari state dan onChange yang memperbarui state"
+        },
+        {
+          "optionId": "framework-react-q07-o4",
+          "text": "checked pada elemen text input tanpa state"
+        }
+      ]
+    },
+    {
+      "questionId": "framework-react-q08",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "framework-react",
+      "skillName": "Framework React",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Komponen mahal menerima props yang sama berulang kali. Apa batasan React.memo?",
+      "options": [
+        {
+          "optionId": "framework-react-q08-o1",
+          "text": "Selalu mencegah seluruh render aplikasi"
+        },
+        {
+          "optionId": "framework-react-q08-o2",
+          "text": "Menggantikan kebutuhan state"
+        },
+        {
+          "optionId": "framework-react-q08-o3",
+          "text": "Menyimpan data ke database"
+        },
+        {
+          "optionId": "framework-react-q08-o4",
+          "text": "Dapat melewati render anak ketika props tidak berubah menurut pembanding"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q01",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Klien ingin meminta representasi daftar Career Path tanpa mengubah data. Metode HTTP yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q01-o1",
+          "text": "GET"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q01-o2",
+          "text": "POST"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q01-o3",
+          "text": "PATCH"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q01-o4",
+          "text": "DELETE"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q02",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "API membuat resource baru dan mengembalikan lokasi resource. Status sukses yang lazim adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q02-o1",
+          "text": "200"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q02-o2",
+          "text": "201"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q02-o3",
+          "text": "304"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q02-o4",
+          "text": "500"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q03",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Query mencari user berdasarkan email. Cara yang aman terhadap SQL injection adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q03-o1",
+          "text": "Menyisipkan input langsung ke string SQL"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q03-o2",
+          "text": "Menghapus spasi lalu interpolasi"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q03-o3",
+          "text": "Menggunakan parameter placeholder dan binding nilai"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q03-o4",
+          "text": "Mengenkripsi seluruh query di browser"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q04",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebuah tabel enrollment menyimpan user_id dan career_path_id. Tujuan foreign key adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q04-o1",
+          "text": "Mempercepat seluruh query secara otomatis"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q04-o2",
+          "text": "Mengganti unique constraint"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q04-o3",
+          "text": "Menyimpan JSON pengguna"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q04-o4",
+          "text": "Menjaga referensi mengarah ke baris induk yang valid"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q05",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Klien mengirim JSON rusak ke endpoint. Respons yang paling tepat adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q05-o1",
+          "text": "400 Bad Request"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q05-o2",
+          "text": "201 Created"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q05-o3",
+          "text": "204 No Content"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q05-o4",
+          "text": "301 Moved Permanently"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q06",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dua query harus berhasil bersama atau sama-sama dibatalkan. Fitur database yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q06-o1",
+          "text": "Index"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q06-o2",
+          "text": "Transaction dengan commit/rollback"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q06-o3",
+          "text": "View saja"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q06-o4",
+          "text": "HTTP cache"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q07",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "API membutuhkan autentikasi dan session tidak tersedia. Status yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q07-o1",
+          "text": "403 Forbidden"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q07-o2",
+          "text": "404 Not Found"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q07-o3",
+          "text": "401 Unauthorized"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q07-o4",
+          "text": "409 Conflict"
+        }
+      ]
+    },
+    {
+      "questionId": "rest-api-database-dasar-q08",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "rest-api-database-dasar",
+      "skillName": "REST API & database dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tabel jawaban punya banyak baris untuk satu attempt. Desain relasional yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "rest-api-database-dasar-q08-o1",
+          "text": "Simpan semua jawaban sebagai nama kolom baru"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q08-o2",
+          "text": "Salin seluruh tabel user per attempt"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q08-o3",
+          "text": "Simpan hanya di log server"
+        },
+        {
+          "optionId": "rest-api-database-dasar-q08-o4",
+          "text": "Satu baris per jawaban dengan FK ke attempt dan soal"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q01",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebelum membuat commit, Anda ingin melihat ringkasan file yang berubah serta status staging-nya. Perintah yang paling tepat adalah?",
+      "options": [
+        {
+          "optionId": "git-github-q01-o1",
+          "text": "git status"
+        },
+        {
+          "optionId": "git-github-q01-o2",
+          "text": "git diff --word-diff"
+        },
+        {
+          "optionId": "git-github-q01-o3",
+          "text": "git log --stat"
+        },
+        {
+          "optionId": "git-github-q01-o4",
+          "text": "git remote -v"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q02",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Perubahan terpilih sudah ditambahkan ke staging area. Perintah untuk merekamnya adalah?",
+      "options": [
+        {
+          "optionId": "git-github-q02-o1",
+          "text": "git fetch"
+        },
+        {
+          "optionId": "git-github-q02-o2",
+          "text": "git commit"
+        },
+        {
+          "optionId": "git-github-q02-o3",
+          "text": "git checkout -- ."
+        },
+        {
+          "optionId": "git-github-q02-o4",
+          "text": "git remote"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q03",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebelum menggabungkan branch fitur ke main, tim ingin mendiskusikan perubahan. Fitur GitHub yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "git-github-q03-o1",
+          "text": "Release tag"
+        },
+        {
+          "optionId": "git-github-q03-o2",
+          "text": "Git stash"
+        },
+        {
+          "optionId": "git-github-q03-o3",
+          "text": "Pull request"
+        },
+        {
+          "optionId": "git-github-q03-o4",
+          "text": "Fork lokal saja"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q04",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Anda perlu mengunduh commit terbaru dari remote tanpa langsung menggabungkannya ke branch saat ini. Gunakan?",
+      "options": [
+        {
+          "optionId": "git-github-q04-o1",
+          "text": "git merge --abort"
+        },
+        {
+          "optionId": "git-github-q04-o2",
+          "text": "git reset --hard"
+        },
+        {
+          "optionId": "git-github-q04-o3",
+          "text": "git clean"
+        },
+        {
+          "optionId": "git-github-q04-o4",
+          "text": "git fetch"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q05",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Terjadi merge conflict pada file. Langkah yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "git-github-q05-o1",
+          "text": "Memeriksa penanda konflik, memilih hasil yang benar, lalu menandai file selesai"
+        },
+        {
+          "optionId": "git-github-q05-o2",
+          "text": "Menghapus repository"
+        },
+        {
+          "optionId": "git-github-q05-o3",
+          "text": "Menjalankan push paksa langsung"
+        },
+        {
+          "optionId": "git-github-q05-o4",
+          "text": "Menghapus seluruh riwayat"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q06",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "File rahasia sudah telanjur masuk staging tetapi belum di-commit. Cara mengeluarkannya dari staging tanpa menghapus file adalah?",
+      "options": [
+        {
+          "optionId": "git-github-q06-o1",
+          "text": "git rm -rf ."
+        },
+        {
+          "optionId": "git-github-q06-o2",
+          "text": "git restore --staged nama-file"
+        },
+        {
+          "optionId": "git-github-q06-o3",
+          "text": "git clean -fd"
+        },
+        {
+          "optionId": "git-github-q06-o4",
+          "text": "git push --delete"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q07",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa kegunaan branch fitur?",
+      "options": [
+        {
+          "optionId": "git-github-q07-o1",
+          "text": "Mengganti kebutuhan backup"
+        },
+        {
+          "optionId": "git-github-q07-o2",
+          "text": "Menghapus commit main"
+        },
+        {
+          "optionId": "git-github-q07-o3",
+          "text": "Mengisolasi pekerjaan agar perubahan dapat dikembangkan sebelum digabung"
+        },
+        {
+          "optionId": "git-github-q07-o4",
+          "text": "Membuat database otomatis"
+        }
+      ]
+    },
+    {
+      "questionId": "git-github-q08",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "git-github",
+      "skillName": "Git & GitHub",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Commit sudah dibagikan ke tim dan perlu dibatalkan secara aman dengan commit baru. Perintah yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "git-github-q08-o1",
+          "text": "git reset --hard HEAD~1"
+        },
+        {
+          "optionId": "git-github-q08-o2",
+          "text": "git clean -fd"
+        },
+        {
+          "optionId": "git-github-q08-o3",
+          "text": "git branch -D main"
+        },
+        {
+          "optionId": "git-github-q08-o4",
+          "text": "git revert"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q01",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Aplikasi lokal berjalan tetapi deployment gagal karena variabel koneksi tidak ada. Praktik yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "deployment-q01-o1",
+          "text": "Mengatur environment variable pada platform deployment"
+        },
+        {
+          "optionId": "deployment-q01-o2",
+          "text": "Menaruh rahasia langsung di kode"
+        },
+        {
+          "optionId": "deployment-q01-o3",
+          "text": "Mengirim rahasia di URL publik"
+        },
+        {
+          "optionId": "deployment-q01-o4",
+          "text": "Menyimpan rahasia dalam pesan commit"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q02",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebelum rilis, perubahan harus diperiksa pada lingkungan yang menyerupai produksi. Lingkungan apa yang sesuai?",
+      "options": [
+        {
+          "optionId": "deployment-q02-o1",
+          "text": "Folder Downloads"
+        },
+        {
+          "optionId": "deployment-q02-o2",
+          "text": "Staging"
+        },
+        {
+          "optionId": "deployment-q02-o3",
+          "text": "Console browser"
+        },
+        {
+          "optionId": "deployment-q02-o4",
+          "text": "Branch yang tidak pernah dibangun"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q03",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Build berhasil tetapi aplikasi memberi 500 setelah deploy. Informasi pertama yang paling berguna adalah?",
+      "options": [
+        {
+          "optionId": "deployment-q03-o1",
+          "text": "Warna logo"
+        },
+        {
+          "optionId": "deployment-q03-o2",
+          "text": "Jumlah follower repo"
+        },
+        {
+          "optionId": "deployment-q03-o3",
+          "text": "Log server untuk request/error terkait"
+        },
+        {
+          "optionId": "deployment-q03-o4",
+          "text": "Resolusi monitor"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q04",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Aset gambar baru tidak muncul setelah rilis, sementara HTML sudah diperbarui. Penyebab yang layak diperiksa adalah?",
+      "options": [
+        {
+          "optionId": "deployment-q04-o1",
+          "text": "Nama branch lokal saja"
+        },
+        {
+          "optionId": "deployment-q04-o2",
+          "text": "Password pengguna"
+        },
+        {
+          "optionId": "deployment-q04-o3",
+          "text": "Urutan opsi assessment"
+        },
+        {
+          "optionId": "deployment-q04-o4",
+          "text": "Cache/CDN dan URL atau keberadaan aset hasil build"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q05",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Mengapa deployment sebaiknya menggunakan proses build yang dapat diulang?",
+      "options": [
+        {
+          "optionId": "deployment-q05-o1",
+          "text": "Agar artefak dan langkah rilis konsisten"
+        },
+        {
+          "optionId": "deployment-q05-o2",
+          "text": "Agar tidak perlu pengujian"
+        },
+        {
+          "optionId": "deployment-q05-o3",
+          "text": "Agar database tidak perlu backup"
+        },
+        {
+          "optionId": "deployment-q05-o4",
+          "text": "Agar error otomatis hilang"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q06",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebuah deploy memerlukan perubahan database yang kompatibel. Strategi aman adalah?",
+      "options": [
+        {
+          "optionId": "deployment-q06-o1",
+          "text": "Menghapus database lama sebelum mengecek"
+        },
+        {
+          "optionId": "deployment-q06-o2",
+          "text": "Deploy kode dan perubahan schema dengan urutan kompatibel serta rencana backup/mitigasi"
+        },
+        {
+          "optionId": "deployment-q06-o3",
+          "text": "Mengubah schema manual tanpa catatan"
+        },
+        {
+          "optionId": "deployment-q06-o4",
+          "text": "Mematikan autentikasi saat rilis"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q07",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Health check deployment seharusnya memastikan apa?",
+      "options": [
+        {
+          "optionId": "deployment-q07-o1",
+          "text": "Semua pengguna sudah login"
+        },
+        {
+          "optionId": "deployment-q07-o2",
+          "text": "Seluruh halaman punya warna sama"
+        },
+        {
+          "optionId": "deployment-q07-o3",
+          "text": "Proses aplikasi hidup dan dependensi kritis yang diperlukan siap"
+        },
+        {
+          "optionId": "deployment-q07-o4",
+          "text": "Repo memiliki banyak branch"
+        }
+      ]
+    },
+    {
+      "questionId": "deployment-q08",
+      "pathSlug": "web-developer-frontend",
+      "pathName": "Web Developer (Frontend)",
+      "skillKey": "deployment",
+      "skillName": "Deployment",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Setelah rilis, metrik error meningkat tajam. Respons operasional yang baik adalah?",
+      "options": [
+        {
+          "optionId": "deployment-q08-o1",
+          "text": "Tunggu satu hari untuk melihat apakah angka turun sendiri"
+        },
+        {
+          "optionId": "deployment-q08-o2",
+          "text": "Ulangi deployment yang sama tanpa memeriksa perubahan"
+        },
+        {
+          "optionId": "deployment-q08-o3",
+          "text": "Matikan alert agar tim tidak terganggu"
+        },
+        {
+          "optionId": "deployment-q08-o4",
+          "text": "Bandingkan log dan versi rilis, lalu rollback sesuai prosedur bila perlu"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q01",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tim ingin mengetahui bagaimana pengguna menyelesaikan tugas, bukan hanya pendapat mereka. Metode yang paling sesuai adalah?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q01-o1",
+          "text": "Observasi usability saat pengguna mengerjakan tugas"
+        },
+        {
+          "optionId": "riset-pengguna-q01-o2",
+          "text": "Wawancara stakeholder internal saja"
+        },
+        {
+          "optionId": "riset-pengguna-q01-o3",
+          "text": "Polling warna favorit"
+        },
+        {
+          "optionId": "riset-pengguna-q01-o4",
+          "text": "Membaca jumlah like media sosial"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q02",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tujuan riset belum jelas dan tim belum memahami konteks pengguna. Langkah awal yang baik adalah?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q02-o1",
+          "text": "Langsung memilih warna produk"
+        },
+        {
+          "optionId": "riset-pengguna-q02-o2",
+          "text": "Menentukan pertanyaan riset dan merekrut peserta yang relevan"
+        },
+        {
+          "optionId": "riset-pengguna-q02-o3",
+          "text": "Membuat kesimpulan dari asumsi tim"
+        },
+        {
+          "optionId": "riset-pengguna-q02-o4",
+          "text": "Mengukur kepuasan setelah produk diluncurkan"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q03",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Saat wawancara, pertanyaan mana yang paling kecil kemungkinan menggiring jawaban?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q03-o1",
+          "text": "“Anda setuju fitur ini mudah, kan?”"
+        },
+        {
+          "optionId": "riset-pengguna-q03-o2",
+          "text": "“Bukankah cara ini paling cepat?”"
+        },
+        {
+          "optionId": "riset-pengguna-q03-o3",
+          "text": "“Ceritakan terakhir kali Anda menyelesaikan tugas ini.”"
+        },
+        {
+          "optionId": "riset-pengguna-q03-o4",
+          "text": "“Anda pasti menyukai desain baru ini?”"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q04",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Lima peserta dari satu tim internal menyukai prototipe. Kesimpulan yang paling bertanggung jawab adalah?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q04-o1",
+          "text": "Semua pengguna pasti menyukainya"
+        },
+        {
+          "optionId": "riset-pengguna-q04-o2",
+          "text": "Prototipe terbukti meningkatkan pendapatan"
+        },
+        {
+          "optionId": "riset-pengguna-q04-o3",
+          "text": "Riset lanjutan tidak diperlukan"
+        },
+        {
+          "optionId": "riset-pengguna-q04-o4",
+          "text": "Temuan awal hanya mewakili peserta tersebut; perlu sampel sesuai target pengguna"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q05",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa fungsi screener dalam perekrutan peserta riset?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q05-o1",
+          "text": "Memastikan kandidat sesuai kriteria penelitian"
+        },
+        {
+          "optionId": "riset-pengguna-q05-o2",
+          "text": "Mengukur kontras warna"
+        },
+        {
+          "optionId": "riset-pengguna-q05-o3",
+          "text": "Membuat prototipe interaktif"
+        },
+        {
+          "optionId": "riset-pengguna-q05-o4",
+          "text": "Mencatat waktu loading"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q06",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Riset mengumpulkan rekaman suara peserta. Praktik etis yang utama adalah?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q06-o1",
+          "text": "Merekam tanpa memberi tahu"
+        },
+        {
+          "optionId": "riset-pengguna-q06-o2",
+          "text": "Meminta persetujuan, menjelaskan penggunaan, dan membatasi akses data"
+        },
+        {
+          "optionId": "riset-pengguna-q06-o3",
+          "text": "Mengunggah rekaman ke ruang publik"
+        },
+        {
+          "optionId": "riset-pengguna-q06-o4",
+          "text": "Menyimpan selamanya tanpa alasan"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q07",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Data wawancara menunjukkan beberapa peserta gagal menemukan tombol simpan. Cara sintesis awal yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q07-o1",
+          "text": "Memilih satu kutipan paling menarik sebagai kebenaran"
+        },
+        {
+          "optionId": "riset-pengguna-q07-o2",
+          "text": "Mengabaikan perilaku yang bertentangan"
+        },
+        {
+          "optionId": "riset-pengguna-q07-o3",
+          "text": "Mengelompokkan bukti menjadi pola lalu memeriksa konteks kasus"
+        },
+        {
+          "optionId": "riset-pengguna-q07-o4",
+          "text": "Langsung mengubah seluruh produk"
+        }
+      ]
+    },
+    {
+      "questionId": "riset-pengguna-q08",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "riset-pengguna",
+      "skillName": "Riset pengguna",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tim ingin mengetahui apakah peserta dapat menemukan menu “Riwayat” pada struktur navigasi teks yang sudah ditentukan. Metode paling langsung adalah?",
+      "options": [
+        {
+          "optionId": "riset-pengguna-q08-o1",
+          "text": "Card sort tertutup untuk mengelompokkan kartu fitur"
+        },
+        {
+          "optionId": "riset-pengguna-q08-o2",
+          "text": "Diary study tentang rutinitas harian"
+        },
+        {
+          "optionId": "riset-pengguna-q08-o3",
+          "text": "Preference test untuk membandingkan dua logo"
+        },
+        {
+          "optionId": "riset-pengguna-q08-o4",
+          "text": "Tree test dengan tugas menemukan halaman Riwayat"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q01",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Pada tahap awal, tim perlu menyepakati susunan konten tanpa terdistraksi detail visual. Artefak yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "wireframing-q01-o1",
+          "text": "Wireframe fidelitas rendah"
+        },
+        {
+          "optionId": "wireframing-q01-o2",
+          "text": "Mockup final beranimasi"
+        },
+        {
+          "optionId": "wireframing-q01-o3",
+          "text": "Panduan brand lengkap"
+        },
+        {
+          "optionId": "wireframing-q01-o4",
+          "text": "Video promosi"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q02",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Form panjang dibagi menjadi beberapa bagian. Wireframe sebaiknya memperlihatkan?",
+      "options": [
+        {
+          "optionId": "wireframing-q02-o1",
+          "text": "Hanya warna tombol"
+        },
+        {
+          "optionId": "wireframing-q02-o2",
+          "text": "Urutan bagian, label, kontrol, dan navigasi antar langkah"
+        },
+        {
+          "optionId": "wireframing-q02-o3",
+          "text": "Kode database"
+        },
+        {
+          "optionId": "wireframing-q02-o4",
+          "text": "Foto dekoratif saja"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q03",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Pengguna kesulitan menemukan CTA utama di halaman. Perbaikan wireframe yang paling relevan adalah?",
+      "options": [
+        {
+          "optionId": "wireframing-q03-o1",
+          "text": "Menambah elemen dekoratif"
+        },
+        {
+          "optionId": "wireframing-q03-o2",
+          "text": "Menyamakan ukuran semua elemen"
+        },
+        {
+          "optionId": "wireframing-q03-o3",
+          "text": "Memperjelas hierarki dan posisi CTA dekat konteks keputusan"
+        },
+        {
+          "optionId": "wireframing-q03-o4",
+          "text": "Menghapus heading"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q04",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa manfaat anotasi pada wireframe?",
+      "options": [
+        {
+          "optionId": "wireframing-q04-o1",
+          "text": "Menggantikan validasi dengan pengguna"
+        },
+        {
+          "optionId": "wireframing-q04-o2",
+          "text": "Menentukan hasil bisnis otomatis"
+        },
+        {
+          "optionId": "wireframing-q04-o3",
+          "text": "Menyimpan password"
+        },
+        {
+          "optionId": "wireframing-q04-o4",
+          "text": "Menjelaskan perilaku, aturan, atau konten yang belum tampak dari sketsa"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q05",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Navigasi desktop memiliki banyak item. Sebelum memilih dropdown, hal yang sebaiknya dilakukan adalah?",
+      "options": [
+        {
+          "optionId": "wireframing-q05-o1",
+          "text": "Mengelompokkan item menurut kebutuhan dan hierarki pengguna"
+        },
+        {
+          "optionId": "wireframing-q05-o2",
+          "text": "Mengecilkan semua label"
+        },
+        {
+          "optionId": "wireframing-q05-o3",
+          "text": "Menghapus item secara acak"
+        },
+        {
+          "optionId": "wireframing-q05-o4",
+          "text": "Menambahkan lebih banyak level menu"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q06",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Layout harus mendukung layar ponsel dan desktop. Wireframe yang baik sebaiknya?",
+      "options": [
+        {
+          "optionId": "wireframing-q06-o1",
+          "text": "Hanya menggambar versi desktop"
+        },
+        {
+          "optionId": "wireframing-q06-o2",
+          "text": "Menunjukkan perubahan susunan konten pada beberapa ukuran penting"
+        },
+        {
+          "optionId": "wireframing-q06-o3",
+          "text": "Mengunci semua elemen pada koordinat absolut"
+        },
+        {
+          "optionId": "wireframing-q06-o4",
+          "text": "Menghilangkan konten di mobile tanpa alasan"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q07",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tabel data sangat lebar pada layar kecil. Opsi wireframe yang layak dieksplorasi adalah?",
+      "options": [
+        {
+          "optionId": "wireframing-q07-o1",
+          "text": "Memaksa semua kolom tetap selebar desktop"
+        },
+        {
+          "optionId": "wireframing-q07-o2",
+          "text": "Mengecilkan teks hingga tak terbaca"
+        },
+        {
+          "optionId": "wireframing-q07-o3",
+          "text": "Prioritaskan kolom penting atau gunakan tampilan alternatif yang dapat dipahami"
+        },
+        {
+          "optionId": "wireframing-q07-o4",
+          "text": "Menyembunyikan seluruh data tanpa penjelasan"
+        }
+      ]
+    },
+    {
+      "questionId": "wireframing-q08",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "wireframing",
+      "skillName": "Wireframing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dalam wireframe, placeholder teks sebaiknya digunakan dengan hati-hati karena?",
+      "options": [
+        {
+          "optionId": "wireframing-q08-o1",
+          "text": "Placeholder selalu lebih akurat dari konten"
+        },
+        {
+          "optionId": "wireframing-q08-o2",
+          "text": "Placeholder menentukan warna brand"
+        },
+        {
+          "optionId": "wireframing-q08-o3",
+          "text": "Placeholder menguji autentikasi"
+        },
+        {
+          "optionId": "wireframing-q08-o4",
+          "text": "Panjang dan bentuk konten nyata memengaruhi tata letak serta pemahaman"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q01",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dua frame Figma perlu terhubung ketika tombol diklik. Fitur yang digunakan adalah?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q01-o1",
+          "text": "Prototype interaction dengan trigger dan destination"
+        },
+        {
+          "optionId": "prototyping-figma-q01-o2",
+          "text": "Auto Layout saja"
+        },
+        {
+          "optionId": "prototyping-figma-q01-o3",
+          "text": "Component description"
+        },
+        {
+          "optionId": "prototyping-figma-q01-o4",
+          "text": "Export selection"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q02",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Banyak tombol memakai tampilan dan perilaku yang sama. Cara menjaga konsistensi di Figma adalah?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q02-o1",
+          "text": "Menggambar ulang setiap tombol"
+        },
+        {
+          "optionId": "prototyping-figma-q02-o2",
+          "text": "Membuat component dan memakai instance"
+        },
+        {
+          "optionId": "prototyping-figma-q02-o3",
+          "text": "Menggabungkan semua frame menjadi satu gambar"
+        },
+        {
+          "optionId": "prototyping-figma-q02-o4",
+          "text": "Mengunci seluruh halaman"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q03",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Konten dalam kartu berubah panjang tetapi jarak internal harus tetap rapi. Fitur layout yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q03-o1",
+          "text": "Mask image"
+        },
+        {
+          "optionId": "prototyping-figma-q03-o2",
+          "text": "Blend mode"
+        },
+        {
+          "optionId": "prototyping-figma-q03-o3",
+          "text": "Auto Layout dengan padding dan spacing"
+        },
+        {
+          "optionId": "prototyping-figma-q03-o4",
+          "text": "Slice tool"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q04",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tombol dalam component punya state default dan hover. Pilihan Figma yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q04-o1",
+          "text": "Duplicate file untuk tiap state"
+        },
+        {
+          "optionId": "prototyping-figma-q04-o2",
+          "text": "Rasterize tombol"
+        },
+        {
+          "optionId": "prototyping-figma-q04-o3",
+          "text": "Group tanpa nama"
+        },
+        {
+          "optionId": "prototyping-figma-q04-o4",
+          "text": "Component variants dengan property state"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q05",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Prototype form perlu memperlihatkan feedback setelah submit berhasil. Representasi yang baik adalah?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q05-o1",
+          "text": "Buat state/frame sukses dan hubungkan interaksi submit"
+        },
+        {
+          "optionId": "prototyping-figma-q05-o2",
+          "text": "Tambahkan catatan pribadi di luar canvas"
+        },
+        {
+          "optionId": "prototyping-figma-q05-o3",
+          "text": "Gunakan warna acak tanpa transisi"
+        },
+        {
+          "optionId": "prototyping-figma-q05-o4",
+          "text": "Kirim file langsung ke database"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q06",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Mengapa nama layer seperti “Button / Primary / Disabled” lebih baik daripada “Frame 21”?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q06-o1",
+          "text": "Mengurangi ukuran file secara otomatis"
+        },
+        {
+          "optionId": "prototyping-figma-q06-o2",
+          "text": "Memudahkan navigasi, handoff, dan pemeliharaan file"
+        },
+        {
+          "optionId": "prototyping-figma-q06-o3",
+          "text": "Membuat prototype lebih cepat tanpa interaksi"
+        },
+        {
+          "optionId": "prototyping-figma-q06-o4",
+          "text": "Mengganti kebutuhan component"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q07",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Prototype dibagikan kepada peserta tes. Sebelum sesi, apa yang perlu dicek?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q07-o1",
+          "text": "Hanya ukuran monitor desainer"
+        },
+        {
+          "optionId": "prototyping-figma-q07-o2",
+          "text": "Apakah semua layer tersembunyi"
+        },
+        {
+          "optionId": "prototyping-figma-q07-o3",
+          "text": "Starting point, link sharing, alur penting, dan state layar"
+        },
+        {
+          "optionId": "prototyping-figma-q07-o4",
+          "text": "Jumlah halaman dalam file"
+        }
+      ]
+    },
+    {
+      "questionId": "prototyping-figma-q08",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "prototyping-figma",
+      "skillName": "Prototyping Figma",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Perubahan kecil pada master component tidak terlihat pada instance karena ada override. Tindakan yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "prototyping-figma-q08-o1",
+          "text": "Hapus seluruh component set"
+        },
+        {
+          "optionId": "prototyping-figma-q08-o2",
+          "text": "Ekspor semua frame menjadi JPG"
+        },
+        {
+          "optionId": "prototyping-figma-q08-o3",
+          "text": "Buat file baru untuk tiap instance"
+        },
+        {
+          "optionId": "prototyping-figma-q08-o4",
+          "text": "Periksa dan sesuaikan override instance atau reset property yang tidak diperlukan"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q01",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Teks body dan latar memiliki kontras rendah. Prinsip visual yang harus diprioritaskan adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q01-o1",
+          "text": "Keterbacaan dan kontras yang memadai"
+        },
+        {
+          "optionId": "visual-design-design-system-q01-o2",
+          "text": "Menambah shadow pada setiap elemen"
+        },
+        {
+          "optionId": "visual-design-design-system-q01-o3",
+          "text": "Menggunakan lebih banyak warna"
+        },
+        {
+          "optionId": "visual-design-design-system-q01-o4",
+          "text": "Mengubah semua teks menjadi kapital"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q02",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tombol utama, sekunder, dan teks biasa tampak sama penting. Perbaikan yang paling tepat adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q02-o1",
+          "text": "Membuat semua elemen bergerak"
+        },
+        {
+          "optionId": "visual-design-design-system-q02-o2",
+          "text": "Membangun hierarki melalui ukuran, warna, dan penekanan yang konsisten"
+        },
+        {
+          "optionId": "visual-design-design-system-q02-o3",
+          "text": "Menghilangkan spacing"
+        },
+        {
+          "optionId": "visual-design-design-system-q02-o4",
+          "text": "Menambahkan border berbeda secara acak"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q03",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Design token untuk warna primary bermanfaat karena?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q03-o1",
+          "text": "Token otomatis menjamin kontras untuk semua pasangan warna"
+        },
+        {
+          "optionId": "visual-design-design-system-q03-o2",
+          "text": "Token menentukan sendiri warna yang paling disukai pengguna"
+        },
+        {
+          "optionId": "visual-design-design-system-q03-o3",
+          "text": "Nilainya dapat dipakai konsisten dan diperbarui terpusat"
+        },
+        {
+          "optionId": "visual-design-design-system-q03-o4",
+          "text": "Token mengubah warna raster menjadi vektor"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q04",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sistem tipografi menetapkan heading dan body. Faktor yang paling penting selain ukuran adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q04-o1",
+          "text": "Menggunakan font berbeda pada setiap kartu"
+        },
+        {
+          "optionId": "visual-design-design-system-q04-o2",
+          "text": "Menghindari line-height"
+        },
+        {
+          "optionId": "visual-design-design-system-q04-o3",
+          "text": "Membuat semua teks sama besar"
+        },
+        {
+          "optionId": "visual-design-design-system-q04-o4",
+          "text": "Skala, berat, line-height, dan keterbacaan yang konsisten"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q05",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Warna merah dipakai sebagai satu-satunya penanda error. Risiko utamanya adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q05-o1",
+          "text": "Informasi mungkin tidak terbaca oleh pengguna yang sulit membedakan warna"
+        },
+        {
+          "optionId": "visual-design-design-system-q05-o2",
+          "text": "Halaman selalu menjadi lambat"
+        },
+        {
+          "optionId": "visual-design-design-system-q05-o3",
+          "text": "Teks berubah menjadi tautan"
+        },
+        {
+          "optionId": "visual-design-design-system-q05-o4",
+          "text": "Form otomatis terkirim"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q06",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Spacing antarbagian tidak konsisten. Solusi design system yang membantu adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q06-o1",
+          "text": "Menentukan jarak secara acak setiap komponen"
+        },
+        {
+          "optionId": "visual-design-design-system-q06-o2",
+          "text": "Skala spacing terbatas dengan aturan penggunaan"
+        },
+        {
+          "optionId": "visual-design-design-system-q06-o3",
+          "text": "Menghapus semua padding"
+        },
+        {
+          "optionId": "visual-design-design-system-q06-o4",
+          "text": "Memakai ukuran font sebagai jarak"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q07",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Ikon tanpa label berpotensi tidak dipahami. Cara memperbaikinya adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q07-o1",
+          "text": "Tambahkan animasi saja"
+        },
+        {
+          "optionId": "visual-design-design-system-q07-o2",
+          "text": "Buat ikon lebih abstrak"
+        },
+        {
+          "optionId": "visual-design-design-system-q07-o3",
+          "text": "Gunakan ikon yang familier dan label atau accessible name yang jelas"
+        },
+        {
+          "optionId": "visual-design-design-system-q07-o4",
+          "text": "Hapus fokus keyboard"
+        }
+      ]
+    },
+    {
+      "questionId": "visual-design-design-system-q08",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "visual-design-design-system",
+      "skillName": "Visual design & design system",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Komponen kartu terlihat berbeda-beda di tiga halaman. Langkah yang paling tepat adalah?",
+      "options": [
+        {
+          "optionId": "visual-design-design-system-q08-o1",
+          "text": "Menyalin CSS masing-masing halaman"
+        },
+        {
+          "optionId": "visual-design-design-system-q08-o2",
+          "text": "Memaksa semua konten menjadi satu kartu"
+        },
+        {
+          "optionId": "visual-design-design-system-q08-o3",
+          "text": "Menghapus komponen yang dipakai"
+        },
+        {
+          "optionId": "visual-design-design-system-q08-o4",
+          "text": "Identifikasi pola bersama lalu dokumentasikan komponen dan variasinya"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q01",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Moderator ingin melihat apakah pengguna dapat menemukan riwayat assessment. Instruksi tugas yang baik adalah?",
+      "options": [
+        {
+          "optionId": "usability-testing-q01-o1",
+          "text": "“Buka riwayat assessment Anda.”"
+        },
+        {
+          "optionId": "usability-testing-q01-o2",
+          "text": "“Klik tombol biru di kanan atas.”"
+        },
+        {
+          "optionId": "usability-testing-q01-o3",
+          "text": "“Apakah menu ini mudah?”"
+        },
+        {
+          "optionId": "usability-testing-q01-o4",
+          "text": "“Anda pasti melihat ikon jam?”"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q02",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Saat peserta diam ketika mengalami kesulitan, moderator sebaiknya?",
+      "options": [
+        {
+          "optionId": "usability-testing-q02-o1",
+          "text": "Langsung menunjukkan tombol"
+        },
+        {
+          "optionId": "usability-testing-q02-o2",
+          "text": "Memberi waktu dan prompt netral seperti “Apa yang sedang Anda pikirkan?”"
+        },
+        {
+          "optionId": "usability-testing-q02-o3",
+          "text": "Menyalahkan peserta"
+        },
+        {
+          "optionId": "usability-testing-q02-o4",
+          "text": "Mengakhiri sesi tanpa catatan"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q03",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Kumpulan ukuran kuantitatif apa yang paling berguna untuk menilai keberhasilan tugas usability?",
+      "options": [
+        {
+          "optionId": "usability-testing-q03-o1",
+          "text": "Warna favorit, komentar bebas, dan kesan moderator"
+        },
+        {
+          "optionId": "usability-testing-q03-o2",
+          "text": "Jumlah peserta, jumlah layar, dan ukuran file prototype"
+        },
+        {
+          "optionId": "usability-testing-q03-o3",
+          "text": "Tingkat keberhasilan tugas, waktu penyelesaian, dan jumlah kesalahan"
+        },
+        {
+          "optionId": "usability-testing-q03-o4",
+          "text": "Pendapat desainer, jumlah ide, dan jumlah komponen"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q04",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Empat dari lima peserta gagal pada langkah yang sama. Kesimpulan paling tepat adalah?",
+      "options": [
+        {
+          "optionId": "usability-testing-q04-o1",
+          "text": "Bukti statistik final untuk seluruh populasi"
+        },
+        {
+          "optionId": "usability-testing-q04-o2",
+          "text": "Peserta tidak kompeten"
+        },
+        {
+          "optionId": "usability-testing-q04-o3",
+          "text": "Masalah pasti jaringan"
+        },
+        {
+          "optionId": "usability-testing-q04-o4",
+          "text": "Temuan kuat untuk ditindaklanjuti dan diuji lagi setelah perbaikan"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q05",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Pengujian prototipe dilakukan dengan think-aloud. Apa yang diminta dari peserta?",
+      "options": [
+        {
+          "optionId": "usability-testing-q05-o1",
+          "text": "Mengungkapkan pikiran dan harapan saat mencoba tugas"
+        },
+        {
+          "optionId": "usability-testing-q05-o2",
+          "text": "Membaca semua label keras-keras tanpa tugas"
+        },
+        {
+          "optionId": "usability-testing-q05-o3",
+          "text": "Menilai kinerja moderator"
+        },
+        {
+          "optionId": "usability-testing-q05-o4",
+          "text": "Menghafal layar sebelum mulai"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q06",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Satu peserta memberi saran fitur baru, tetapi tidak ada bukti bahwa kebutuhan itu umum. Tindakan yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "usability-testing-q06-o1",
+          "text": "Langsung prioritaskan sebagai roadmap"
+        },
+        {
+          "optionId": "usability-testing-q06-o2",
+          "text": "Catat sebagai masukan lalu cari bukti pola dan konteks pengguna lain"
+        },
+        {
+          "optionId": "usability-testing-q06-o3",
+          "text": "Abaikan semua masukan peserta"
+        },
+        {
+          "optionId": "usability-testing-q06-o4",
+          "text": "Anggap fitur pasti gagal"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q07",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Untuk membandingkan dua desain tugas, apa yang perlu dijaga agar hasil lebih dapat ditafsirkan?",
+      "options": [
+        {
+          "optionId": "usability-testing-q07-o1",
+          "text": "Moderator memberi petunjuk berbeda"
+        },
+        {
+          "optionId": "usability-testing-q07-o2",
+          "text": "Satu desain diuji di ponsel dan satu di desktop tanpa alasan"
+        },
+        {
+          "optionId": "usability-testing-q07-o3",
+          "text": "Tugas dan kondisi pengujian dibuat sebanding"
+        },
+        {
+          "optionId": "usability-testing-q07-o4",
+          "text": "Mengubah pertanyaan di tengah sesi"
+        }
+      ]
+    },
+    {
+      "questionId": "usability-testing-q08",
+      "pathSlug": "ui-ux-designer",
+      "pathName": "UI/UX Designer",
+      "skillKey": "usability-testing",
+      "skillName": "Usability testing",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Setelah usability test, tim memperbaiki masalah navigasi. Cara memeriksa dampak perbaikan adalah?",
+      "options": [
+        {
+          "optionId": "usability-testing-q08-o1",
+          "text": "Mengandalkan opini pembuat desain"
+        },
+        {
+          "optionId": "usability-testing-q08-o2",
+          "text": "Menghapus catatan sesi sebelumnya"
+        },
+        {
+          "optionId": "usability-testing-q08-o3",
+          "text": "Mengubah metrik setelah melihat hasil"
+        },
+        {
+          "optionId": "usability-testing-q08-o4",
+          "text": "Uji ulang tugas relevan dan bandingkan bukti perilaku"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q01",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Kolom berisi nilai penjualan dan satu baris header. Rumus untuk menjumlahkan B2 sampai B20 adalah?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q01-o1",
+          "text": "=SUM(B2:B20)"
+        },
+        {
+          "optionId": "spreadsheet-q01-o2",
+          "text": "=COUNT(B2:B20)"
+        },
+        {
+          "optionId": "spreadsheet-q01-o3",
+          "text": "=AVERAGE(B2:B20)"
+        },
+        {
+          "optionId": "spreadsheet-q01-o4",
+          "text": "=MAX(B2:B20)"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q02",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Anda ingin menghitung banyak sel berisi angka pada rentang C2:C50. Fungsi yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q02-o1",
+          "text": "COUNTA"
+        },
+        {
+          "optionId": "spreadsheet-q02-o2",
+          "text": "COUNT"
+        },
+        {
+          "optionId": "spreadsheet-q02-o3",
+          "text": "SUMIF"
+        },
+        {
+          "optionId": "spreadsheet-q02-o4",
+          "text": "ROUND"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q03",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Rumus perlu selalu mengambil tarif dari sel F1 saat disalin ke bawah. Referensi mana yang tepat?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q03-o1",
+          "text": "F1"
+        },
+        {
+          "optionId": "spreadsheet-q03-o2",
+          "text": "F$2"
+        },
+        {
+          "optionId": "spreadsheet-q03-o3",
+          "text": "$F$1"
+        },
+        {
+          "optionId": "spreadsheet-q03-o4",
+          "text": "$E1"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q04",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tanggal pada spreadsheet tersimpan sebagai teks sehingga tidak dapat diurutkan kronologis. Langkah yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q04-o1",
+          "text": "Menambah spasi di awal"
+        },
+        {
+          "optionId": "spreadsheet-q04-o2",
+          "text": "Mengubah warna sel"
+        },
+        {
+          "optionId": "spreadsheet-q04-o3",
+          "text": "Mengurutkan berdasarkan warna font"
+        },
+        {
+          "optionId": "spreadsheet-q04-o4",
+          "text": "Konversi ke nilai tanggal dengan format dan locale yang benar"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q05",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Untuk mencari total penjualan hanya untuk kategori “Buku”, fungsi yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q05-o1",
+          "text": "SUMIF"
+        },
+        {
+          "optionId": "spreadsheet-q05-o2",
+          "text": "LEFT"
+        },
+        {
+          "optionId": "spreadsheet-q05-o3",
+          "text": "TODAY"
+        },
+        {
+          "optionId": "spreadsheet-q05-o4",
+          "text": "CONCAT"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q06",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Pivot table menampilkan jumlah transaksi per wilayah. Saat data sumber bertambah, apa yang perlu dilakukan agar pivot memakai baris baru?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q06-o1",
+          "text": "Mengubah label wilayah"
+        },
+        {
+          "optionId": "spreadsheet-q06-o2",
+          "text": "Perluas sumber atau refresh pivot sesuai konfigurasi"
+        },
+        {
+          "optionId": "spreadsheet-q06-o3",
+          "text": "Menyalin angka total secara manual"
+        },
+        {
+          "optionId": "spreadsheet-q06-o4",
+          "text": "Menghapus semua filter"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q07",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Satu kolom berisi angka tersimpan sebagai teks. Cara mendeteksi sebelum analisis adalah?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q07-o1",
+          "text": "Mengganti nama kolom"
+        },
+        {
+          "optionId": "spreadsheet-q07-o2",
+          "text": "Mengurutkan warna sel"
+        },
+        {
+          "optionId": "spreadsheet-q07-o3",
+          "text": "Periksa tipe/format dan uji operasi numerik atau konversi"
+        },
+        {
+          "optionId": "spreadsheet-q07-o4",
+          "text": "Menghapus header"
+        }
+      ]
+    },
+    {
+      "questionId": "spreadsheet-q08",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "spreadsheet",
+      "skillName": "Spreadsheet",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Pengguna ingin menyorot nilai di bawah target tanpa mengubah isi sel. Fitur yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "spreadsheet-q08-o1",
+          "text": "Data validation dengan batas nilai minimum"
+        },
+        {
+          "optionId": "spreadsheet-q08-o2",
+          "text": "Sort ascending pada kolom nilai"
+        },
+        {
+          "optionId": "spreadsheet-q08-o3",
+          "text": "Custom number format yang mengganti nilai menjadi teks"
+        },
+        {
+          "optionId": "spreadsheet-q08-o4",
+          "text": "Conditional formatting dengan aturan nilai"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q01",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tabel `skills` BakatKita menyimpan kolom `id`, `name`, `description`, dan `level_descriptions`. Query mana yang mencari skill dengan nama yang diberikan tanpa menggabungkan input langsung ke SQL?",
+      "options": [
+        {
+          "optionId": "sql-q01-o1",
+          "text": "SELECT id, name FROM skills WHERE name = ?;"
+        },
+        {
+          "optionId": "sql-q01-o2",
+          "text": "SELECT id, name FROM skills WHERE name = input;"
+        },
+        {
+          "optionId": "sql-q01-o3",
+          "text": "GET skills WHERE name = ?;"
+        },
+        {
+          "optionId": "sql-q01-o4",
+          "text": "UPDATE skills SET name = ?;"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q02",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Query harus menghitung jumlah enrollment untuk tiap career_path_id. Klausa pengelompokan yang diperlukan adalah?",
+      "options": [
+        {
+          "optionId": "sql-q02-o1",
+          "text": "ORDER BY career_path_id"
+        },
+        {
+          "optionId": "sql-q02-o2",
+          "text": "GROUP BY career_path_id"
+        },
+        {
+          "optionId": "sql-q02-o3",
+          "text": "LIMIT career_path_id"
+        },
+        {
+          "optionId": "sql-q02-o4",
+          "text": "HAVING career_path_id"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q03",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tampilkan path meski belum memiliki enrollment. Jenis join yang sesuai dari career_paths ke enrollments adalah?",
+      "options": [
+        {
+          "optionId": "sql-q03-o1",
+          "text": "INNER JOIN"
+        },
+        {
+          "optionId": "sql-q03-o2",
+          "text": "CROSS JOIN wajib"
+        },
+        {
+          "optionId": "sql-q03-o3",
+          "text": "LEFT JOIN"
+        },
+        {
+          "optionId": "sql-q03-o4",
+          "text": "SELF JOIN"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q04",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa fungsi PRIMARY KEY pada tabel?",
+      "options": [
+        {
+          "optionId": "sql-q04-o1",
+          "text": "Mengurutkan hasil selalu"
+        },
+        {
+          "optionId": "sql-q04-o2",
+          "text": "Menggandakan data"
+        },
+        {
+          "optionId": "sql-q04-o3",
+          "text": "Menghapus kebutuhan query"
+        },
+        {
+          "optionId": "sql-q04-o4",
+          "text": "Mengidentifikasi setiap baris secara unik dan tidak null"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q05",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Anda perlu mencari email persis dan input berasal dari pengguna. Praktik query yang aman adalah?",
+      "options": [
+        {
+          "optionId": "sql-q05-o1",
+          "text": "Prepared statement dengan placeholder"
+        },
+        {
+          "optionId": "sql-q05-o2",
+          "text": "Menggabungkan string input ke SQL"
+        },
+        {
+          "optionId": "sql-q05-o3",
+          "text": "Menambahkan komentar SQL ke input"
+        },
+        {
+          "optionId": "sql-q05-o4",
+          "text": "Menjalankan query di browser"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q06",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Gunakan `HAVING` dibanding `WHERE` ketika kondisi merujuk pada?",
+      "options": [
+        {
+          "optionId": "sql-q06-o1",
+          "text": "Kolom mentah sebelum grouping saja"
+        },
+        {
+          "optionId": "sql-q06-o2",
+          "text": "Hasil agregasi seperti COUNT(*) per grup"
+        },
+        {
+          "optionId": "sql-q06-o3",
+          "text": "Nama database"
+        },
+        {
+          "optionId": "sql-q06-o4",
+          "text": "Urutan kolom SELECT"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q07",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Mengapa indeks pada kolom filter dapat membantu query?",
+      "options": [
+        {
+          "optionId": "sql-q07-o1",
+          "text": "Selalu membuat semua query tercepat"
+        },
+        {
+          "optionId": "sql-q07-o2",
+          "text": "Menghapus duplikat otomatis"
+        },
+        {
+          "optionId": "sql-q07-o3",
+          "text": "Dapat mengurangi baris yang perlu dipindai, dengan biaya ruang dan tulis"
+        },
+        {
+          "optionId": "sql-q07-o4",
+          "text": "Menggantikan foreign key"
+        }
+      ]
+    },
+    {
+      "questionId": "sql-q08",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "sql",
+      "skillName": "SQL",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Tabel `answers` memiliki `attempt_id` yang merujuk tabel attempts. Constraint yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "sql-q08-o1",
+          "text": "CHECK"
+        },
+        {
+          "optionId": "sql-q08-o2",
+          "text": "DEFAULT"
+        },
+        {
+          "optionId": "sql-q08-o3",
+          "text": "VIEW"
+        },
+        {
+          "optionId": "sql-q08-o4",
+          "text": "FOREIGN KEY"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q01",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Setelah data diverifikasi, satu nilai waktu penyelesaian jauh lebih besar dari nilai lain. Ukuran pusat mana yang biasanya lebih tahan terhadap pencilan?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q01-o1",
+          "text": "Median"
+        },
+        {
+          "optionId": "statistik-dasar-q01-o2",
+          "text": "Mean"
+        },
+        {
+          "optionId": "statistik-dasar-q01-o3",
+          "text": "Range"
+        },
+        {
+          "optionId": "statistik-dasar-q01-o4",
+          "text": "Varians"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q02",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dalam sampel, mean nilai adalah 10 dan median 10. Apa yang dapat disimpulkan?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q02-o1",
+          "text": "Distribusi pasti normal"
+        },
+        {
+          "optionId": "statistik-dasar-q02-o2",
+          "text": "Keduanya sama pada data ini, tetapi bentuk distribusi belum dapat dipastikan"
+        },
+        {
+          "optionId": "statistik-dasar-q02-o3",
+          "text": "Tidak ada pencilan"
+        },
+        {
+          "optionId": "statistik-dasar-q02-o4",
+          "text": "Semua nilai sama dengan 10"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q03",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Peluang sukses satu percobaan adalah 0,2. Dalam 100 percobaan independen, jumlah sukses harapan adalah?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q03-o1",
+          "text": "2"
+        },
+        {
+          "optionId": "statistik-dasar-q03-o2",
+          "text": "50"
+        },
+        {
+          "optionId": "statistik-dasar-q03-o3",
+          "text": "20"
+        },
+        {
+          "optionId": "statistik-dasar-q03-o4",
+          "text": "80"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q04",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Korelasi positif antara waktu belajar dan skor membuktikan waktu belajar menyebabkan skor naik. Penilaian ini?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q04-o1",
+          "text": "Benar selalu"
+        },
+        {
+          "optionId": "statistik-dasar-q04-o2",
+          "text": "Benar jika sampelnya kecil"
+        },
+        {
+          "optionId": "statistik-dasar-q04-o3",
+          "text": "Salah karena korelasi hanya negatif"
+        },
+        {
+          "optionId": "statistik-dasar-q04-o4",
+          "text": "Salah; korelasi menunjukkan asosiasi, bukan bukti sebab-akibat"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q05",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Sebuah sampel diambil hanya dari pengguna yang aktif setiap hari. Risiko utama adalah?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q05-o1",
+          "text": "Bias seleksi sehingga hasil kurang mewakili seluruh pengguna"
+        },
+        {
+          "optionId": "statistik-dasar-q05-o2",
+          "text": "Kesalahan pembulatan"
+        },
+        {
+          "optionId": "statistik-dasar-q05-o3",
+          "text": "Tidak ada variasi"
+        },
+        {
+          "optionId": "statistik-dasar-q05-o4",
+          "text": "Data menjadi kategorikal"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q06",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Apa arti simpangan baku yang lebih besar pada dua kelompok dengan satuan sama?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q06-o1",
+          "text": "Rata-rata selalu lebih tinggi"
+        },
+        {
+          "optionId": "statistik-dasar-q06-o2",
+          "text": "Nilai lebih tersebar dari rata-rata secara umum"
+        },
+        {
+          "optionId": "statistik-dasar-q06-o3",
+          "text": "Jumlah sampel pasti lebih banyak"
+        },
+        {
+          "optionId": "statistik-dasar-q06-o4",
+          "text": "Distribusi pasti simetris"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q07",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dalam 20 pengguna, 5 menyelesaikan tugas. Tingkat penyelesaian adalah?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q07-o1",
+          "text": "5%"
+        },
+        {
+          "optionId": "statistik-dasar-q07-o2",
+          "text": "20%"
+        },
+        {
+          "optionId": "statistik-dasar-q07-o3",
+          "text": "25%"
+        },
+        {
+          "optionId": "statistik-dasar-q07-o4",
+          "text": "40%"
+        }
+      ]
+    },
+    {
+      "questionId": "statistik-dasar-q08",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "statistik-dasar",
+      "skillName": "Statistik dasar",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Eksperimen A/B mengacak pengguna ke dua varian. Manfaat utama randomisasi adalah?",
+      "options": [
+        {
+          "optionId": "statistik-dasar-q08-o1",
+          "text": "Menjamin hasil signifikan"
+        },
+        {
+          "optionId": "statistik-dasar-q08-o2",
+          "text": "Menghilangkan kebutuhan ukuran sampel"
+        },
+        {
+          "optionId": "statistik-dasar-q08-o3",
+          "text": "Membuktikan semua pengguna sama"
+        },
+        {
+          "optionId": "statistik-dasar-q08-o4",
+          "text": "Mengurangi perbedaan sistematis antar kelompok pada awal eksperimen"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q01",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Anda ingin membandingkan jumlah kategori produk yang tidak berurutan. Visual yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q01-o1",
+          "text": "Bar chart"
+        },
+        {
+          "optionId": "visualisasi-data-q01-o2",
+          "text": "Line chart dengan garis kontinu"
+        },
+        {
+          "optionId": "visualisasi-data-q01-o3",
+          "text": "Pie chart 3D"
+        },
+        {
+          "optionId": "visualisasi-data-q01-o4",
+          "text": "Scatter plot waktu"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q02",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Data penjualan bulanan ingin menunjukkan perubahan dari waktu ke waktu. Pilihan yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q02-o1",
+          "text": "Donut chart"
+        },
+        {
+          "optionId": "visualisasi-data-q02-o2",
+          "text": "Line chart dengan sumbu waktu berurutan"
+        },
+        {
+          "optionId": "visualisasi-data-q02-o3",
+          "text": "Word cloud"
+        },
+        {
+          "optionId": "visualisasi-data-q02-o4",
+          "text": "Peta tanpa lokasi"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q03",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Grafik batang dimulai dari 95, bukan nol, sehingga perbedaan kecil tampak dramatis. Masalahnya adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q03-o1",
+          "text": "Warna grafik terlalu sedikit"
+        },
+        {
+          "optionId": "visualisasi-data-q03-o2",
+          "text": "Label selalu harus vertikal"
+        },
+        {
+          "optionId": "visualisasi-data-q03-o3",
+          "text": "Sumbu terpotong dapat menyesatkan perbandingan panjang batang"
+        },
+        {
+          "optionId": "visualisasi-data-q03-o4",
+          "text": "Grafik tidak bisa memiliki judul"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q04",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dua variabel numerik ingin diperiksa hubungannya. Visualisasi awal yang sesuai adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q04-o1",
+          "text": "Stacked bar kategori tunggal"
+        },
+        {
+          "optionId": "visualisasi-data-q04-o2",
+          "text": "Tabel warna saja"
+        },
+        {
+          "optionId": "visualisasi-data-q04-o3",
+          "text": "Pie chart"
+        },
+        {
+          "optionId": "visualisasi-data-q04-o4",
+          "text": "Scatter plot"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q05",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Peta membandingkan jumlah kasus antarwilayah dengan populasi sangat berbeda. Apa yang perlu dipertimbangkan?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q05-o1",
+          "text": "Tampilkan rasio kasus per 1.000 penduduk jika itu sesuai dengan pertanyaan analisis"
+        },
+        {
+          "optionId": "visualisasi-data-q05-o2",
+          "text": "Pertahankan jumlah absolut karena populasi tidak pernah relevan"
+        },
+        {
+          "optionId": "visualisasi-data-q05-o3",
+          "text": "Hilangkan skala agar perbedaan wilayah tidak terlihat"
+        },
+        {
+          "optionId": "visualisasi-data-q05-o4",
+          "text": "Urutkan nama wilayah tanpa mengubah cara membandingkan nilainya"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q06",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Legenda grafik memakai merah dan hijau saja untuk kategori. Perbaikan aksesibilitas adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q06-o1",
+          "text": "Gunakan merah lebih terang"
+        },
+        {
+          "optionId": "visualisasi-data-q06-o2",
+          "text": "Tambahkan label/pola atau perbedaan bentuk selain warna"
+        },
+        {
+          "optionId": "visualisasi-data-q06-o3",
+          "text": "Hilangkan semua teks"
+        },
+        {
+          "optionId": "visualisasi-data-q06-o4",
+          "text": "Gunakan animasi berkedip"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q07",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dashboard memiliki 18 grafik tanpa urutan visual. Langkah pertama untuk memperjelasnya adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q07-o1",
+          "text": "Menambahkan 18 warna baru"
+        },
+        {
+          "optionId": "visualisasi-data-q07-o2",
+          "text": "Mengecilkan semua judul"
+        },
+        {
+          "optionId": "visualisasi-data-q07-o3",
+          "text": "Tentukan pertanyaan utama dan prioritaskan metrik sesuai keputusan pengguna"
+        },
+        {
+          "optionId": "visualisasi-data-q07-o4",
+          "text": "Menghapus filter tanpa tinjauan"
+        }
+      ]
+    },
+    {
+      "questionId": "visualisasi-data-q08",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "visualisasi-data",
+      "skillName": "Visualisasi data",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Skala warna bergradasi digunakan untuk nilai berurutan. Prinsip yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "visualisasi-data-q08-o1",
+          "text": "Acak warna setiap titik"
+        },
+        {
+          "optionId": "visualisasi-data-q08-o2",
+          "text": "Hilangkan satuan nilai"
+        },
+        {
+          "optionId": "visualisasi-data-q08-o3",
+          "text": "Gunakan palet kategori yang sama untuk setiap rentang"
+        },
+        {
+          "optionId": "visualisasi-data-q08-o4",
+          "text": "Gunakan gradasi konsisten dan sertakan legenda yang jelas"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q01",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Dataset berisi baris duplikat akibat impor dua kali. Sebelum menghapus, tindakan yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q01-o1",
+          "text": "Tentukan kunci/aturan duplikat dan verifikasi dampaknya"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q01-o2",
+          "text": "Hapus semua baris yang mirip"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q01-o3",
+          "text": "Mengganti seluruh ID"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q01-o4",
+          "text": "Mengabaikan duplikat"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q02",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Kolom usia memiliki nilai -4. Cara penanganan yang tepat adalah?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q02-o1",
+          "text": "Ubah semua nilai negatif menjadi 0 tanpa catatan"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q02-o2",
+          "text": "Tandai sebagai nilai tidak valid, telusuri sumber, lalu dokumentasikan koreksi/eksklusi"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q02-o3",
+          "text": "Hapus seluruh kolom"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q02-o4",
+          "text": "Anggap usia -4 sebagai kategori baru"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q03",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "easy",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Beberapa nilai hilang pada kolom pendapatan. Langkah awal yang baik adalah?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q03-o1",
+          "text": "Isi semuanya dengan nol tanpa evaluasi"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q03-o2",
+          "text": "Menghapus semua baris dataset"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q03-o3",
+          "text": "Pahami pola dan penyebab missing sebelum imputasi atau eksklusi"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q03-o4",
+          "text": "Mengganti nama kolom"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q04",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Format tanggal campur antara DD/MM/YYYY dan MM/DD/YYYY. Risiko utamanya adalah?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q04-o1",
+          "text": "Jumlah kolom bertambah"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q04-o2",
+          "text": "ID menjadi unik otomatis"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q04-o3",
+          "text": "Nilai numerik berubah menjadi persen"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q04-o4",
+          "text": "Tanggal dapat salah ditafsirkan saat parsing"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q05",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Analisis menunjukkan jumlah keluhan naik setelah perubahan layanan. Sebelum menyimpulkan dampak sebab-akibat, analis perlu?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q05-o1",
+          "text": "Memeriksa tren dasar, perubahan volume pengguna, faktor lain, dan desain pembanding"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q05-o2",
+          "text": "Menyatakan perubahan layanan pasti penyebabnya"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q05-o3",
+          "text": "Menghapus data sebelum perubahan"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q05-o4",
+          "text": "Hanya memilih grafik yang mendukung"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q06",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Insight akan disampaikan kepada pimpinan yang perlu menentukan tindakan. Alur cerita data yang efektif adalah?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q06-o1",
+          "text": "Semua tabel mentah tanpa ringkasan"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q06-o2",
+          "text": "Konteks, temuan utama, bukti relevan, lalu implikasi/tindakan"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q06-o3",
+          "text": "Kesimpulan tanpa sumber data"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q06-o4",
+          "text": "Mulai dari detail teknis paling kecil"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q07",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "hard",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Setelah menggabungkan dua tabel, jumlah baris meningkat tiga kali. Pemeriksaan pertama sebaiknya?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q07-o1",
+          "text": "Menghapus dua pertiga baris secara acak"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q07-o2",
+          "text": "Mengganti semua null menjadi 1"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q07-o3",
+          "text": "Periksa kardinalitas join dan duplikat pada kunci penggabung"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q07-o4",
+          "text": "Mengurutkan berdasarkan nama"
+        }
+      ]
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q08",
+      "pathSlug": "data-analyst",
+      "pathName": "Data Analyst",
+      "skillKey": "data-cleaning-storytelling",
+      "skillName": "Data cleaning & storytelling",
+      "format": "single_choice",
+      "difficulty": "medium",
+      "sourceStatus": "DEMO_ONLY_REQUIRES_HUMAN_REVIEW",
+      "text": "Agar analisis dapat direproduksi, catatan cleaning minimal sebaiknya memuat?",
+      "options": [
+        {
+          "optionId": "data-cleaning-storytelling-q08-o1",
+          "text": "Hanya ringkasan insight tanpa langkah pengolahan"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q08-o2",
+          "text": "Salinan data mentah tanpa catatan perubahan"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q08-o3",
+          "text": "Daftar penerima laporan dan jadwal presentasi"
+        },
+        {
+          "optionId": "data-cleaning-storytelling-q08-o4",
+          "text": "Sumber data, aturan transformasi, asumsi, dan jumlah baris terdampak"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+Root repository: git status --short
+ M AGENTS.md
+ M PRD.md
+ M app/(dashboard)/achievements/page.js
+ M app/(dashboard)/certificates/page.js
+ M app/(dashboard)/dashboard/page.js
+ M app/(dashboard)/learning/page.js
+ M app/(dashboard)/roadmap/page.js
+ M app/(dashboard)/skill-assessment/page.js
+ M app/(dashboard)/submissions/page.js
+ M app/(public)/career-discovery/page.js
+ M app/(public)/career-paths/[slug]/page.js
+ M app/(public)/login/page.js
+ M app/(public)/register/page.js
+ M app/api/auth/demo-login/route.js
+ M app/api/auth/demo-logout/route.js
+ M app/api/auth/register/route.js
+ M app/api/dashboard/route.js
+ M app/api/enrollments/route.js
+ M app/api/roadmap/route.js
+ M app/api/skill-gaps/route.js
+ M app/globals.css
+ M app/layout.jsx
+ M app/page.jsx
+ m bakatkita-db
+ M components/career-paths/start-learning-demo.js
+ M components/landing-page/landing-header.js
+ M components/learning/learning-view.js
+ M components/roadmap/roadmap-view.js
+ M components/skill-assessment/skill-assessment-preview.js
+ M components/ui/development-page.js
+ M docs/srs/phase-2-curriculum/API_CONTRACT.md
+ M docs/srs/phase-2-curriculum/BUSINESS_RULES.md
+ M docs/srs/phase-2-curriculum/CURRICULUM_API_IMPACT.md
+ M docs/srs/phase-2-curriculum/CURRICULUM_DATABASE_IMPACT.md
+ M docs/srs/phase-2-curriculum/CURRICULUM_MAPPING_SUMMARY.md
+ M docs/srs/phase-2-curriculum/CURRICULUM_SPECIFICATION.md
+ M docs/srs/phase-2-curriculum/DATABASE_TECHNICAL_DESIGN.md
+ M docs/srs/phase-2-curriculum/DATA_ANALYST_CURRICULUM.md
+ M docs/srs/phase-2-curriculum/IMPLEMENTATION_CHECKLIST.md
+ M docs/srs/phase-2-curriculum/PHASE_2_3_DATABASE_PREFLIGHT_DESIGN.md
+ M docs/srs/phase-2-curriculum/PHASE_2_3_DOCUMENTATION_CORRECTION_REPORT.md
+ M docs/srs/phase-2-curriculum/PHASE_2_3_PRD_ALIGNMENT_MATRIX.md
+ M docs/srs/phase-2-curriculum/PHASE_2_3_REMAINING_DESIGN_REVIEW.md
+ M docs/srs/phase-2-curriculum/PHASE_2_OPEN_DECISIONS.md
+ M docs/srs/phase-2-curriculum/SKILL_MODULE_MAPPING.md
+ M docs/srs/phase-2-curriculum/UI_UX_DESIGNER_CURRICULUM.md
+ M docs/srs/phase-2-curriculum/WEB_DEVELOPER_CURRICULUM.md
+ M lib/auth/session.js
+ M lib/auth/user.js
+ M lib/validations/auth.js
+ M package-lock.json
+ M package.json
+?? .codex-backup-20261116-092543/
+?? app/(dashboard)/layout.js
+?? app/(dashboard)/roadmap/loading.js
+?? app/(dashboard)/skill-gaps/
+?? app/(public)/career-discovery/layout.js
+?? app/(public)/career-paths/layout.js
+?? app/(public)/career-paths/page.js
+?? app/(public)/certificates/
+?? app/(public)/program-belajar/
+?? app/api/admin/
+?? app/api/auth/login/
+?? app/api/certificates/
+?? app/api/curriculum/
+?? app/api/programs/
+?? app/checkout/
+?? app/pembayaran/
+?? artifacts/dashboard-qa/
+?? artifacts/dashboard-redesign/
+?? artifacts/elearning-qa/
+?? components/auth/
+?? components/dashboard/
+?? components/elearning/
+?? components/landing-page/public-footer.js
+?? components/landing-page/public-site-layout.js
+?? components/learning/curriculum-lesson-view.js
+?? components/learning/free-course-enrollment-action.js
+?? components/skill-gaps/
+?? data/
+?? docs/audit/
+?? docs/database/
+?? docs/phase-04/
+?? docs/proposed-migrations/
+?? docs/srs/implementation-readiness/
+?? docs/srs/phase-2-curriculum/ADDITIONAL_50_LESSON_PROPOSAL.md
+?? docs/srs/phase-2-curriculum/API_DESIGN_PROPOSAL.md
+?? docs/srs/phase-2-curriculum/AUDIT_TAHAP_5_REPORT.md
+?? docs/srs/phase-2-curriculum/DATABASE_DESIGN_PROPOSAL.md
+?? docs/srs/phase-2-curriculum/DECISION_LOG.md
+?? docs/srs/phase-2-curriculum/ELEARNING_IMPLEMENTATION_AUDIT.md
+?? docs/srs/phase-2-curriculum/MASTER_5B_K_TO_Q_ROADMAP_COMPLETION_REPORT.md
+?? docs/srs/phase-2-curriculum/P9_DOCUMENTATION_RECONCILIATION_REPORT.md
+?? docs/srs/phase-2-curriculum/P9_SIMULATED_PRODUCT_OWNER_DECISIONS.md
+?? docs/srs/phase-2-curriculum/PRD_PRE_STAGE_15_4_SNAPSHOT.md
+?? docs/srs/phase-2-curriculum/PROGRAM_01_HTML_CSS_CURRICULUM.md
+?? docs/srs/phase-2-curriculum/PROGRAM_DOMAIN_ARCHITECTURE_PROPOSAL.md
+?? docs/srs/phase-2-curriculum/PROGRAM_DOMAIN_FK_AND_INDEX_CATALOG.md
+?? docs/srs/phase-2-curriculum/PROGRAM_DOMAIN_PHYSICAL_DATA_DICTIONARY.md
+?? docs/srs/phase-2-curriculum/SPRINT_4B_TECHNICAL_DATABASE_DESIGN.md
+?? docs/srs/phase-2-curriculum/SPRINT_4D_LESSON_CONTENT_SPECIFICATION.md
+?? docs/srs/phase-2-curriculum/SPRINT_4E_PROGRAM_01_LESSON_CONTENT_BLUEPRINT.md
+?? docs/srs/phase-2-curriculum/SPRINT_4F_PRODUCT_SME_DECISION_PACK.md
+?? docs/srs/phase-2-curriculum/SPRINT_4G_PROTOTYPE_READINESS_AUDIT.md
+?? docs/srs/phase-2-curriculum/SPRINT_4H_B_PROGRAM_DOMAIN_FOUNDATION_DESIGN.md
+?? docs/srs/phase-2-curriculum/SPRINT_4H_C_DESIGN_CORRECTION_VALIDATION.md
+?? docs/srs/phase-2-curriculum/SPRINT_4H_DATABASE_DISCOVERY_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_4I_TECHNICAL_DESIGN_CONSOLIDATION.md
+?? docs/srs/phase-2-curriculum/SPRINT_4J_ARCHITECTURE_DECISIONS_AND_MIGRATION_READINESS.md
+?? docs/srs/phase-2-curriculum/SPRINT_4K_FINAL_SCHEMA_AND_MIGRATION_BLUEPRINT.md
+?? docs/srs/phase-2-curriculum/SPRINT_4L_PRODUCT_DECISIONS_AND_ENVIRONMENT_DISCOVERY_PREPARATION.md
+?? docs/srs/phase-2-curriculum/SPRINT_4M_DECISION_CLOSURE_AND_MIGRATION_READINESS.md
+?? docs/srs/phase-2-curriculum/SPRINT_5A_FINAL_DATABASE_DESIGN.md
+?? docs/srs/phase-2-curriculum/SPRINT_5A_PHYSICAL_SCHEMA_READINESS_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5A_TRIGGER_COMPATIBILITY_TEST_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_A_PHYSICAL_DDL_AND_RECOVERY_CLOSURE.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_B1_PHYSICAL_SCHEMA_COMPLETION.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_B2_DECISION_SCHEMA_VERIFIER_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_C_TARGET_PHYSICAL_SCHEMA_CLOSURE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_DATABASE_MIGRATION_PREFLIGHT_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_D_E_COMBINED_COMPLETION_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_D_MIGRATION_0009_DRAFT_DESIGN.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_D_MYSQL_VERIFICATION_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_E_DATA_ENVIRONMENT_READINESS_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_F_ENROLLMENT_CONSTRAINT_AND_PROGRAM_DOMAIN_CATALOG.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_F_MIGRATION_0009_DRAFT_UPDATE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_G_CONSUMER_COMPATIBILITY_AUDIT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_G_FK_INDEX_AND_MAPPING_REVIEW.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_G_MIGRATION_0009_REVIEW.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_G_PROGRAM_DOMAIN_FIELD_CLOSURE.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_G_VERIFIER_COVERAGE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_CONSUMER_HANDOFF_MATRIX.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_FK_INDEX_MAPPING_CLOSURE.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_K41_DECISION_PACKAGE.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_OWNER_DECISION_PROPOSALS.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_PROGRAM_DOMAIN_SCHEMA_CLOSURE.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_SCHEMA_FREEZE_READINESS.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_H_UNRESOLVED_DECISION_REGISTER.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_I_OWNER_DECISION_RATIFICATION_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_J_CONSUMER_HANDOFF_GAP_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_J_LEGACY_MAPPING_PREFLIGHT_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_J_PHYSICAL_SCHEMA_CLOSURE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_J_SCHEMA_FREEZE_GATE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_K_K41_OWNER_DECISION_CLOSURE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_L_VERIFIER_PHYSICAL_CONTRACT_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_M_LEGACY_MAPPING_EVIDENCE_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_N_CONSUMER_HANDOFF_VALIDATION_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_O_SCHEMA_FREEZE_REVIEW_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_P_MYSQL_VERIFICATION_REPORT.md
+?? docs/srs/phase-2-curriculum/SPRINT_5B_Q_MIGRATION_READINESS_REPORT.md
+?? docs/srs/phase-2-curriculum/STAGE_15_3_FINAL_CONSISTENCY_AUDIT_REPORT.md
+?? docs/srs/phase-2-curriculum/STAGE_15_4_LIMITED_REFERENCE_CORRECTION_REPORT.md
+?? docs/srs/phase-2-curriculum/STAGE_15_4_PRD_RECONCILIATION_REPORT.md
+?? docs/srs/phase-2-curriculum/STAGE_15_5_PRD_INTEGRATION_REPORT.md
+?? docs/srs/phase-2-curriculum/migration-drafts/
+?? docs/srs/phase-2-curriculum/phase02-planning/
+?? lib/auth/login-redirect.js
+?? lib/auth/login.js
+?? lib/elearning/
+?? lib/programs/
+?? public/images/branding/
+?? public/images/dashboard/
+?? tests/certificate-claim-contract.test.js
+?? tests/curriculum-contract.test.js
+?? tests/elearning-mock-purchase.test.js
+?? tests/program-detail-display-contract.test.js
+?? tests/program-enrollment-contract.test.js
+?? tests/program-image-map.test.js
+?? tests/program-review-contract.test.js
+
+Nested bakatkita-db repository: git status --short
+ M db/contract/schema-contract.json
+ M db/migrate.js
+ M db/reset-local.js
+ M db/verify-schema.js
+ M package.json
+ M tests/db/contract.test.js
+ M tests/db/migration-guard.test.js
+ M tests/db/violations.data.js
+?? db/contract/target-schema-contract.json
+?? db/migrations/0009_program_database_foundation.sql
+?? db/migrations/0010_program_integrity_hardening.sql
+?? db/migrations/0011_parent_candidate_keys.sql
+?? db/migrations/0012_program_catalog_certification_support.sql
+?? db/preflight-program-01.js
+?? db/refresh-schema-contract.js
+?? db/schema-verifier-core.js
+?? db/seed-phase03-scratch-prerequisites.js
+?? db/seeds/seed-program-01.js
+?? db/validate-program-integrity.js
+?? tests/fixtures/
+?? tests/unit/

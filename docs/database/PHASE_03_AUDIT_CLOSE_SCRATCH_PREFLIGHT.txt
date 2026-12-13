@@ -1,0 +1,398 @@
+﻿READ_ONLY_FINAL_PREFLIGHT host=127.0.0.1 port=3306 database=bakatkita_phase03_audit_close_20261130_test
+{
+  "mode": "READ_ONLY",
+  "database": "bakatkita_phase03_audit_close_20261130_test",
+  "mysqlVersion": "8.4.3",
+  "expectedMysql": "8.4.3",
+  "targetState": "HARDENED_0001_0010",
+  "migrationFiles": [
+    {
+      "version": "0001",
+      "name": "domain_a_akun_sistem",
+      "checksum": "876bfa5fcacafd4ab2aa76059821baecf0e0b7d790240a8aeb850bdc6da70aa7"
+    },
+    {
+      "version": "0002",
+      "name": "domain_b_karier_skill",
+      "checksum": "c8115126583981c2501e028ee83de03882c11ee2bdb38043bc1e4eeaf76e4be3"
+    },
+    {
+      "version": "0003",
+      "name": "domain_d_kelas_konten",
+      "checksum": "e36e3af67e854fb7606ce62210cef0b777ac29bac82ba02acfa2dc3501dbddc1"
+    },
+    {
+      "version": "0004",
+      "name": "domain_c_journey_peserta",
+      "checksum": "4a4b9e65af9c762aa3423d05e896a6f35c03185af0252229908a6772c5cc2f3e"
+    },
+    {
+      "version": "0005",
+      "name": "domain_e_progres_review",
+      "checksum": "46f194aab0785beeaacda4514de9026c09d1aacece6da61ad5294f98dc0439cb"
+    },
+    {
+      "version": "0006",
+      "name": "domain_f_pencapaian_sertifikat",
+      "checksum": "cdf8252e332c8147f64c73938e2eb01a4ea14b9f54042327c98f25b7355b4547"
+    },
+    {
+      "version": "0007",
+      "name": "seed_referensi",
+      "checksum": "9888667823b60b2a13f72915d5866bf635a419039fca48c1b69803d203ba5e40"
+    },
+    {
+      "version": "0008",
+      "name": "skill_assessment_snapshots",
+      "checksum": "23b6274f498d52a8a5174e9d907f525b88e07578198d76191b3542580e55d1dc"
+    },
+    {
+      "version": "0009",
+      "name": "program_database_foundation",
+      "checksum": "76bb66216175dd4a39d6226aa60b15d3bb4384f9ed7dc6a388f54bfdcfad544c"
+    },
+    {
+      "version": "0010",
+      "name": "program_integrity_hardening",
+      "checksum": "6dc8ec3af36a44869aae1a2cec5deefc04cf44d0c00c18d12874afcab95972bf"
+    }
+  ],
+  "migrationLedger": [
+    {
+      "kind": "migration",
+      "version": "0001",
+      "name": "domain_a_akun_sistem",
+      "checksum": "876bfa5fcacafd4ab2aa76059821baecf0e0b7d790240a8aeb850bdc6da70aa7",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0002",
+      "name": "domain_b_karier_skill",
+      "checksum": "c8115126583981c2501e028ee83de03882c11ee2bdb38043bc1e4eeaf76e4be3",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0003",
+      "name": "domain_d_kelas_konten",
+      "checksum": "e36e3af67e854fb7606ce62210cef0b777ac29bac82ba02acfa2dc3501dbddc1",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0004",
+      "name": "domain_c_journey_peserta",
+      "checksum": "4a4b9e65af9c762aa3423d05e896a6f35c03185af0252229908a6772c5cc2f3e",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0005",
+      "name": "domain_e_progres_review",
+      "checksum": "46f194aab0785beeaacda4514de9026c09d1aacece6da61ad5294f98dc0439cb",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0006",
+      "name": "domain_f_pencapaian_sertifikat",
+      "checksum": "cdf8252e332c8147f64c73938e2eb01a4ea14b9f54042327c98f25b7355b4547",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0007",
+      "name": "seed_referensi",
+      "checksum": "9888667823b60b2a13f72915d5866bf635a419039fca48c1b69803d203ba5e40",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0008",
+      "name": "skill_assessment_snapshots",
+      "checksum": "23b6274f498d52a8a5174e9d907f525b88e07578198d76191b3542580e55d1dc",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0009",
+      "name": "program_database_foundation",
+      "checksum": "76bb66216175dd4a39d6226aa60b15d3bb4384f9ed7dc6a388f54bfdcfad544c",
+      "status": "APPLIED"
+    },
+    {
+      "kind": "migration",
+      "version": "0010",
+      "name": "program_integrity_hardening",
+      "checksum": "6dc8ec3af36a44869aae1a2cec5deefc04cf44d0c00c18d12874afcab95972bf",
+      "status": "APPLIED"
+    }
+  ],
+  "checksumMismatch": [],
+  "tablesPresent": [
+    "achievements",
+    "audit_logs",
+    "auth_tokens",
+    "career_paths",
+    "certificates",
+    "class_moderations",
+    "classes",
+    "consents",
+    "curriculum_versions",
+    "discovery_answers",
+    "discovery_attempts",
+    "discovery_questions",
+    "discovery_recommendations",
+    "enrollments",
+    "files",
+    "material_progress",
+    "materials",
+    "mentor_profiles",
+    "module_progress",
+    "modules",
+    "notifications",
+    "oauth_accounts",
+    "path_riasec_profiles",
+    "path_skills",
+    "profiles",
+    "program_payments",
+    "program_reviews",
+    "programs",
+    "project_progress",
+    "projects",
+    "quiz_attempt_answers",
+    "quiz_attempts",
+    "quiz_question_options",
+    "quiz_questions",
+    "quizzes",
+    "review_assignments",
+    "review_scores",
+    "reviews",
+    "roadmap_items",
+    "roadmaps",
+    "rubric_criteria",
+    "rubrics",
+    "satisfaction_surveys",
+    "schema_migrations",
+    "skill_assessment_answers",
+    "skill_assessment_attempts",
+    "skill_assessment_option_snapshots",
+    "skill_assessment_question_snapshots",
+    "skill_assessment_results",
+    "skill_prerequisites",
+    "skill_question_options",
+    "skill_questions",
+    "skills",
+    "status_history",
+    "submissions",
+    "system_settings",
+    "user_achievements",
+    "users"
+  ],
+  "requiredColumns": [
+    {
+      "table": "classes",
+      "column": "program_id",
+      "present": true
+    },
+    {
+      "table": "classes",
+      "column": "curriculum_version_id",
+      "present": true
+    },
+    {
+      "table": "modules",
+      "column": "program_id",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "program_id",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "curriculum_version_id",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "attempt_no",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "payment_id",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "payment_verified_at",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "archived_at",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "active_program_user_id",
+      "present": true
+    },
+    {
+      "table": "enrollments",
+      "column": "active_program_id",
+      "present": true
+    },
+    {
+      "table": "certificates",
+      "column": "program_id",
+      "present": true
+    },
+    {
+      "table": "certificates",
+      "column": "issued_program_user_key",
+      "present": true
+    },
+    {
+      "table": "certificates",
+      "column": "issued_program_key",
+      "present": true
+    },
+    {
+      "table": "programs",
+      "column": "price_idr",
+      "present": true
+    },
+    {
+      "table": "programs",
+      "column": "status",
+      "present": true
+    },
+    {
+      "table": "curriculum_versions",
+      "column": "program_id",
+      "present": true
+    },
+    {
+      "table": "curriculum_versions",
+      "column": "version_no",
+      "present": true
+    },
+    {
+      "table": "curriculum_versions",
+      "column": "status",
+      "present": true
+    },
+    {
+      "table": "program_payments",
+      "column": "user_id",
+      "present": true
+    },
+    {
+      "table": "program_payments",
+      "column": "program_id",
+      "present": true
+    },
+    {
+      "table": "program_payments",
+      "column": "status",
+      "present": true
+    },
+    {
+      "table": "program_payments",
+      "column": "verified_paid_at",
+      "present": true
+    }
+  ],
+  "duplicateOrdering": [
+    {
+      "table": "quiz_questions",
+      "columns": [
+        "quiz_id",
+        "position"
+      ],
+      "duplicateGroups": 1
+    }
+  ],
+  "triggers": [
+    {
+      "TRIGGER_NAME": "trg_certificates_validate_identity_bi",
+      "EVENT_MANIPULATION": "INSERT",
+      "EVENT_OBJECT_TABLE": "certificates",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_certificates_validate_identity_bu",
+      "EVENT_MANIPULATION": "UPDATE",
+      "EVENT_OBJECT_TABLE": "certificates",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_enrollments_validate_bi",
+      "EVENT_MANIPULATION": "INSERT",
+      "EVENT_OBJECT_TABLE": "enrollments",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_enrollments_validate_bu",
+      "EVENT_MANIPULATION": "UPDATE",
+      "EVENT_OBJECT_TABLE": "enrollments",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_modules_validate_program_bi",
+      "EVENT_MANIPULATION": "INSERT",
+      "EVENT_OBJECT_TABLE": "modules",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_modules_validate_program_bu",
+      "EVENT_MANIPULATION": "UPDATE",
+      "EVENT_OBJECT_TABLE": "modules",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_program_reviews_lock_after_issue_delete",
+      "EVENT_MANIPULATION": "DELETE",
+      "EVENT_OBJECT_TABLE": "program_reviews",
+      "ACTION_TIMING": "BEFORE"
+    },
+    {
+      "TRIGGER_NAME": "trg_program_reviews_lock_after_issue_update",
+      "EVENT_MANIPULATION": "UPDATE",
+      "EVENT_OBJECT_TABLE": "program_reviews",
+      "ACTION_TIMING": "BEFORE"
+    }
+  ],
+  "counts": {
+    "classes": 5,
+    "modules": 9,
+    "materials": 25,
+    "enrollments": 4,
+    "module_progress": 3,
+    "material_progress": 0,
+    "quizzes": 7,
+    "quiz_questions": 28,
+    "quiz_question_options": 103,
+    "quiz_attempts": 1,
+    "projects": 3,
+    "project_progress": 2,
+    "submissions": 3,
+    "reviews": 2,
+    "certificates": 6,
+    "files": 0,
+    "programs": 1,
+    "program_payments": 0,
+    "curriculum_versions": 1,
+    "program_reviews": 0
+  },
+  "archivedEnrollmentCount": 2,
+  "duplicateActiveProgramKeys": 0,
+  "blockers": [
+    "Duplicate natural ordering keys exist: [{\"table\":\"quiz_questions\",\"columns\":[\"quiz_id\",\"position\"],\"duplicateGroups\":1}].",
+    "Archived enrollment rows exist in the hardened schema; reconcile archive metadata before treating this scratch target as clean."
+  ]
+}

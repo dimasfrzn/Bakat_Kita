@@ -1,0 +1,774 @@
+{
+  "title": "BakatKita Private Demo Answer Key",
+  "classification": "INTERNAL_DEMO_ONLY_NOT_FOR_PARTICIPANT_API",
+  "answers": [
+    {
+      "questionId": "html-css-q01",
+      "correctOptionId": "html-css-q01-o1",
+      "explanation": "Elemen button memberi semantik tombol dan dukungan keyboard bawaan; labelnya tetap perlu menjelaskan tindakan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q02",
+      "correctOptionId": "html-css-q02-o2",
+      "explanation": "h1 menyatakan heading tingkat teratas; tampilan dapat diatur dengan CSS.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q03",
+      "correctOptionId": "html-css-q03-o3",
+      "explanation": "Grid responsif mengatur kolom dan dapat berubah mengikuti lebar container.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q04",
+      "correctOptionId": "html-css-q04-o4",
+      "explanation": "Kontras warna yang memadai membantu keterbacaan; dekorasi tidak memperbaiki kontras.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q05",
+      "correctOptionId": "html-css-q05-o1",
+      "explanation": "Alt kosong menandai gambar dekoratif agar dilewati pembaca layar.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q06",
+      "correctOptionId": "html-css-q06-o2",
+      "explanation": "Lebar luar = 200 + 40 padding + 4 border = 244px.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q07",
+      "correctOptionId": "html-css-q07-o3",
+      "explanation": "Pasangan for/id menghubungkan label secara eksplisit dengan kontrol.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "html-css-q08",
+      "correctOptionId": "html-css-q08-o4",
+      "explanation": "Breakpoint dapat menyusun ulang navigasi sambil mempertahankan akses pada layar kecil.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q01",
+      "correctOptionId": "javascript-q01-o1",
+      "explanation": "Perkalian dievaluasi lebih dahulu: 2 + (3 × 4) = 14.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q02",
+      "correctOptionId": "javascript-q02-o2",
+      "explanation": "Konversi dan validasi eksplisit mencegah konkatenasi string serta nilai tidak valid.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q03",
+      "correctOptionId": "javascript-q03-o3",
+      "explanation": "const melindungi binding, bukan membekukan isi objek.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q04",
+      "correctOptionId": "javascript-q04-o4",
+      "explanation": "then menangani pemenuhan Promise dan berjalan melalui antrean microtask.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q05",
+      "correctOptionId": "javascript-q05-o1",
+      "explanation": "map menghasilkan array baru dengan satu hasil transformasi untuk setiap elemen; forEach tidak mengembalikan array hasil.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q06",
+      "correctOptionId": "javascript-q06-o2",
+      "explanation": "Karena perilaku historis bahasa, typeof null menghasilkan \"object\".",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q07",
+      "correctOptionId": "javascript-q07-o3",
+      "explanation": "fetch perlu diperiksa melalui response.ok untuk status HTTP; try/catch menangani rejection jaringan, error HTTP yang dilempar, dan kegagalan parsing.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "javascript-q08",
+      "correctOptionId": "javascript-q08-o4",
+      "explanation": "filter membuat array baru yang hanya memuat elemen dengan predicate bernilai true.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q01",
+      "correctOptionId": "framework-react-q01-o1",
+      "explanation": "useState menyimpan nilai antar render dan setter memicu render berikutnya.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q02",
+      "correctOptionId": "framework-react-q02-o2",
+      "explanation": "Cleanup melepaskan listener sebelum efek dijalankan ulang atau komponen dilepas.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q03",
+      "correctOptionId": "framework-react-q03-o3",
+      "explanation": "Props adalah jalur data deklaratif dari komponen induk ke anak.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q04",
+      "correctOptionId": "framework-react-q04-o4",
+      "explanation": "Bentuk fungsional menghindari pembacaan closure state yang sudah usang.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q05",
+      "correctOptionId": "framework-react-q05-o1",
+      "explanation": "Identitas stabil menjaga state elemen tetap terkait dengan item yang benar.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q06",
+      "correctOptionId": "framework-react-q06-o2",
+      "explanation": "React membandingkan dependency dan menjalankan ulang efek jika ada perubahan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q07",
+      "correctOptionId": "framework-react-q07-o3",
+      "explanation": "value dan onChange menjaga DOM tetap sinkron dengan state React.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "framework-react-q08",
+      "correctOptionId": "framework-react-q08-o4",
+      "explanation": "React.memo adalah optimasi render berbasis props, bukan jaminan global.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q01",
+      "correctOptionId": "rest-api-database-dasar-q01-o1",
+      "explanation": "GET digunakan untuk mengambil representasi resource tanpa meminta perubahan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q02",
+      "correctOptionId": "rest-api-database-dasar-q02-o2",
+      "explanation": "201 Created menyatakan resource baru berhasil dibuat.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q03",
+      "correctOptionId": "rest-api-database-dasar-q03-o3",
+      "explanation": "Prepared/bound parameters memisahkan data dari sintaks SQL.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q04",
+      "correctOptionId": "rest-api-database-dasar-q04-o4",
+      "explanation": "Foreign key menegakkan integritas referensial antar tabel.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q05",
+      "correctOptionId": "rest-api-database-dasar-q05-o1",
+      "explanation": "400 menunjukkan request tidak dapat diproses karena format atau input tidak valid.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q06",
+      "correctOptionId": "rest-api-database-dasar-q06-o2",
+      "explanation": "Transaksi memberi sifat atomik untuk sekumpulan perubahan database.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q07",
+      "correctOptionId": "rest-api-database-dasar-q07-o3",
+      "explanation": "401 menunjukkan kredensial autentikasi tidak tersedia atau tidak valid.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "rest-api-database-dasar-q08",
+      "correctOptionId": "rest-api-database-dasar-q08-o4",
+      "explanation": "Baris terpisah dengan foreign key menjaga struktur relasional dan memungkinkan banyak jawaban.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q01",
+      "correctOptionId": "git-github-q01-o1",
+      "explanation": "git status merangkum file yang berubah dan apakah perubahannya sudah berada di staging area.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q02",
+      "correctOptionId": "git-github-q02-o2",
+      "explanation": "git commit membuat snapshot dari perubahan yang sudah di-stage.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q03",
+      "correctOptionId": "git-github-q03-o3",
+      "explanation": "Pull request menyediakan review dan diskusi sebelum merge.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q04",
+      "correctOptionId": "git-github-q04-o4",
+      "explanation": "git fetch mengambil objek/ref remote tanpa mengubah branch kerja saat ini.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q05",
+      "correctOptionId": "git-github-q05-o1",
+      "explanation": "Konflik diselesaikan dengan mengedit hasil gabungan dan men-stage file.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q06",
+      "correctOptionId": "git-github-q06-o2",
+      "explanation": "restore --staged mengeluarkan perubahan dari index sambil mempertahankan file kerja.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q07",
+      "correctOptionId": "git-github-q07-o3",
+      "explanation": "Branch memberi garis kerja terpisah untuk perubahan tertentu.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "git-github-q08",
+      "correctOptionId": "git-github-q08-o4",
+      "explanation": "git revert membuat commit baru yang membalik perubahan tanpa menulis ulang riwayat bersama.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q01",
+      "correctOptionId": "deployment-q01-o1",
+      "explanation": "Konfigurasi sensitif sebaiknya disediakan melalui secret/environment configuration platform.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q02",
+      "correctOptionId": "deployment-q02-o2",
+      "explanation": "Staging digunakan untuk validasi rilis sebelum production.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q03",
+      "correctOptionId": "deployment-q03-o3",
+      "explanation": "Log runtime memberi bukti error server dan konteks request.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q04",
+      "correctOptionId": "deployment-q04-o4",
+      "explanation": "Cache dan jalur aset yang tidak tepat sering menyebabkan aset rilis lama atau 404.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q05",
+      "correctOptionId": "deployment-q05-o1",
+      "explanation": "Build yang konsisten membuat hasil rilis dapat direproduksi dan ditelusuri.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q06",
+      "correctOptionId": "deployment-q06-o2",
+      "explanation": "Perubahan kompatibel dan mitigasi mengurangi risiko saat versi kode berganti.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q07",
+      "correctOptionId": "deployment-q07-o3",
+      "explanation": "Health check memeriksa kesiapan layanan untuk menerima trafik.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "deployment-q08",
+      "correctOptionId": "deployment-q08-o4",
+      "explanation": "Investigasi log dan perubahan rilis membantu menentukan mitigasi; rollback terkontrol membatasi dampak bila diperlukan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q01",
+      "correctOptionId": "riset-pengguna-q01-o1",
+      "explanation": "Observasi tugas menunjukkan perilaku dan hambatan yang benar-benar terjadi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q02",
+      "correctOptionId": "riset-pengguna-q02-o2",
+      "explanation": "Pertanyaan dan kriteria peserta menjaga riset fokus serta relevan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q03",
+      "correctOptionId": "riset-pengguna-q03-o3",
+      "explanation": "Pertanyaan pengalaman konkret bersifat terbuka dan tidak menyarankan jawaban.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q04",
+      "correctOptionId": "riset-pengguna-q04-o4",
+      "explanation": "Sampel kecil dan tidak representatif membatasi generalisasi temuan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q05",
+      "correctOptionId": "riset-pengguna-q05-o1",
+      "explanation": "Screener menyaring kandidat berdasarkan karakteristik yang relevan dengan studi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q06",
+      "correctOptionId": "riset-pengguna-q06-o2",
+      "explanation": "Persetujuan dan perlindungan data menjaga hak serta privasi peserta.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q07",
+      "correctOptionId": "riset-pengguna-q07-o3",
+      "explanation": "Pengelompokan pola berbasis bukti membantu membedakan temuan dari anekdot.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "riset-pengguna-q08",
+      "correctOptionId": "riset-pengguna-q08-o4",
+      "explanation": "Tree test menguji keberhasilan menemukan tujuan pada struktur navigasi tanpa dipengaruhi tampilan visual.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q01",
+      "correctOptionId": "wireframing-q01-o1",
+      "explanation": "Wireframe low-fidelity membantu fokus pada struktur dan hierarki.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q02",
+      "correctOptionId": "wireframing-q02-o2",
+      "explanation": "Struktur wireframe perlu menjelaskan alur dan elemen yang dibutuhkan pengguna.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q03",
+      "correctOptionId": "wireframing-q03-o3",
+      "explanation": "Hierarki dan kedekatan konteks membantu pengguna menemukan tindakan berikutnya.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q04",
+      "correctOptionId": "wireframing-q04-o4",
+      "explanation": "Anotasi menyampaikan interaksi dan aturan yang tidak terlihat pada gambar statis.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q05",
+      "correctOptionId": "wireframing-q05-o1",
+      "explanation": "Pengelompokan berdasarkan model mental pengguna mengurangi beban pencarian.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q06",
+      "correctOptionId": "wireframing-q06-o2",
+      "explanation": "Perbedaan breakpoint dapat mengubah urutan dan interaksi, sehingga perlu direncanakan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q07",
+      "correctOptionId": "wireframing-q07-o3",
+      "explanation": "Desain mobile perlu menjaga akses pada informasi penting dengan pola yang sesuai.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "wireframing-q08",
+      "correctOptionId": "wireframing-q08-o4",
+      "explanation": "Konten realistis mengungkap kebutuhan ruang dan struktur yang mungkin tertutup placeholder.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q01",
+      "correctOptionId": "prototyping-figma-q01-o1",
+      "explanation": "Prototype interaction menghubungkan trigger pada elemen ke frame tujuan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q02",
+      "correctOptionId": "prototyping-figma-q02-o2",
+      "explanation": "Component dan instance memudahkan pemakaian ulang serta pembaruan konsisten.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q03",
+      "correctOptionId": "prototyping-figma-q03-o3",
+      "explanation": "Auto Layout menata elemen berdasarkan ukuran konten dan jarak yang ditentukan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q04",
+      "correctOptionId": "prototyping-figma-q04-o4",
+      "explanation": "Variants menyatukan variasi komponen dalam satu set dengan property yang jelas.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q05",
+      "correctOptionId": "prototyping-figma-q05-o1",
+      "explanation": "State sukses membuat hasil interaksi dapat diuji dalam prototype.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q06",
+      "correctOptionId": "prototyping-figma-q06-o2",
+      "explanation": "Nama yang bermakna membantu tim memahami struktur desain.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q07",
+      "correctOptionId": "prototyping-figma-q07-o3",
+      "explanation": "Pengecekan alur dan akses mencegah hambatan teknis saat pengujian.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "prototyping-figma-q08",
+      "correctOptionId": "prototyping-figma-q08-o4",
+      "explanation": "Override dapat mempertahankan nilai lokal; audit atau reset override mengembalikan konsistensi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q01",
+      "correctOptionId": "visual-design-design-system-q01-o1",
+      "explanation": "Kontras yang cukup mendukung keterbacaan bagi beragam pengguna.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q02",
+      "correctOptionId": "visual-design-design-system-q02-o2",
+      "explanation": "Hierarki visual mengarahkan perhatian pada tindakan dan informasi penting.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q03",
+      "correctOptionId": "visual-design-design-system-q03-o3",
+      "explanation": "Token menjadi sumber nilai bersama agar antarkomponen konsisten; kontras tetap perlu diperiksa.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q04",
+      "correctOptionId": "visual-design-design-system-q04-o4",
+      "explanation": "Sistem tipografi mengatur beberapa atribut agar hierarki dan keterbacaan terjaga.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q05",
+      "correctOptionId": "visual-design-design-system-q05-o1",
+      "explanation": "Status sebaiknya juga disampaikan melalui teks, ikon, atau bentuk, bukan warna saja.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q06",
+      "correctOptionId": "visual-design-design-system-q06-o2",
+      "explanation": "Skala spacing memberi ritme dan konsistensi antar layout.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q07",
+      "correctOptionId": "visual-design-design-system-q07-o3",
+      "explanation": "Label membantu pemahaman; accessible name juga penting untuk teknologi bantu.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visual-design-design-system-q08",
+      "correctOptionId": "visual-design-design-system-q08-o4",
+      "explanation": "Pola dan varian terdokumentasi mengurangi inkonsistensi tanpa menghapus kebutuhan konteks.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q01",
+      "correctOptionId": "usability-testing-q01-o1",
+      "explanation": "Tugas berorientasi tujuan tanpa memberi petunjuk langkah spesifik.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q02",
+      "correctOptionId": "usability-testing-q02-o2",
+      "explanation": "Prompt netral mengundang pemikiran tanpa mengarahkan solusi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q03",
+      "correctOptionId": "usability-testing-q03-o3",
+      "explanation": "Keberhasilan, waktu, dan kesalahan adalah metrik kuantitatif; komentar dapat dicatat terpisah sebagai data kualitatif.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q04",
+      "correctOptionId": "usability-testing-q04-o4",
+      "explanation": "Pola berulang dalam sampel kecil penting, tetapi tidak otomatis mewakili semua populasi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q05",
+      "correctOptionId": "usability-testing-q05-o1",
+      "explanation": "Think-aloud membantu memahami alasan dan ekspektasi selama interaksi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q06",
+      "correctOptionId": "usability-testing-q06-o2",
+      "explanation": "Saran individu perlu ditafsirkan bersama bukti, tujuan, dan temuan lain.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q07",
+      "correctOptionId": "usability-testing-q07-o3",
+      "explanation": "Kondisi setara mengurangi faktor pembaur saat membandingkan desain.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "usability-testing-q08",
+      "correctOptionId": "usability-testing-q08-o4",
+      "explanation": "Pengujian ulang mengumpulkan bukti apakah perubahan mengurangi masalah.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q01",
+      "correctOptionId": "spreadsheet-q01-o1",
+      "explanation": "SUM menjumlahkan nilai numerik dalam rentang.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q02",
+      "correctOptionId": "spreadsheet-q02-o2",
+      "explanation": "COUNT menghitung sel numerik; COUNTA menghitung sel yang tidak kosong.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q03",
+      "correctOptionId": "spreadsheet-q03-o3",
+      "explanation": "Referensi absolut $F$1 mengunci kolom dan baris saat rumus disalin.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q04",
+      "correctOptionId": "spreadsheet-q04-o4",
+      "explanation": "Tanggal harus dikenali sebagai nilai tanggal agar operasi urut dan hitung benar.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q05",
+      "correctOptionId": "spreadsheet-q05-o1",
+      "explanation": "SUMIF menjumlahkan nilai yang memenuhi satu kriteria.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q06",
+      "correctOptionId": "spreadsheet-q06-o2",
+      "explanation": "Pivot harus membaca rentang sumber terbaru dan diperbarui.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q07",
+      "correctOptionId": "spreadsheet-q07-o3",
+      "explanation": "Pemeriksaan tipe mencegah angka teks terlewat dalam agregasi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "spreadsheet-q08",
+      "correctOptionId": "spreadsheet-q08-o4",
+      "explanation": "Conditional formatting mengubah tampilan berdasarkan aturan tanpa mengubah nilai yang tersimpan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q01",
+      "correctOptionId": "sql-q01-o1",
+      "explanation": "SELECT membaca data dan placeholder `?` memungkinkan nilai nama diikat sebagai parameter; tabel skills tidak memiliki kolom is_active.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q02",
+      "correctOptionId": "sql-q02-o2",
+      "explanation": "GROUP BY membentuk grup agar agregat dihitung per path.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q03",
+      "correctOptionId": "sql-q03-o3",
+      "explanation": "LEFT JOIN mempertahankan seluruh baris dari tabel kiri meski tidak ada pasangan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q04",
+      "correctOptionId": "sql-q04-o4",
+      "explanation": "Primary key memberi identitas unik untuk setiap baris.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q05",
+      "correctOptionId": "sql-q05-o1",
+      "explanation": "Placeholder binding mencegah input diperlakukan sebagai sintaks SQL.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q06",
+      "correctOptionId": "sql-q06-o2",
+      "explanation": "HAVING menyaring grup berdasarkan nilai agregat.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q07",
+      "correctOptionId": "sql-q07-o3",
+      "explanation": "Indeks membantu pencarian tertentu tetapi menambah storage dan biaya pembaruan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "sql-q08",
+      "correctOptionId": "sql-q08-o4",
+      "explanation": "Foreign key memastikan referensi attempt yang dipakai valid.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q01",
+      "correctOptionId": "statistik-dasar-q01-o1",
+      "explanation": "Median berbasis posisi dan biasanya lebih tahan terhadap nilai ekstrem daripada mean.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q02",
+      "correctOptionId": "statistik-dasar-q02-o2",
+      "explanation": "Kesamaan mean dan median saja tidak cukup untuk membuktikan bentuk distribusi.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q03",
+      "correctOptionId": "statistik-dasar-q03-o3",
+      "explanation": "Nilai harapan binomial adalah n × p = 100 × 0,2 = 20.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q04",
+      "correctOptionId": "statistik-dasar-q04-o4",
+      "explanation": "Hubungan dapat dipengaruhi variabel lain dan tidak otomatis kausal.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q05",
+      "correctOptionId": "statistik-dasar-q05-o1",
+      "explanation": "Sampel tersebut mengecualikan pengguna dengan pola aktivitas lain.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q06",
+      "correctOptionId": "statistik-dasar-q06-o2",
+      "explanation": "Simpangan baku mengukur sebaran nilai sekitar mean dalam satuan data.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q07",
+      "correctOptionId": "statistik-dasar-q07-o3",
+      "explanation": "5 dibagi 20 dikali 100% menghasilkan 25%.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "statistik-dasar-q08",
+      "correctOptionId": "statistik-dasar-q08-o4",
+      "explanation": "Randomisasi membantu menyeimbangkan faktor pembaur secara rata-rata.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q01",
+      "correctOptionId": "visualisasi-data-q01-o1",
+      "explanation": "Bar chart memudahkan perbandingan nilai antar kategori.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q02",
+      "correctOptionId": "visualisasi-data-q02-o2",
+      "explanation": "Line chart menunjukkan tren pada urutan waktu.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q03",
+      "correctOptionId": "visualisasi-data-q03-o3",
+      "explanation": "Panjang bar menyiratkan perbandingan besaran; pemotongan baseline dapat melebih-lebihkan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q04",
+      "correctOptionId": "visualisasi-data-q04-o4",
+      "explanation": "Scatter plot memperlihatkan pasangan nilai dan pola hubungan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q05",
+      "correctOptionId": "visualisasi-data-q05-o1",
+      "explanation": "Denominator seperti jumlah penduduk dapat membuat perbandingan lebih sepadan; pilih denominator sesuai pertanyaan dan jelaskan satuannya.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q06",
+      "correctOptionId": "visualisasi-data-q06-o2",
+      "explanation": "Redundansi visual membantu pengguna yang tidak membedakan warna tertentu.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q07",
+      "correctOptionId": "visualisasi-data-q07-o3",
+      "explanation": "Tujuan analisis menentukan hierarki dan grafik yang benar-benar diperlukan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "visualisasi-data-q08",
+      "correctOptionId": "visualisasi-data-q08-o4",
+      "explanation": "Gradasi dan legenda membantu pembaca memahami urutan serta besaran nilai.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q01",
+      "correctOptionId": "data-cleaning-storytelling-q01-o1",
+      "explanation": "Definisi duplikat harus berdasarkan aturan data agar rekaman sah tidak ikut terhapus.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q02",
+      "correctOptionId": "data-cleaning-storytelling-q02-o2",
+      "explanation": "Nilai anomali perlu ditelusuri dan penanganannya dicatat, bukan dibetulkan sembarang.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q03",
+      "correctOptionId": "data-cleaning-storytelling-q03-o3",
+      "explanation": "Pola missing dapat memengaruhi bias dan menentukan metode penanganan.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q04",
+      "correctOptionId": "data-cleaning-storytelling-q04-o4",
+      "explanation": "Format ambigu dapat membalik hari dan bulan sehingga perlu aturan parsing eksplisit.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q05",
+      "correctOptionId": "data-cleaning-storytelling-q05-o1",
+      "explanation": "Perubahan bersamaan dan denominasi dapat menjelaskan kenaikan tanpa kausalitas langsung.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q06",
+      "correctOptionId": "data-cleaning-storytelling-q06-o2",
+      "explanation": "Urutan tersebut membantu audiens memahami temuan dan keputusan yang didukung.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q07",
+      "correctOptionId": "data-cleaning-storytelling-q07-o3",
+      "explanation": "Join many-to-many yang tidak diharapkan dapat menggandakan baris.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    },
+    {
+      "questionId": "data-cleaning-storytelling-q08",
+      "correctOptionId": "data-cleaning-storytelling-q08-o4",
+      "explanation": "Catatan sumber, aturan, asumsi, dan dampak memungkinkan proses ditelusuri dan diulang.",
+      "internalStatus": "PRIVATE_DEMO_ANSWER_KEY"
+    }
+  ]
+}

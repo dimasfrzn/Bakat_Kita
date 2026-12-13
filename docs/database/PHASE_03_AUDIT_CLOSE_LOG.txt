@@ -1,0 +1,67 @@
+# Phase 03 audit close execution log
+
+Date: 2026-11-30 (Asia/Bangkok)
+
+## Administrative closure
+
+**Official status: FINAL APPROVED**  
+**Owner approval date: 30 November 2026**
+
+The owner approves the Phase 03 baseline: 57 tables; 107 foreign keys with `ON UPDATE/DELETE RESTRICT`; 45 composite foreign keys; 65/65 integrity assertions; 125/125 repository tests; MySQL 8.4.3.
+
+Immutable migration checksums: 0009 `0009_program_database_foundation.sql` - `76bb66216175dd4a39d6226aa60b15d3bb4384f9ed7dc6a388f54bfdcfad544c`; 0010 `0010_program_integrity_hardening.sql` - `6dc8ec3af36a44869aae1a2cec5deefc04cf44d0c00c18d12874afcab95972bf`. The 0010 filename is copied from the validation report's migration strategy evidence.
+
+Guardrails remain active: `bakatkita_dev` stays at baseline migrations 0001-0008; Program 01 stays DRAFT at Rp0; publication remains prohibited until all editorial readiness blockers are resolved; Phase 04 has not started and is not implemented.
+
+The prior `READY FOR FINAL OWNER APPROVAL` closing status below is historical and is superseded by this owner decision. Historical execution results and findings are retained.
+
+## Change boundary
+
+- Changed `bakatkita-db/db/validate-program-integrity.js`, `bakatkita-db/db/migrate.js`, `bakatkita-db/db/reset-local.js`, `bakatkita-db/tests/db/migration-guard.test.js`, and Phase 03 audit documentation/logs.
+- Migrations 0009 and 0010 were not edited. No Phase 04 work was performed.
+- `DECISION_LOG.md`, curriculum JSON, instructional materials, and Program 01 content were not changed.
+
+## Approved scratch target and migration run
+
+- Approved target: `bakatkita_phase03_audit_close_20261130_test`.
+- Pre-reset read-only connection check: `DB_NAME` matched the approved target; host `127.0.0.1`, port `3306`, MySQL server hostname `Dwie`, version `8.4.3`; the target schema did not exist before reset.
+- `reset-local.js` printed the exact target and reset only this `_test` database. The reset applied migrations 0001 through 0010 in order. No migration was rerun after this successful fresh migration.
+- Reset protection rejects `bakatkita_dev` before opening a connection. The repository test covers this guard.
+
+## Findings closed
+
+1. Class identity DML negative cases ran inside the validator's transaction and rolled back:
+   - Update `classes.program_id` for a Class referenced by a Module: `ER_ROW_IS_REFERENCED_2`, errno `1451`.
+   - Update `classes.program_id` for a Class referenced by an Enrollment: `ER_ROW_IS_REFERENCED_2`, errno `1451`.
+   - Update `classes.curriculum_version_id` for a Class referenced by an Enrollment: `ER_ROW_IS_REFERENCED_2`, errno `1451`.
+   - Validator passed 65 assertions. Row counts for all monitored tables matched before and after rollback.
+
+2. Migration runner hardening:
+   - Applied ledger records must match both migration filename name and checksum; mismatch stops `up`.
+   - Non-dry-run `up` allows `_test` and `_sandbox` by default, prints the target before proceeding, and rejects other targets before any connection unless `--allow-target` is explicit.
+   - `status` and `up --dry-run` target-selection behavior was left unchanged.
+   - Tests cover name mismatch, unsafe-target rejection, and the explicit `--allow-target` path without connecting to an unsafe target.
+
+3. Reset hardening:
+   - `reset-local.js` only allows `_test` and `_sandbox` names and local hosts; `_dev` is rejected before connection. It prints the target before issuing DROP/CREATE.
+
+## Verification evidence
+
+- MySQL: `8.4.3`.
+- Full `npm test`: `125` passed, `0` failed. See [PHASE_03_AUDIT_CLOSE_TEST_LOG.txt](./PHASE_03_AUDIT_CLOSE_TEST_LOG.txt).
+- `db/validate-program-integrity.js`: `65` assertions passed; rollback counts matched. See [PHASE_03_AUDIT_CLOSE_VALIDATOR_LOG.txt](./PHASE_03_AUDIT_CLOSE_VALIDATOR_LOG.txt).
+- `db/verify-schema.js`: passed read-only; 57 tables, 107 FKs, 45 composite FKs, 91 unique keys, 31 CHECKs, 22 generated columns, and 8 triggers. See [PHASE_03_AUDIT_CLOSE_SCHEMA_VERIFY_LOG.txt](./PHASE_03_AUDIT_CLOSE_SCHEMA_VERIFY_LOG.txt).
+- Migration ledger: 10 rows, all APPLIED; every version, name, and checksum matches current migration files.
+- 0009 checksum before/after: `76bb66216175dd4a39d6226aa60b15d3bb4384f9ed7dc6a388f54bfdcfad544c` / `76bb66216175dd4a39d6226aa60b15d3bb4384f9ed7dc6a388f54bfdcfad544c`.
+- 0010 checksum before/after: `6dc8ec3af36a44869aae1a2cec5deefc04cf44d0c00c18d12874afcab95972bf` / `6dc8ec3af36a44869aae1a2cec5deefc04cf44d0c00c18d12874afcab95972bf`.
+- Program 01 first seed created the expected structure and stayed BLOCKED for documented content/resource gaps. The second seed inserted nothing, updated 0, skipped 164 matches, and reported 0 conflicts. The seeder returns status 2 for BLOCKED publication readiness. See [first seed](./PHASE_03_AUDIT_CLOSE_SEED_FIRST_LOG.txt) and [second seed](./PHASE_03_AUDIT_CLOSE_SEED_SECOND_LOG.txt).
+- Validator confirms Program 01 price is `0` and Program, Version, and Class remain DRAFT.
+- A separate final read-only query confirms all 10 ledger rows match migration files and reports Program 01 price `0`, Program DRAFT, Version 1 DRAFT, and Class DRAFT. See [PHASE_03_AUDIT_CLOSE_LEDGER_PILOT_CHECK.txt](./PHASE_03_AUDIT_CLOSE_LEDGER_PILOT_CHECK.txt).
+- Final `bakatkita_dev` check was read-only: `BASELINE_0001_0008`, MySQL 8.4.3, Program tables/columns absent, blockers empty. No DDL, DML, reset, seed, or migration was run against `bakatkita_dev`. See [PHASE_03_AUDIT_CLOSE_DEV_PREFLIGHT.txt](./PHASE_03_AUDIT_CLOSE_DEV_PREFLIGHT.txt).
+- Final read-only preflight on the audit scratch confirms `HARDENED_0001_0010` and no checksum mismatch. It also finds one duplicate quiz-question order group and archived enrollment fixture rows left by `npm test` on this disposable target. The independent schema-contract verifier still passes. This residue is limited to the audit scratch. See [PHASE_03_AUDIT_CLOSE_SCRATCH_PREFLIGHT.txt](./PHASE_03_AUDIT_CLOSE_SCRATCH_PREFLIGHT.txt).
+
+## Remaining items
+
+Program 01 remains DRAFT and is not publication-ready. Editorial blockers include approved instructional bodies/status, quiz explanations, verified video/file mappings, and the project brief/rubric. The audit scratch retains test-suite rows that trigger the noted duplicate-order/archive preflight findings; the scratch database is disposable. Payment settlement, service-layer concurrency, publication eligibility, and issuance workflow remain outside Phase 03.
+
+**Historical closing status:** `READY FOR FINAL OWNER APPROVAL`. Superseded by the dated administrative decision above: `FINAL APPROVED`.

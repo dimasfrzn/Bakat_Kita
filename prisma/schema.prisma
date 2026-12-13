@@ -1,0 +1,1365 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model achievements {
+  id                BigInt                      @id @default(autoincrement()) @db.UnsignedBigInt
+  code              String                      @unique(map: "uq_achievements_1") @db.VarChar(50)
+  name              String                      @db.VarChar(80)
+  description       String                      @db.VarChar(255)
+  trigger_event     String                      @db.VarChar(40)
+  condition_type    achievements_condition_type
+  threshold         Int?                        @db.UnsignedInt
+  is_active         Boolean                     @default(true)
+  created_at        DateTime                    @default(now()) @db.DateTime(0)
+  user_achievements user_achievements[]
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model audit_logs {
+  id          BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  actor_id    BigInt   @db.UnsignedBigInt
+  action      String   @db.VarChar(60)
+  target_type String?  @db.VarChar(40)
+  target_id   BigInt?  @db.UnsignedBigInt
+  details     Json?
+  created_at  DateTime @default(now()) @db.DateTime(0)
+  users       users    @relation(fields: [actor_id], references: [id], onUpdate: Restrict, map: "fk_audit_logs_1")
+
+  @@index([actor_id], map: "fk_audit_logs_1")
+  @@index([created_at], map: "idx_audit_logs_created")
+  @@index([target_type, target_id], map: "idx_audit_logs_target")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model auth_tokens {
+  id         BigInt           @id @default(autoincrement()) @db.UnsignedBigInt
+  token_hash String           @unique(map: "uq_auth_tokens_1") @db.Char(64)
+  type       auth_tokens_type
+  user_id    BigInt           @db.UnsignedBigInt
+  expires_at DateTime         @db.DateTime(0)
+  used_at    DateTime?        @db.DateTime(0)
+  created_at DateTime         @default(now()) @db.DateTime(0)
+  users      users            @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_auth_tokens_1")
+
+  @@index([user_id], map: "fk_auth_tokens_1")
+  @@index([expires_at], map: "idx_auth_tokens_expires")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model career_paths {
+  id                        BigInt                      @id @default(autoincrement()) @db.UnsignedBigInt
+  slug                      String                      @unique(map: "uq_career_paths_1") @db.VarChar(80)
+  name                      String                      @unique(map: "uq_career_paths_2") @db.VarChar(120)
+  description               String?                     @db.Text
+  is_active                 Boolean                     @default(true)
+  created_at                DateTime                    @default(now()) @db.DateTime(0)
+  updated_at                DateTime                    @default(now()) @db.DateTime(0)
+  classes                   classes[]
+  discovery_recommendations discovery_recommendations[]
+  path_riasec_profiles      path_riasec_profiles[]
+  path_skills               path_skills[]
+  programs                  programs[]
+  skill_assessment_attempts skill_assessment_attempts[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model certificates {
+  id                    BigInt                      @id @default(autoincrement()) @db.UnsignedBigInt
+  certificate_code      String                      @unique(map: "uq_certificates_1") @db.VarChar(20)
+  status                certificates_status         @default(ISSUED)
+  version_no            Int                         @default(1) @db.UnsignedTinyInt
+  replaced_by_version   Int?                        @db.UnsignedTinyInt
+  revoke_reason         certificates_revoke_reason?
+  enrollment_id         BigInt                      @db.UnsignedBigInt
+  revoked_by            BigInt?                     @db.UnsignedBigInt
+  replaced_by_id        BigInt?                     @unique(map: "uq_certificates_2") @db.UnsignedBigInt
+  issued_at             DateTime                    @default(now()) @db.DateTime(0)
+  revoked_at            DateTime?                   @db.DateTime(0)
+  revoke_note           String?                     @db.VarChar(500)
+  holder_name           String                      @db.VarChar(120)
+  class_title           String                      @db.VarChar(160)
+  mentor_name           String                      @db.VarChar(120)
+  completed_at          DateTime                    @db.DateTime(0)
+  issued_enrollment_key BigInt?                     @unique(map: "uqg_certificates_1") @db.UnsignedBigInt
+  enrollments           enrollments                 @relation(fields: [enrollment_id], references: [id], onUpdate: Restrict, map: "fk_certificates_1")
+  users                 users?                      @relation(fields: [revoked_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_certificates_2")
+  certificates          certificates?               @relation("certificatesTocertificates", fields: [replaced_by_id, enrollment_id, replaced_by_version], references: [id, enrollment_id, version_no], onUpdate: Restrict, map: "fk_certificates_3")
+  other_certificates    certificates[]              @relation("certificatesTocertificates")
+
+  @@unique([enrollment_id, version_no], map: "uq_certificates_3")
+  @@unique([id, enrollment_id, version_no], map: "uq_certificates_4")
+  @@index([revoked_by], map: "fk_certificates_2")
+  @@index([replaced_by_id, enrollment_id, replaced_by_version], map: "fk_certificates_3")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model class_moderations {
+  id             BigInt                     @id @default(autoincrement()) @db.UnsignedBigInt
+  decision       class_moderations_decision @default(PENDING)
+  notes          String?                    @db.VarChar(1000)
+  class_id       BigInt                     @db.UnsignedBigInt
+  reviewed_by    BigInt?                    @db.UnsignedBigInt
+  requested_at   DateTime                   @default(now()) @db.DateTime(0)
+  decided_at     DateTime?                  @db.DateTime(0)
+  open_class_key BigInt?                    @unique(map: "uqg_class_moderations_1") @db.UnsignedBigInt
+  classes        classes                    @relation(fields: [class_id], references: [id], onUpdate: Restrict, map: "fk_class_moderations_1")
+  users          users?                     @relation(fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_class_moderations_2")
+
+  @@index([class_id], map: "fk_class_moderations_1")
+  @@index([reviewed_by], map: "fk_class_moderations_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model classes {
+  id                 BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  status             classes_status      @default(DRAFT)
+  career_path_id     BigInt              @db.UnsignedBigInt
+  owner_mentor_id    BigInt              @db.UnsignedBigInt
+  title              String              @db.VarChar(160)
+  description        String?             @db.Text
+  published_at       DateTime?           @db.DateTime(0)
+  created_at         DateTime            @default(now()) @db.DateTime(0)
+  updated_at         DateTime            @default(now()) @db.DateTime(0)
+  published_path_key BigInt?             @unique(map: "uqg_classes_1") @db.UnsignedBigInt
+  class_moderations  class_moderations[]
+  career_paths       career_paths        @relation(fields: [career_path_id], references: [id], onUpdate: Restrict, map: "fk_classes_1")
+  mentor_profiles    mentor_profiles     @relation(fields: [owner_mentor_id], references: [user_id], onUpdate: Restrict, map: "fk_classes_2")
+  enrollments        enrollments[]
+  modules            modules[]
+
+  @@unique([id, career_path_id], map: "uq_classes_1")
+  @@index([career_path_id], map: "fk_classes_1")
+  @@index([owner_mentor_id], map: "fk_classes_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model consents {
+  id               BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  document_type    consents_document_type
+  document_version String                 @db.VarChar(20)
+  user_id          BigInt                 @db.UnsignedBigInt
+  accepted_at      DateTime               @default(now()) @db.DateTime(0)
+  users            users                  @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_consents_1")
+
+  @@unique([user_id, document_type, document_version], map: "uq_consents_1")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model discovery_answers {
+  attempt_id          BigInt              @db.UnsignedBigInt
+  question_id         BigInt              @db.UnsignedBigInt
+  value               Int?                @db.UnsignedTinyInt
+  discovery_attempts  discovery_attempts  @relation(fields: [attempt_id], references: [id], onUpdate: Restrict, map: "fk_discovery_answers_1")
+  discovery_questions discovery_questions @relation(fields: [question_id], references: [id], onUpdate: Restrict, map: "fk_discovery_answers_2")
+
+  @@id([attempt_id, question_id])
+  @@index([question_id], map: "fk_discovery_answers_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model discovery_attempts {
+  id                        BigInt                      @id @default(autoincrement()) @db.UnsignedBigInt
+  status                    discovery_attempts_status   @default(IN_PROGRESS)
+  user_id                   BigInt                      @db.UnsignedBigInt
+  score_r                   Decimal?                    @db.Decimal(6, 2)
+  score_i                   Decimal?                    @db.Decimal(6, 2)
+  score_a                   Decimal?                    @db.Decimal(6, 2)
+  score_s                   Decimal?                    @db.Decimal(6, 2)
+  score_e                   Decimal?                    @db.Decimal(6, 2)
+  score_c                   Decimal?                    @db.Decimal(6, 2)
+  started_at                DateTime                    @default(now()) @db.DateTime(0)
+  completed_at              DateTime?                   @db.DateTime(0)
+  open_user_key             BigInt?                     @unique(map: "uqg_discovery_attempts_1") @db.UnsignedBigInt
+  discovery_answers         discovery_answers[]
+  users                     users                       @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_discovery_attempts_1")
+  discovery_recommendations discovery_recommendations[]
+
+  @@index([user_id], map: "fk_discovery_attempts_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model discovery_questions {
+  id                BigInt                        @id @default(autoincrement()) @db.UnsignedBigInt
+  dimension         discovery_questions_dimension
+  statement         String                        @db.VarChar(300)
+  is_active         Boolean                       @default(true)
+  created_at        DateTime                      @default(now()) @db.DateTime(0)
+  updated_at        DateTime                      @default(now()) @db.DateTime(0)
+  discovery_answers discovery_answers[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model discovery_recommendations {
+  attempt_id           BigInt               @db.UnsignedBigInt
+  rank_no              Int                  @db.UnsignedTinyInt
+  profile_version      Int                  @db.UnsignedInt
+  career_path_id       BigInt               @db.UnsignedBigInt
+  correlation          Decimal              @db.Decimal(5, 4)
+  match_percent        Decimal              @db.Decimal(5, 2)
+  discovery_attempts   discovery_attempts   @relation(fields: [attempt_id], references: [id], onUpdate: Restrict, map: "fk_discovery_recommendations_1")
+  career_paths         career_paths         @relation(fields: [career_path_id], references: [id], onUpdate: Restrict, map: "fk_discovery_recommendations_2")
+  path_riasec_profiles path_riasec_profiles @relation(fields: [career_path_id, profile_version], references: [career_path_id, version], onUpdate: Restrict, map: "fk_discovery_recommendations_3")
+
+  @@id([attempt_id, rank_no])
+  @@unique([attempt_id, career_path_id], map: "uq_discovery_recommendations_1")
+  @@index([career_path_id, profile_version], map: "fk_discovery_recommendations_3")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model enrollments {
+  id                   BigInt                @id @default(autoincrement()) @db.UnsignedBigInt
+  status               enrollments_status    @default(ACTIVE)
+  user_id              BigInt                @db.UnsignedBigInt
+  class_id             BigInt                @db.UnsignedBigInt
+  enrolled_at          DateTime              @default(now()) @db.DateTime(0)
+  completed_at         DateTime?             @db.DateTime(0)
+  updated_at           DateTime              @default(now()) @db.DateTime(0)
+  active_user_key      BigInt?               @unique(map: "uqg_enrollments_1") @db.UnsignedBigInt
+  certificates         certificates[]
+  users                users                 @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_enrollments_1")
+  classes              classes               @relation(fields: [class_id], references: [id], onUpdate: Restrict, map: "fk_enrollments_2")
+  module_progress      module_progress[]
+  roadmaps             roadmaps[]
+  satisfaction_surveys satisfaction_surveys?
+
+  @@unique([user_id, class_id], map: "uq_enrollments_1")
+  @@unique([id, class_id], map: "uq_enrollments_2")
+  @@index([class_id], map: "fk_enrollments_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model files {
+  id            BigInt        @id @default(autoincrement()) @db.UnsignedBigInt
+  storage_key   String        @unique(map: "uq_files_1") @db.VarChar(190)
+  purpose       files_purpose
+  uploaded_by   BigInt        @db.UnsignedBigInt
+  original_name String        @db.VarChar(255)
+  mime_type     String        @db.VarChar(100)
+  size_bytes    Int           @db.UnsignedInt
+  created_at    DateTime      @default(now()) @db.DateTime(0)
+  users         users         @relation(fields: [uploaded_by], references: [id], onUpdate: Restrict, map: "fk_files_1")
+  materials     materials[]
+  profiles      profiles[]
+  submissions   submissions[]
+
+  @@index([uploaded_by], map: "fk_files_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model material_progress {
+  module_progress_id BigInt          @db.UnsignedBigInt
+  material_id        BigInt          @db.UnsignedBigInt
+  module_id          BigInt          @db.UnsignedBigInt
+  completed_at       DateTime        @default(now()) @db.DateTime(0)
+  module_progress    module_progress @relation(fields: [module_progress_id, module_id], references: [id, module_id], onUpdate: Restrict, map: "fk_material_progress_1")
+  materials          materials       @relation(fields: [material_id, module_id], references: [id, module_id], onUpdate: Restrict, map: "fk_material_progress_2")
+
+  @@id([module_progress_id, material_id])
+  @@index([module_progress_id, module_id], map: "fk_material_progress_1")
+  @@index([material_id, module_id], map: "fk_material_progress_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model materials {
+  id                BigInt                  @id @default(autoincrement()) @db.UnsignedBigInt
+  module_id         BigInt                  @db.UnsignedBigInt
+  file_id           BigInt?                 @db.UnsignedBigInt
+  material_type     materials_material_type
+  title             String                  @db.VarChar(160)
+  content_text      String?                 @db.MediumText
+  external_url      String?                 @db.VarChar(500)
+  position          Int                     @db.UnsignedSmallInt
+  created_at        DateTime                @default(now()) @db.DateTime(0)
+  updated_at        DateTime                @default(now()) @db.DateTime(0)
+  material_progress material_progress[]
+  modules           modules                 @relation(fields: [module_id], references: [id], onUpdate: Restrict, map: "fk_materials_1")
+  files             files?                  @relation(fields: [file_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_materials_2")
+
+  @@unique([id, module_id], map: "uq_materials_1")
+  @@index([module_id], map: "fk_materials_1")
+  @@index([file_id], map: "fk_materials_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mentor_profiles {
+  user_id                                  BigInt                              @id @db.UnsignedBigInt
+  verification_status                      mentor_profiles_verification_status @default(PENDING)
+  verified_by                              BigInt?                             @db.UnsignedBigInt
+  expertise                                String?                             @db.VarChar(255)
+  bio                                      String?                             @db.Text
+  portfolio_url                            String?                             @db.VarChar(255)
+  verification_notes                       String?                             @db.VarChar(500)
+  verified_at                              DateTime?                           @db.DateTime(0)
+  created_at                               DateTime                            @default(now()) @db.DateTime(0)
+  updated_at                               DateTime                            @default(now()) @db.DateTime(0)
+  classes                                  classes[]
+  users_mentor_profiles_user_idTousers     users                               @relation("mentor_profiles_user_idTousers", fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_mentor_profiles_1")
+  users_mentor_profiles_verified_byTousers users?                              @relation("mentor_profiles_verified_byTousers", fields: [verified_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_mentor_profiles_2")
+  review_assignments                       review_assignments[]
+
+  @@index([verified_by], map: "fk_mentor_profiles_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model module_progress {
+  id                BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  status            module_progress_status @default(LOCKED)
+  enrollment_id     BigInt                 @db.UnsignedBigInt
+  class_id          BigInt                 @db.UnsignedBigInt
+  module_id         BigInt                 @db.UnsignedBigInt
+  is_mastered       Boolean                @default(false)
+  started_at        DateTime?              @db.DateTime(0)
+  completed_at      DateTime?              @db.DateTime(0)
+  updated_at        DateTime               @default(now()) @db.DateTime(0)
+  material_progress material_progress[]
+  enrollments       enrollments            @relation(fields: [enrollment_id, class_id], references: [id, class_id], onUpdate: Restrict, map: "fk_module_progress_1")
+  modules           modules                @relation(fields: [module_id, class_id], references: [id, class_id], onUpdate: Restrict, map: "fk_module_progress_2")
+  project_progress  project_progress[]
+  quiz_attempts     quiz_attempts[]
+
+  @@unique([enrollment_id, module_id], map: "uq_module_progress_1")
+  @@unique([id, module_id], map: "uq_module_progress_2")
+  @@index([enrollment_id, class_id], map: "fk_module_progress_1")
+  @@index([module_id, class_id], map: "fk_module_progress_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model modules {
+  id               BigInt            @id @default(autoincrement()) @db.UnsignedBigInt
+  is_active        Boolean           @default(true)
+  class_id         BigInt            @db.UnsignedBigInt
+  career_path_id   BigInt            @db.UnsignedBigInt
+  primary_skill_id BigInt            @db.UnsignedBigInt
+  title            String            @db.VarChar(160)
+  summary          String?           @db.Text
+  position         Int               @db.UnsignedSmallInt
+  created_at       DateTime          @default(now()) @db.DateTime(0)
+  updated_at       DateTime          @default(now()) @db.DateTime(0)
+  active_skill_key BigInt?           @db.UnsignedBigInt
+  materials        materials[]
+  module_progress  module_progress[]
+  classes          classes           @relation(fields: [class_id, career_path_id], references: [id, career_path_id], onUpdate: Restrict, map: "fk_modules_1")
+  path_skills      path_skills       @relation(fields: [career_path_id, primary_skill_id], references: [career_path_id, skill_id], onUpdate: Restrict, map: "fk_modules_2")
+  projects         projects?
+  quizzes          quizzes?
+  roadmap_items    roadmap_items[]
+
+  @@unique([id, class_id], map: "uq_modules_1")
+  @@unique([class_id, active_skill_key], map: "uqg_modules_1")
+  @@index([class_id, career_path_id], map: "fk_modules_1")
+  @@index([career_path_id, primary_skill_id], map: "fk_modules_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model notifications {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id    BigInt    @db.UnsignedBigInt
+  type       String    @db.VarChar(40)
+  title      String    @db.VarChar(160)
+  body       String?   @db.VarChar(500)
+  link_url   String?   @db.VarChar(255)
+  read_at    DateTime? @db.DateTime(0)
+  created_at DateTime  @default(now()) @db.DateTime(0)
+  users      users     @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_notifications_1")
+
+  @@index([user_id, read_at, created_at], map: "idx_notifications_user_read")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model oauth_accounts {
+  id                  BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  provider            String   @db.VarChar(30)
+  provider_account_id String   @db.VarChar(190)
+  user_id             BigInt   @db.UnsignedBigInt
+  created_at          DateTime @default(now()) @db.DateTime(0)
+  users               users    @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_oauth_accounts_1")
+
+  @@unique([provider, provider_account_id], map: "uq_oauth_accounts_1")
+  @@unique([user_id, provider], map: "uq_oauth_accounts_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model path_riasec_profiles {
+  career_path_id            BigInt                      @db.UnsignedBigInt
+  version                   Int                         @db.UnsignedInt
+  is_current                Boolean
+  created_by                BigInt?                     @db.UnsignedBigInt
+  r                         Int                         @db.UnsignedTinyInt
+  i                         Int                         @db.UnsignedTinyInt
+  a                         Int                         @db.UnsignedTinyInt
+  s                         Int                         @db.UnsignedTinyInt
+  e                         Int                         @db.UnsignedTinyInt
+  c                         Int                         @db.UnsignedTinyInt
+  created_at                DateTime                    @default(now()) @db.DateTime(0)
+  current_key               BigInt?                     @unique(map: "uqg_path_riasec_profiles_1") @db.UnsignedBigInt
+  discovery_recommendations discovery_recommendations[]
+  career_paths              career_paths                @relation(fields: [career_path_id], references: [id], onUpdate: Restrict, map: "fk_path_riasec_profiles_1")
+  users                     users?                      @relation(fields: [created_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_path_riasec_profiles_2")
+
+  @@id([career_path_id, version])
+  @@index([created_by], map: "fk_path_riasec_profiles_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model path_skills {
+  career_path_id                                                                            BigInt                                @db.UnsignedBigInt
+  skill_id                                                                                  BigInt                                @db.UnsignedBigInt
+  skill_type                                                                                path_skills_skill_type                @default(CORE)
+  target_level                                                                              Int                                   @db.UnsignedTinyInt
+  weight                                                                                    Decimal                               @default(1.00) @db.Decimal(4, 2)
+  created_at                                                                                DateTime                              @default(now()) @db.DateTime(0)
+  modules                                                                                   modules[]
+  career_paths                                                                              career_paths                          @relation(fields: [career_path_id], references: [id], onUpdate: Restrict, map: "fk_path_skills_1")
+  skills                                                                                    skills                                @relation(fields: [skill_id], references: [id], onUpdate: Restrict, map: "fk_path_skills_2")
+  skill_assessment_question_snapshots                                                       skill_assessment_question_snapshots[]
+  skill_assessment_results                                                                  skill_assessment_results[]
+  skill_prerequisites_skill_prerequisites_career_path_id_skill_idTopath_skills              skill_prerequisites[]                 @relation("skill_prerequisites_career_path_id_skill_idTopath_skills")
+  skill_prerequisites_skill_prerequisites_career_path_id_prerequisite_skill_idTopath_skills skill_prerequisites[]                 @relation("skill_prerequisites_career_path_id_prerequisite_skill_idTopath_skills")
+
+  @@id([career_path_id, skill_id])
+  @@index([skill_id], map: "fk_path_skills_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model profiles {
+  user_id        BigInt   @id @db.UnsignedBigInt
+  avatar_file_id BigInt?  @db.UnsignedBigInt
+  full_name      String   @db.VarChar(120)
+  headline       String?  @db.VarChar(160)
+  bio            String?  @db.Text
+  linkedin_url   String?  @db.VarChar(255)
+  github_url     String?  @db.VarChar(255)
+  created_at     DateTime @default(now()) @db.DateTime(0)
+  updated_at     DateTime @default(now()) @db.DateTime(0)
+  users          users    @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_profiles_1")
+  files          files?   @relation(fields: [avatar_file_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_profiles_2")
+
+  @@index([avatar_file_id], map: "fk_profiles_2")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model project_progress {
+  id                 BigInt                  @id @default(autoincrement()) @db.UnsignedBigInt
+  status             project_progress_status @default(LOCKED)
+  current_attempt_no Int                     @default(0) @db.UnsignedTinyInt
+  max_attempts       Int                     @default(4) @db.UnsignedTinyInt
+  module_progress_id BigInt                  @unique(map: "uq_project_progress_1") @db.UnsignedBigInt
+  module_id          BigInt                  @db.UnsignedBigInt
+  project_id         BigInt                  @db.UnsignedBigInt
+  updated_at         DateTime                @default(now()) @db.DateTime(0)
+  module_progress    module_progress         @relation(fields: [module_progress_id, module_id], references: [id, module_id], onUpdate: Restrict, map: "fk_project_progress_1")
+  projects           projects                @relation(fields: [project_id, module_id], references: [id, module_id], onUpdate: Restrict, map: "fk_project_progress_2")
+  submissions        submissions[]
+
+  @@unique([id, project_id], map: "uq_project_progress_2")
+  @@index([module_progress_id, module_id], map: "fk_project_progress_1")
+  @@index([project_id, module_id], map: "fk_project_progress_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model projects {
+  id               BigInt             @id @default(autoincrement()) @db.UnsignedBigInt
+  module_id        BigInt             @unique(map: "uq_projects_1") @db.UnsignedBigInt
+  title            String             @db.VarChar(160)
+  brief            String             @db.Text
+  submission_rules String?            @db.VarChar(500)
+  created_at       DateTime           @default(now()) @db.DateTime(0)
+  updated_at       DateTime           @default(now()) @db.DateTime(0)
+  project_progress project_progress[]
+  modules          modules            @relation(fields: [module_id], references: [id], onUpdate: Restrict, map: "fk_projects_1")
+  rubrics          rubrics[]
+
+  @@unique([id, module_id], map: "uq_projects_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model quiz_attempt_answers {
+  attempt_id            BigInt                 @db.UnsignedBigInt
+  quiz_question_id      BigInt                 @db.UnsignedBigInt
+  position              Int                    @db.UnsignedSmallInt
+  quiz_id               BigInt                 @db.UnsignedBigInt
+  selected_option_id    BigInt?                @db.UnsignedBigInt
+  is_correct            Boolean?
+  answered_at           DateTime?              @db.DateTime(0)
+  quiz_attempts         quiz_attempts          @relation(fields: [attempt_id, quiz_id], references: [id, quiz_id], onUpdate: Restrict, map: "fk_quiz_attempt_answers_1")
+  quiz_questions        quiz_questions         @relation(fields: [quiz_id, quiz_question_id], references: [quiz_id, id], onUpdate: Restrict, map: "fk_quiz_attempt_answers_2")
+  quiz_question_options quiz_question_options? @relation(fields: [quiz_question_id, selected_option_id], references: [quiz_question_id, id], onUpdate: Restrict, map: "fk_quiz_attempt_answers_3")
+
+  @@id([attempt_id, quiz_question_id])
+  @@unique([attempt_id, position], map: "uq_quiz_attempt_answers_1")
+  @@index([attempt_id, quiz_id], map: "fk_quiz_attempt_answers_1")
+  @@index([quiz_id, quiz_question_id], map: "fk_quiz_attempt_answers_2")
+  @@index([quiz_question_id, selected_option_id], map: "fk_quiz_attempt_answers_3")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model quiz_attempts {
+  id                    BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  status                quiz_attempts_status   @default(IN_PROGRESS)
+  module_progress_id    BigInt                 @db.UnsignedBigInt
+  module_id             BigInt                 @db.UnsignedBigInt
+  quiz_id               BigInt                 @db.UnsignedBigInt
+  pass_percent          Int                    @db.UnsignedTinyInt
+  questions_per_attempt Int                    @db.UnsignedTinyInt
+  started_at            DateTime               @default(now()) @db.DateTime(0)
+  deadline_at           DateTime?              @db.DateTime(0)
+  finished_at           DateTime?              @db.DateTime(0)
+  score_percent         Decimal?               @db.Decimal(5, 2)
+  timed_out             Boolean                @default(false)
+  open_key              BigInt?                @unique(map: "uqg_quiz_attempts_1") @db.UnsignedBigInt
+  quiz_attempt_answers  quiz_attempt_answers[]
+  module_progress       module_progress        @relation(fields: [module_progress_id, module_id], references: [id, module_id], onUpdate: Restrict, map: "fk_quiz_attempts_1")
+  quizzes               quizzes                @relation(fields: [quiz_id, module_id], references: [id, module_id], onUpdate: Restrict, map: "fk_quiz_attempts_2")
+
+  @@unique([id, quiz_id], map: "uq_quiz_attempts_1")
+  @@index([module_progress_id, module_id], map: "fk_quiz_attempts_1")
+  @@index([quiz_id, module_id], map: "fk_quiz_attempts_2")
+  @@index([module_progress_id, started_at], map: "idx_quiz_attempts_daily")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model quiz_question_options {
+  id                   BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  is_correct           Boolean
+  quiz_question_id     BigInt                 @db.UnsignedBigInt
+  option_text          String                 @db.VarChar(500)
+  position             Int                    @default(1) @db.UnsignedTinyInt
+  correct_key          BigInt?                @unique(map: "uqg_quiz_question_options_1") @db.UnsignedBigInt
+  quiz_attempt_answers quiz_attempt_answers[]
+  quiz_questions       quiz_questions         @relation(fields: [quiz_question_id], references: [id], onUpdate: Restrict, map: "fk_quiz_question_options_1")
+
+  @@unique([quiz_question_id, id], map: "uq_quiz_question_options_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model quiz_questions {
+  id                    BigInt                  @id @default(autoincrement()) @db.UnsignedBigInt
+  quiz_id               BigInt                  @db.UnsignedBigInt
+  question_text         String                  @db.Text
+  is_active             Boolean                 @default(true)
+  created_at            DateTime                @default(now()) @db.DateTime(0)
+  updated_at            DateTime                @default(now()) @db.DateTime(0)
+  quiz_attempt_answers  quiz_attempt_answers[]
+  quiz_question_options quiz_question_options[]
+  quizzes               quizzes                 @relation(fields: [quiz_id], references: [id], onUpdate: Restrict, map: "fk_quiz_questions_1")
+
+  @@unique([quiz_id, id], map: "uq_quiz_questions_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model quizzes {
+  id                    BigInt           @id @default(autoincrement()) @db.UnsignedBigInt
+  module_id             BigInt           @unique(map: "uq_quizzes_1") @db.UnsignedBigInt
+  pass_percent          Int              @default(70) @db.UnsignedTinyInt
+  questions_per_attempt Int              @db.UnsignedTinyInt
+  time_limit_minutes    Int?             @db.UnsignedSmallInt
+  created_at            DateTime         @default(now()) @db.DateTime(0)
+  updated_at            DateTime         @default(now()) @db.DateTime(0)
+  quiz_attempts         quiz_attempts[]
+  quiz_questions        quiz_questions[]
+  modules               modules          @relation(fields: [module_id], references: [id], onUpdate: Restrict, map: "fk_quizzes_1")
+
+  @@unique([id, module_id], map: "uq_quizzes_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model review_assignments {
+  id                    BigInt                    @id @default(autoincrement()) @db.UnsignedBigInt
+  status                review_assignments_status @default(ACTIVE)
+  submission_id         BigInt                    @db.UnsignedBigInt
+  mentor_id             BigInt                    @db.UnsignedBigInt
+  assigned_by           BigInt?                   @db.UnsignedBigInt
+  assigned_at           DateTime                  @default(now()) @db.DateTime(0)
+  due_at                DateTime                  @db.DateTime(0)
+  completed_at          DateTime?                 @db.DateTime(0)
+  active_submission_key BigInt?                   @unique(map: "uqg_review_assignments_1") @db.UnsignedBigInt
+  submissions           submissions               @relation(fields: [submission_id], references: [id], onUpdate: Restrict, map: "fk_review_assignments_1")
+  mentor_profiles       mentor_profiles           @relation(fields: [mentor_id], references: [user_id], onUpdate: Restrict, map: "fk_review_assignments_2")
+  users                 users?                    @relation(fields: [assigned_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_review_assignments_3")
+  reviews               reviews[]
+
+  @@unique([id, submission_id, mentor_id], map: "uq_review_assignments_1")
+  @@index([submission_id], map: "fk_review_assignments_1")
+  @@index([assigned_by], map: "fk_review_assignments_3")
+  @@index([mentor_id, status], map: "idx_review_assignments_mentor")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model review_scores {
+  review_id       BigInt          @db.UnsignedBigInt
+  criterion_id    BigInt          @db.UnsignedBigInt
+  score           Int             @db.UnsignedTinyInt
+  rubric_id       BigInt          @db.UnsignedBigInt
+  comment         String?         @db.VarChar(500)
+  reviews         reviews         @relation(fields: [review_id, rubric_id], references: [id, rubric_id], onUpdate: Restrict, map: "fk_review_scores_1")
+  rubric_criteria rubric_criteria @relation(fields: [rubric_id, criterion_id], references: [rubric_id, id], onUpdate: Restrict, map: "fk_review_scores_2")
+
+  @@id([review_id, criterion_id])
+  @@index([review_id, rubric_id], map: "fk_review_scores_1")
+  @@index([rubric_id, criterion_id], map: "fk_review_scores_2")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model reviews {
+  id                 BigInt             @id @default(autoincrement()) @db.UnsignedBigInt
+  status             reviews_status     @default(DRAFT)
+  submission_id      BigInt             @db.UnsignedBigInt
+  rubric_id          BigInt             @db.UnsignedBigInt
+  assignment_id      BigInt             @db.UnsignedBigInt
+  reviewer_id        BigInt             @db.UnsignedBigInt
+  superseded_by      BigInt?            @db.UnsignedBigInt
+  total_score        Decimal?           @db.Decimal(5, 2)
+  verdict            reviews_verdict?
+  approve_threshold  Int                @default(75) @db.UnsignedTinyInt
+  feedback           String?            @db.Text
+  reviewed_at        DateTime?          @db.DateTime(0)
+  superseded_at      DateTime?          @db.DateTime(0)
+  created_at         DateTime           @default(now()) @db.DateTime(0)
+  current_key        BigInt?            @unique(map: "uqg_reviews_1") @db.UnsignedBigInt
+  review_scores      review_scores[]
+  submissions        submissions        @relation(fields: [submission_id, rubric_id], references: [id, rubric_id], onUpdate: Restrict, map: "fk_reviews_1")
+  review_assignments review_assignments @relation(fields: [assignment_id, submission_id, reviewer_id], references: [id, submission_id, mentor_id], onUpdate: Restrict, map: "fk_reviews_2")
+  users              users?             @relation(fields: [superseded_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_reviews_3")
+
+  @@unique([id, rubric_id], map: "uq_reviews_1")
+  @@index([submission_id, rubric_id], map: "fk_reviews_1")
+  @@index([assignment_id, submission_id, reviewer_id], map: "fk_reviews_2")
+  @@index([superseded_by], map: "fk_reviews_3")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model roadmap_items {
+  id         BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  position   Int      @db.UnsignedSmallInt
+  roadmap_id BigInt   @db.UnsignedBigInt
+  class_id   BigInt   @db.UnsignedBigInt
+  module_id  BigInt   @db.UnsignedBigInt
+  gap        Int      @default(0) @db.UnsignedTinyInt
+  priority   Decimal  @default(0.00) @db.Decimal(6, 2)
+  mastered   Boolean  @default(false)
+  roadmaps   roadmaps @relation(fields: [roadmap_id, class_id], references: [id, class_id], onUpdate: Restrict, map: "fk_roadmap_items_1")
+  modules    modules  @relation(fields: [module_id, class_id], references: [id, class_id], onUpdate: Restrict, map: "fk_roadmap_items_2")
+
+  @@unique([roadmap_id, module_id], map: "uq_roadmap_items_1")
+  @@unique([roadmap_id, position], map: "uq_roadmap_items_2")
+  @@index([roadmap_id, class_id], map: "fk_roadmap_items_1")
+  @@index([module_id, class_id], map: "fk_roadmap_items_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model roadmaps {
+  id                        BigInt                     @id @default(autoincrement()) @db.UnsignedBigInt
+  status                    roadmaps_status            @default(ACTIVE)
+  enrollment_id             BigInt                     @db.UnsignedBigInt
+  class_id                  BigInt                     @db.UnsignedBigInt
+  assessment_attempt_id     BigInt?                    @db.UnsignedBigInt
+  created_at                DateTime                   @default(now()) @db.DateTime(0)
+  active_enrollment_key     BigInt?                    @unique(map: "uqg_roadmaps_1") @db.UnsignedBigInt
+  roadmap_items             roadmap_items[]
+  enrollments               enrollments                @relation(fields: [enrollment_id, class_id], references: [id, class_id], onUpdate: Restrict, map: "fk_roadmaps_1")
+  skill_assessment_attempts skill_assessment_attempts? @relation(fields: [assessment_attempt_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_roadmaps_2")
+
+  @@unique([id, class_id], map: "uq_roadmaps_1")
+  @@index([enrollment_id, class_id], map: "fk_roadmaps_1")
+  @@index([assessment_attempt_id], map: "fk_roadmaps_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model rubric_criteria {
+  id             BigInt          @id @default(autoincrement()) @db.UnsignedBigInt
+  rubric_id      BigInt          @db.UnsignedBigInt
+  name           String          @db.VarChar(120)
+  description    String?         @db.VarChar(500)
+  weight_percent Int             @db.UnsignedTinyInt
+  position       Int             @default(1) @db.UnsignedTinyInt
+  review_scores  review_scores[]
+  rubrics        rubrics         @relation(fields: [rubric_id], references: [id], onUpdate: Restrict, map: "fk_rubric_criteria_1")
+
+  @@unique([rubric_id, id], map: "uq_rubric_criteria_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model rubrics {
+  id              BigInt            @id @default(autoincrement()) @db.UnsignedBigInt
+  version         Int               @db.UnsignedInt
+  is_current      Boolean
+  project_id      BigInt            @db.UnsignedBigInt
+  created_by      BigInt            @db.UnsignedBigInt
+  created_at      DateTime          @default(now()) @db.DateTime(0)
+  current_key     BigInt?           @unique(map: "uqg_rubrics_1") @db.UnsignedBigInt
+  rubric_criteria rubric_criteria[]
+  projects        projects          @relation(fields: [project_id], references: [id], onUpdate: Restrict, map: "fk_rubrics_1")
+  users           users             @relation(fields: [created_by], references: [id], onUpdate: Restrict, map: "fk_rubrics_2")
+  submissions     submissions[]
+
+  @@unique([project_id, version], map: "uq_rubrics_1")
+  @@unique([id, project_id], map: "uq_rubrics_2")
+  @@index([created_by], map: "fk_rubrics_2")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model satisfaction_surveys {
+  id            BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  rating        Int         @db.UnsignedTinyInt
+  enrollment_id BigInt      @unique(map: "uq_satisfaction_surveys_1") @db.UnsignedBigInt
+  comment       String?     @db.VarChar(1000)
+  created_at    DateTime    @default(now()) @db.DateTime(0)
+  enrollments   enrollments @relation(fields: [enrollment_id], references: [id], onUpdate: Restrict, map: "fk_satisfaction_surveys_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model schema_migrations {
+  version       String                   @id @db.Char(4)
+  name          String                   @db.VarChar(120)
+  checksum      String                   @db.Char(64)
+  status        schema_migrations_status
+  started_at    DateTime                 @default(now()) @db.DateTime(0)
+  finished_at   DateTime?                @db.DateTime(0)
+  duration_ms   Int?                     @db.UnsignedInt
+  error_message String?                  @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_assessment_answers {
+  attempt_id                          BigInt                              @db.UnsignedBigInt
+  skill_question_id                   BigInt                              @db.UnsignedBigInt
+  position                            Int                                 @db.UnsignedSmallInt
+  selected_option_id                  BigInt?                             @db.UnsignedBigInt
+  is_correct                          Boolean?
+  answered_at                         DateTime?                           @db.DateTime(0)
+  skill_assessment_question_snapshots skill_assessment_question_snapshots @relation(fields: [attempt_id, skill_question_id], references: [attempt_id, skill_question_id], onUpdate: Restrict, map: "fk_saa_question_snapshot")
+  skill_assessment_attempts           skill_assessment_attempts           @relation(fields: [attempt_id], references: [id], onUpdate: Restrict, map: "fk_skill_assessment_answers_1")
+  skill_questions                     skill_questions                     @relation(fields: [skill_question_id], references: [id], onUpdate: Restrict, map: "fk_skill_assessment_answers_2")
+  skill_question_options              skill_question_options?             @relation(fields: [skill_question_id, selected_option_id], references: [skill_question_id, id], onUpdate: Restrict, map: "fk_skill_assessment_answers_3")
+
+  @@id([attempt_id, skill_question_id])
+  @@unique([attempt_id, position], map: "uq_skill_assessment_answers_1")
+  @@index([skill_question_id, selected_option_id], map: "fk_skill_assessment_answers_3")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_assessment_attempts {
+  id                                  BigInt                                @id @default(autoincrement()) @db.UnsignedBigInt
+  status                              skill_assessment_attempts_status      @default(IN_PROGRESS)
+  user_id                             BigInt                                @db.UnsignedBigInt
+  career_path_id                      BigInt                                @db.UnsignedBigInt
+  questions_per_skill                 Int                                   @db.UnsignedTinyInt
+  deadline_at                         DateTime?                             @db.DateTime(0)
+  started_at                          DateTime                              @default(now()) @db.DateTime(0)
+  completed_at                        DateTime?                             @db.DateTime(0)
+  open_user_key                       BigInt?                               @db.UnsignedBigInt
+  roadmaps                            roadmaps[]
+  skill_assessment_answers            skill_assessment_answers[]
+  users                               users                                 @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_skill_assessment_attempts_1")
+  career_paths                        career_paths                          @relation(fields: [career_path_id], references: [id], onUpdate: Restrict, map: "fk_skill_assessment_attempts_2")
+  skill_assessment_question_snapshots skill_assessment_question_snapshots[]
+  skill_assessment_results            skill_assessment_results[]
+
+  @@unique([id, career_path_id], map: "uq_skill_assessment_attempts_1")
+  @@unique([career_path_id, open_user_key], map: "uqg_skill_assessment_attempts_1")
+  @@index([user_id, career_path_id, started_at], map: "idx_saa_user_path")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_assessment_option_snapshots {
+  attempt_id                          BigInt                              @db.UnsignedBigInt
+  skill_question_id                   BigInt                              @db.UnsignedBigInt
+  option_position                     Int                                 @db.UnsignedTinyInt
+  source_option_id                    BigInt                              @db.UnsignedBigInt
+  option_text                         String                              @db.VarChar(500)
+  is_correct                          Boolean
+  skill_assessment_question_snapshots skill_assessment_question_snapshots @relation(fields: [attempt_id, skill_question_id], references: [attempt_id, skill_question_id], onUpdate: Restrict, map: "fk_saos_question_snapshot")
+  skill_question_options              skill_question_options              @relation(fields: [skill_question_id, source_option_id], references: [skill_question_id, id], onUpdate: Restrict, map: "fk_saos_source_option")
+
+  @@id([attempt_id, skill_question_id, option_position])
+  @@unique([attempt_id, skill_question_id, source_option_id], map: "uq_saos_source_option")
+  @@index([skill_question_id, source_option_id], map: "fk_saos_source_option")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_assessment_question_snapshots {
+  attempt_id                        BigInt                              @db.UnsignedBigInt
+  career_path_id                    BigInt                              @db.UnsignedBigInt
+  skill_id                          BigInt                              @db.UnsignedBigInt
+  skill_question_id                 BigInt                              @db.UnsignedBigInt
+  position                          Int                                 @db.UnsignedSmallInt
+  question_text                     String                              @db.Text
+  skill_assessment_answers          skill_assessment_answers?
+  skill_assessment_option_snapshots skill_assessment_option_snapshots[]
+  skill_assessment_attempts         skill_assessment_attempts           @relation(fields: [attempt_id, career_path_id], references: [id, career_path_id], onUpdate: Restrict, map: "fk_saqs_attempt_path")
+  path_skills                       path_skills                         @relation(fields: [career_path_id, skill_id], references: [career_path_id, skill_id], onUpdate: Restrict, map: "fk_saqs_path_skill")
+  skill_questions                   skill_questions                     @relation(fields: [skill_question_id], references: [id], onUpdate: Restrict, map: "fk_saqs_source_question")
+
+  @@id([attempt_id, skill_question_id])
+  @@unique([attempt_id, position], map: "uq_saqs_position")
+  @@index([attempt_id, career_path_id], map: "fk_saqs_attempt_path")
+  @@index([career_path_id, skill_id], map: "fk_saqs_path_skill")
+  @@index([skill_question_id], map: "fk_saqs_source_question")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_assessment_results {
+  attempt_id                BigInt                    @db.UnsignedBigInt
+  skill_id                  BigInt                    @db.UnsignedBigInt
+  career_path_id            BigInt                    @db.UnsignedBigInt
+  level                     Int                       @db.UnsignedTinyInt
+  correct_count             Int                       @db.UnsignedTinyInt
+  total_count               Int                       @db.UnsignedTinyInt
+  skill_assessment_attempts skill_assessment_attempts @relation(fields: [attempt_id, career_path_id], references: [id, career_path_id], onUpdate: Restrict, map: "fk_skill_assessment_results_1")
+  path_skills               path_skills               @relation(fields: [career_path_id, skill_id], references: [career_path_id, skill_id], onUpdate: Restrict, map: "fk_skill_assessment_results_2")
+
+  @@id([attempt_id, skill_id])
+  @@index([attempt_id, career_path_id], map: "fk_skill_assessment_results_1")
+  @@index([career_path_id, skill_id], map: "fk_skill_assessment_results_2")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_prerequisites {
+  career_path_id                                                                    BigInt      @db.UnsignedBigInt
+  skill_id                                                                          BigInt      @db.UnsignedBigInt
+  prerequisite_skill_id                                                             BigInt      @db.UnsignedBigInt
+  created_at                                                                        DateTime    @default(now()) @db.DateTime(0)
+  path_skills_skill_prerequisites_career_path_id_skill_idTopath_skills              path_skills @relation("skill_prerequisites_career_path_id_skill_idTopath_skills", fields: [career_path_id, skill_id], references: [career_path_id, skill_id], onUpdate: Restrict, map: "fk_skill_prerequisites_1")
+  path_skills_skill_prerequisites_career_path_id_prerequisite_skill_idTopath_skills path_skills @relation("skill_prerequisites_career_path_id_prerequisite_skill_idTopath_skills", fields: [career_path_id, prerequisite_skill_id], references: [career_path_id, skill_id], onUpdate: Restrict, map: "fk_skill_prerequisites_2")
+
+  @@id([career_path_id, skill_id, prerequisite_skill_id])
+  @@index([career_path_id, prerequisite_skill_id], map: "fk_skill_prerequisites_2")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_question_options {
+  id                                BigInt                              @id @default(autoincrement()) @db.UnsignedBigInt
+  is_correct                        Boolean
+  skill_question_id                 BigInt                              @db.UnsignedBigInt
+  option_text                       String                              @db.VarChar(500)
+  position                          Int                                 @default(1) @db.UnsignedTinyInt
+  correct_key                       BigInt?                             @unique(map: "uqg_skill_question_options_1") @db.UnsignedBigInt
+  skill_assessment_answers          skill_assessment_answers[]
+  skill_assessment_option_snapshots skill_assessment_option_snapshots[]
+  skill_questions                   skill_questions                     @relation(fields: [skill_question_id], references: [id], onUpdate: Restrict, map: "fk_skill_question_options_1")
+
+  @@unique([skill_question_id, id], map: "uq_skill_question_options_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skill_questions {
+  id                                  BigInt                                @id @default(autoincrement()) @db.UnsignedBigInt
+  skill_id                            BigInt                                @db.UnsignedBigInt
+  question_text                       String                                @db.Text
+  is_active                           Boolean                               @default(true)
+  created_at                          DateTime                              @default(now()) @db.DateTime(0)
+  updated_at                          DateTime                              @default(now()) @db.DateTime(0)
+  skill_assessment_answers            skill_assessment_answers[]
+  skill_assessment_question_snapshots skill_assessment_question_snapshots[]
+  skill_question_options              skill_question_options[]
+  skills                              skills                                @relation(fields: [skill_id], references: [id], onUpdate: Restrict, map: "fk_skill_questions_1")
+
+  @@index([skill_id], map: "fk_skill_questions_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model skills {
+  id                 BigInt            @id @default(autoincrement()) @db.UnsignedBigInt
+  name               String            @unique(map: "uq_skills_1") @db.VarChar(120)
+  description        String?           @db.Text
+  level_descriptions Json?
+  created_at         DateTime          @default(now()) @db.DateTime(0)
+  updated_at         DateTime          @default(now()) @db.DateTime(0)
+  path_skills        path_skills[]
+  skill_questions    skill_questions[]
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model status_history {
+  id          BigInt                     @id @default(autoincrement()) @db.UnsignedBigInt
+  entity_type status_history_entity_type
+  entity_id   BigInt                     @db.UnsignedBigInt
+  actor_id    BigInt?                    @db.UnsignedBigInt
+  from_status String?                    @db.VarChar(30)
+  to_status   String                     @db.VarChar(30)
+  reason      String?                    @db.VarChar(500)
+  created_at  DateTime                   @default(now()) @db.DateTime(0)
+  users       users?                     @relation(fields: [actor_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_status_history_1")
+
+  @@index([actor_id], map: "fk_status_history_1")
+  @@index([entity_type, entity_id, created_at], map: "idx_status_history_entity")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model submissions {
+  id                  BigInt               @id @default(autoincrement()) @db.UnsignedBigInt
+  attempt_no          Int                  @db.UnsignedTinyInt
+  status              submissions_status   @default(SUBMITTED)
+  project_progress_id BigInt               @db.UnsignedBigInt
+  project_id          BigInt               @db.UnsignedBigInt
+  rubric_id           BigInt               @db.UnsignedBigInt
+  file_id             BigInt?              @db.UnsignedBigInt
+  link_url            String?              @db.VarChar(500)
+  note                String?              @db.Text
+  submitted_at        DateTime             @default(now()) @db.DateTime(0)
+  open_progress_key   BigInt?              @unique(map: "uqg_submissions_1") @db.UnsignedBigInt
+  review_assignments  review_assignments[]
+  reviews             reviews[]
+  project_progress    project_progress     @relation(fields: [project_progress_id, project_id], references: [id, project_id], onUpdate: Restrict, map: "fk_submissions_1")
+  rubrics             rubrics              @relation(fields: [rubric_id, project_id], references: [id, project_id], onUpdate: Restrict, map: "fk_submissions_2")
+  files               files?               @relation(fields: [file_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_submissions_3")
+
+  @@unique([project_progress_id, attempt_no], map: "uq_submissions_1")
+  @@unique([id, rubric_id], map: "uq_submissions_2")
+  @@index([project_progress_id, project_id], map: "fk_submissions_1")
+  @@index([rubric_id, project_id], map: "fk_submissions_2")
+  @@index([file_id], map: "fk_submissions_3")
+  @@index([status, submitted_at], map: "idx_submissions_sla")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model system_settings {
+  setting_key   String   @id @db.VarChar(80)
+  updated_by    BigInt?  @db.UnsignedBigInt
+  setting_value String   @db.VarChar(255)
+  description   String?  @db.VarChar(255)
+  updated_at    DateTime @default(now()) @db.DateTime(0)
+  users         users?   @relation(fields: [updated_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_system_settings_1")
+
+  @@index([updated_by], map: "fk_system_settings_1")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model user_achievements {
+  user_id                                   BigInt                         @db.UnsignedBigInt
+  achievement_id                            BigInt                         @db.UnsignedBigInt
+  source_type                               user_achievements_source_type?
+  source_id                                 BigInt?                        @db.UnsignedBigInt
+  awarded_by                                BigInt?                        @db.UnsignedBigInt
+  revoked_by                                BigInt?                        @db.UnsignedBigInt
+  awarded_at                                DateTime                       @default(now()) @db.DateTime(0)
+  revoked_at                                DateTime?                      @db.DateTime(0)
+  revoke_reason                             String?                        @db.VarChar(255)
+  users_user_achievements_user_idTousers    users                          @relation("user_achievements_user_idTousers", fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_user_achievements_1")
+  achievements                              achievements                   @relation(fields: [achievement_id], references: [id], onUpdate: Restrict, map: "fk_user_achievements_2")
+  users_user_achievements_awarded_byTousers users?                         @relation("user_achievements_awarded_byTousers", fields: [awarded_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_user_achievements_3")
+  users_user_achievements_revoked_byTousers users?                         @relation("user_achievements_revoked_byTousers", fields: [revoked_by], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_user_achievements_4")
+
+  @@id([user_id, achievement_id])
+  @@index([achievement_id], map: "fk_user_achievements_2")
+  @@index([awarded_by], map: "fk_user_achievements_3")
+  @@index([revoked_by], map: "fk_user_achievements_4")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model users {
+  id                                                    BigInt                      @id @default(autoincrement()) @db.UnsignedBigInt
+  email                                                 String                      @unique(map: "uq_users_1") @db.VarChar(190)
+  role                                                  users_role
+  status                                                users_status                @default(UNVERIFIED)
+  password_hash                                         String?                     @db.VarChar(255)
+  email_verified_at                                     DateTime?                   @db.DateTime(0)
+  last_login_at                                         DateTime?                   @db.DateTime(0)
+  deleted_at                                            DateTime?                   @db.DateTime(0)
+  created_at                                            DateTime                    @default(now()) @db.DateTime(0)
+  updated_at                                            DateTime                    @default(now()) @db.DateTime(0)
+  audit_logs                                            audit_logs[]
+  auth_tokens                                           auth_tokens[]
+  certificates                                          certificates[]
+  class_moderations                                     class_moderations[]
+  consents                                              consents[]
+  discovery_attempts                                    discovery_attempts[]
+  enrollments                                           enrollments[]
+  files                                                 files[]
+  mentor_profiles_mentor_profiles_user_idTousers        mentor_profiles?            @relation("mentor_profiles_user_idTousers")
+  mentor_profiles_mentor_profiles_verified_byTousers    mentor_profiles[]           @relation("mentor_profiles_verified_byTousers")
+  notifications                                         notifications[]
+  oauth_accounts                                        oauth_accounts[]
+  path_riasec_profiles                                  path_riasec_profiles[]
+  profiles                                              profiles?
+  program_orders                                        program_orders[]
+  review_assignments                                    review_assignments[]
+  reviews                                               reviews[]
+  rubrics                                               rubrics[]
+  skill_assessment_attempts                             skill_assessment_attempts[]
+  status_history                                        status_history[]
+  system_settings                                       system_settings[]
+  user_achievements_user_achievements_user_idTousers    user_achievements[]         @relation("user_achievements_user_idTousers")
+  user_achievements_user_achievements_awarded_byTousers user_achievements[]         @relation("user_achievements_awarded_byTousers")
+  user_achievements_user_achievements_revoked_byTousers user_achievements[]         @relation("user_achievements_revoked_byTousers")
+
+  @@index([role, status], map: "idx_users_role_status")
+}
+
+enum class_moderations_decision {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum classes_status {
+  DRAFT
+  PENDING_MODERATION
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum consents_document_type {
+  PRIVACY_POLICY
+  TERMS
+}
+
+enum discovery_attempts_status {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum discovery_questions_dimension {
+  R
+  I
+  A
+  S
+  E
+  C
+}
+
+enum enrollments_status {
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum mentor_profiles_verification_status {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum module_progress_status {
+  LOCKED
+  AVAILABLE
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum project_progress_status {
+  LOCKED
+  AVAILABLE
+  SUBMITTED
+  IN_REVIEW
+  REVISION_REQUESTED
+  APPROVED
+  REVISION_LIMIT
+}
+
+enum quiz_attempts_status {
+  IN_PROGRESS
+  PASSED
+  FAILED
+}
+
+enum review_assignments_status {
+  ACTIVE
+  COMPLETED
+  REASSIGNED
+}
+
+enum reviews_status {
+  DRAFT
+  FINAL
+  SUPERSEDED
+}
+
+enum roadmaps_status {
+  ACTIVE
+  ARCHIVED
+}
+
+enum skill_assessment_attempts_status {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum status_history_entity_type {
+  USER
+  MENTOR_PROFILE
+  CLASS
+  ENROLLMENT
+  PROJECT_PROGRESS
+  CERTIFICATE
+}
+
+enum auth_tokens_type {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+enum certificates_status {
+  ISSUED
+  REVOKED
+}
+
+enum files_purpose {
+  AVATAR
+  MATERIAL
+  SUBMISSION
+}
+
+enum path_skills_skill_type {
+  CORE
+  SUPPORT
+}
+
+enum submissions_status {
+  SUBMITTED
+  IN_REVIEW
+  REVIEWED
+}
+
+enum user_achievements_source_type {
+  QUIZ_ATTEMPT
+  PROJECT_PROGRESS
+  MODULE_PROGRESS
+  ENROLLMENT
+  DISCOVERY_ATTEMPT
+  SKILL_ASSESSMENT_ATTEMPT
+}
+
+enum users_role {
+  USER
+  MENTOR
+  ADMIN
+}
+
+enum materials_material_type {
+  TEXT
+  VIDEO_LINK
+  FILE
+}
+
+enum schema_migrations_status {
+  RUNNING
+  APPLIED
+  FAILED
+}
+
+enum users_status {
+  UNVERIFIED
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum achievements_condition_type {
+  FIRST_TIME
+  COUNT_AT_LEAST
+  SCORE_AT_LEAST
+  ATTEMPT_AT_MOST
+}
+
+enum certificates_revoke_reason {
+  PLAGIARISM
+  POLICY_VIOLATION
+  ISSUED_IN_ERROR
+  DATA_CORRECTION
+  OWNER_REQUEST
+}
+
+enum reviews_verdict {
+  APPROVED
+  REVISION
+}
+
+model programs {
+  id             BigInt           @id @default(autoincrement()) @db.UnsignedBigInt
+  slug           String           @unique(map: "uq_programs_slug") @db.VarChar(120)
+  title          String           @db.VarChar(160)
+  description    String           @db.Text
+  category       String           @db.VarChar(40)
+  category_label String           @db.VarChar(80)
+  price_idr      Int              @db.UnsignedInt
+  currency       String           @default("IDR") @db.VarChar(10)
+  image_url      String?          @db.VarChar(255)
+  audience       String?          @db.VarChar(255)
+  skills         Json?
+  outcomes       Json?
+  benefits       Json?
+  career_path_id BigInt?          @db.UnsignedBigInt
+  is_active      Boolean          @default(true)
+  created_at     DateTime         @default(now()) @db.DateTime(0)
+  updated_at     DateTime         @default(now()) @updatedAt @db.DateTime(0)
+  career_paths   career_paths?    @relation(fields: [career_path_id], references: [id], onDelete: SetNull, onUpdate: Restrict, map: "fk_programs_career_path")
+  program_stages program_stages[]
+  program_orders program_orders[]
+
+  @@index([career_path_id], map: "idx_programs_career_path")
+  @@index([category, is_active], map: "idx_programs_category_active")
+}
+
+model coupons {
+  id             BigInt               @id @default(autoincrement()) @db.UnsignedBigInt
+  code           String               @unique(map: "uq_coupons_code") @db.VarChar(40)
+  discount_type  coupon_discount_type @default(PERCENT)
+  discount_value Int                  @db.UnsignedInt
+  max_uses       Int?                 @db.UnsignedInt
+  used_count     Int                  @default(0) @db.UnsignedInt
+  is_active      Boolean              @default(true)
+  expires_at     DateTime?            @db.DateTime(0)
+  created_at     DateTime             @default(now()) @db.DateTime(0)
+  updated_at     DateTime             @default(now()) @updatedAt @db.DateTime(0)
+  program_orders program_orders[]
+}
+
+model program_stages {
+  id                          BigInt            @id @default(autoincrement()) @db.UnsignedBigInt
+  stage_code                  String            @unique(map: "uq_program_stages_code") @db.VarChar(100)
+  program_id                  BigInt            @db.UnsignedBigInt
+  stage_number                Int               @db.UnsignedTinyInt
+  level                       String            @db.VarChar(40)
+  title                       String            @db.VarChar(160)
+  goal                        String?           @db.Text
+  requires_passing_stage_code String?           @db.VarChar(100)
+  created_at                  DateTime          @default(now()) @db.DateTime(0)
+  updated_at                  DateTime          @default(now()) @updatedAt @db.DateTime(0)
+  programs                    programs          @relation(fields: [program_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_program_stages_program")
+  program_lessons             program_lessons[]
+  program_quiz                program_quizzes?
+
+  @@unique([program_id, stage_number], map: "uq_program_stages_order")
+}
+
+model program_lessons {
+  id             BigInt         @id @default(autoincrement()) @db.UnsignedBigInt
+  lesson_code    String         @unique(map: "uq_program_lessons_code") @db.VarChar(100)
+  stage_id       BigInt         @db.UnsignedBigInt
+  order_no       Int            @db.UnsignedSmallInt
+  title          String         @db.VarChar(160)
+  description    String?        @db.Text
+  video_url      String?        @db.VarChar(255)
+  is_required    Boolean        @default(true)
+  content_status String         @default("PUBLISHED") @db.VarChar(30)
+  created_at     DateTime       @default(now()) @db.DateTime(0)
+  updated_at     DateTime       @default(now()) @updatedAt @db.DateTime(0)
+  program_stages program_stages @relation(fields: [stage_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_program_lessons_stage")
+
+  @@unique([stage_id, order_no], map: "uq_program_lessons_order")
+}
+
+model program_quizzes {
+  id                        BigInt                   @id @default(autoincrement()) @db.UnsignedBigInt
+  quiz_code                 String                   @unique(map: "uq_program_quizzes_code") @db.VarChar(100)
+  stage_id                  BigInt                   @unique(map: "uq_program_quizzes_stage") @db.UnsignedBigInt
+  title                     String                   @db.VarChar(160)
+  description               String?                  @db.Text
+  passing_score             Int                      @default(75) @db.UnsignedTinyInt
+  unlock_next_stage_on_pass Boolean                  @default(true)
+  created_at                DateTime                 @default(now()) @db.DateTime(0)
+  updated_at                DateTime                 @default(now()) @updatedAt @db.DateTime(0)
+  program_stages            program_stages           @relation(fields: [stage_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_program_quizzes_stage")
+  questions                 program_quiz_questions[]
+}
+
+model program_quiz_questions {
+  id                 BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  question_code      String                 @unique(map: "uq_program_quiz_questions_code") @db.VarChar(100)
+  quiz_id            BigInt                 @db.UnsignedBigInt
+  order_no           Int                    @db.UnsignedSmallInt
+  question_text      String                 @db.Text
+  correct_option_key String                 @db.VarChar(10)
+  created_at         DateTime               @default(now()) @db.DateTime(0)
+  updated_at         DateTime               @default(now()) @updatedAt @db.DateTime(0)
+  program_quizzes    program_quizzes        @relation(fields: [quiz_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_program_quiz_questions_quiz")
+  options            program_quiz_options[]
+
+  @@unique([quiz_id, order_no], map: "uq_program_quiz_questions_order")
+}
+
+model program_quiz_options {
+  id                     BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  question_id            BigInt                 @db.UnsignedBigInt
+  option_key             String                 @db.VarChar(10)
+  option_text            String                 @db.Text
+  program_quiz_questions program_quiz_questions @relation(fields: [question_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_program_quiz_options_question")
+
+  @@unique([question_id, option_key], map: "uq_program_quiz_options_key")
+}
+
+model program_orders {
+  id                 BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  order_code         String              @unique(map: "uq_program_orders_code") @db.VarChar(60)
+  user_id            BigInt              @db.UnsignedBigInt
+  program_id         BigInt              @db.UnsignedBigInt
+  coupon_id          BigInt?             @db.UnsignedBigInt
+  coupon_code        String?             @db.VarChar(40)
+  original_price_idr Int                 @db.UnsignedInt
+  discount_idr       Int                 @default(0) @db.UnsignedInt
+  total_idr          Int                 @db.UnsignedInt
+  payment_method     payment_method_type
+  bank_code          String?             @db.VarChar(30)
+  status             order_status        @default(PENDING)
+  expires_at         DateTime?           @db.DateTime(0)
+  paid_at            DateTime?           @db.DateTime(0)
+  created_at         DateTime            @default(now()) @db.DateTime(0)
+  updated_at         DateTime            @default(now()) @updatedAt @db.DateTime(0)
+  users              users               @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_orders_user")
+  programs           programs            @relation(fields: [program_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_orders_program")
+  coupons            coupons?            @relation(fields: [coupon_id], references: [id], onDelete: SetNull, onUpdate: Restrict, map: "fk_program_orders_coupon")
+  payments           program_payments[]
+
+  @@index([user_id, status], map: "idx_program_orders_user_status")
+  @@index([program_id], map: "idx_program_orders_program")
+  @@index([coupon_id], map: "idx_program_orders_coupon")
+}
+
+model program_payments {
+  id             BigInt              @id @default(autoincrement()) @db.UnsignedBigInt
+  payment_code   String              @unique(map: "uq_program_payments_code") @db.VarChar(60)
+  order_id       BigInt              @db.UnsignedBigInt
+  amount_idr     Int                 @db.UnsignedInt
+  payment_method payment_method_type
+  bank_code      String?             @db.VarChar(30)
+  status         payment_status      @default(PENDING)
+  external_ref   String?             @db.VarChar(120)
+  paid_at        DateTime?           @db.DateTime(0)
+  created_at     DateTime            @default(now()) @db.DateTime(0)
+  updated_at     DateTime            @default(now()) @updatedAt @db.DateTime(0)
+  program_orders program_orders      @relation(fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_payments_order")
+
+  @@index([order_id, status], map: "idx_program_payments_order_status")
+}
+
+enum coupon_discount_type {
+  PERCENT
+  FIXED
+}
+
+enum payment_method_type {
+  QRIS
+  VIRTUAL_ACCOUNT
+  CARD
+}
+
+enum order_status {
+  PENDING
+  PAID
+  EXPIRED
+  CANCELLED
+}
+
+enum payment_status {
+  PENDING
+  SUCCESS
+  FAILED
+}

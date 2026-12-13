@@ -1,0 +1,745 @@
+PRETEST target host=127.0.0.1 port=3306 database=bakatkita_phase03_suite_final2_20261130_test
+SCRATCH_MIGRATION_GUARD host=127.0.0.1 port=3306 database=bakatkita_guard_15744_1796029878187_test
+
+> bakatkita-db@0.1.0 test
+> node --env-file-if-exists=.env --test --test-concurrency=1 "tests/**/*.test.js"
+
+TAP version 13
+# Subtest: hitungan kontrak sama dengan dokumen Relasi dan Integritas
+ok 1 - hitungan kontrak sama dengan dokumen Relasi dan Integritas
+  ---
+  duration_ms: 1.9645
+  type: 'test'
+  ...
+# Subtest: register invarian: T01 sampai T31 lengkap, tiap T punya aturan dan tes wajib
+ok 2 - register invarian: T01 sampai T31 lengkap, tiap T punya aturan dan tes wajib
+  ---
+  duration_ms: 1.5747
+  type: 'test'
+  ...
+# Subtest: setiap FK bertanda aplikasi menunjuk T yang ada, dan sebaliknya register mencantumkan FK itu
+ok 3 - setiap FK bertanda aplikasi menunjuk T yang ada, dan sebaliknya register mencantumkan FK itu
+  ---
+  duration_ms: 0.9297
+  type: 'test'
+  ...
+# Subtest: semua FK RESTRICT: kontrak tidak memuat CASCADE atau SET NULL
+ok 4 - semua FK RESTRICT: kontrak tidak memuat CASCADE atau SET NULL
+  ---
+  duration_ms: 3.946
+  type: 'test'
+  ...
+# SCRATCH_MIGRATION_GUARD host=127.0.0.1 port=3306 database=bakatkita_guard_15744_1796029878187_test
+# Subtest: kontrol migration
+    # Subtest: semua migration APPLIED dan skema sesuai kontrak
+    ok 1 - semua migration APPLIED dan skema sesuai kontrak
+      ---
+      duration_ms: 624.8432
+      type: 'test'
+      ...
+    # Subtest: migration yang sudah diterapkan tidak boleh diubah (checksum)
+    ok 2 - migration yang sudah diterapkan tidak boleh diubah (checksum)
+      ---
+      duration_ms: 1080.8518
+      type: 'test'
+      ...
+    # Subtest: akhir baris CRLF tidak mengubah checksum (Windows)
+    ok 3 - akhir baris CRLF tidak mengubah checksum (Windows)
+      ---
+      duration_ms: 347.1125
+      type: 'test'
+      ...
+    # Subtest: migration baru diterapkan, dan --dry-run tidak mengubah apa pun
+    ok 4 - migration baru diterapkan, dan --dry-run tidak mengubah apa pun
+      ---
+      duration_ms: 1381.092
+      type: 'test'
+      ...
+    # Subtest: verify-schema mendeteksi FK yang dihapus dan CHECK yang hilang
+    ok 5 - verify-schema mendeteksi FK yang dihapus dan CHECK yang hilang
+      ---
+      duration_ms: 326.3655
+      type: 'test'
+      ...
+    # Subtest: migration gagal menghentikan runner dan menolak lanjut
+    ok 6 - migration gagal menghentikan runner dan menolak lanjut
+      ---
+      duration_ms: 1074.2442
+      type: 'test'
+      ...
+    # Subtest: nomor migration harus berurutan tanpa celah dan tanpa ganda
+    ok 7 - nomor migration harus berurutan tanpa celah dan tanpa ganda
+      ---
+      duration_ms: 255.6343
+      type: 'test'
+      ...
+    1..7
+ok 5 - kontrol migration
+  ---
+  duration_ms: 10660.3065
+  type: 'test'
+  ...
+# Subtest: constraint database: pelanggaran ditolak, kontrol diterima
+    # Subtest: data referensi migration 0007 ada (9 pengaturan, 8 badge)
+    ok 1 - data referensi migration 0007 ada (9 pengaturan, 8 badge)
+      ---
+      duration_ms: 7.6669
+      type: 'test'
+      ...
+    # Subtest: D01 [Relasi lintas kelas dan modul] Item roadmap memakai modul dari kelas lain
+    ok 2 - D01 [Relasi lintas kelas dan modul] Item roadmap memakai modul dari kelas lain
+      ---
+      duration_ms: 4.6124
+      type: 'test'
+      ...
+    # Subtest: D02 [Relasi lintas kelas dan modul] Roadmap dengan class_id berbeda dari enrollment
+    ok 3 - D02 [Relasi lintas kelas dan modul] Roadmap dengan class_id berbeda dari enrollment
+      ---
+      duration_ms: 5.3857
+      type: 'test'
+      ...
+    # Subtest: D03 [Relasi lintas kelas dan modul] Kontrol: item roadmap dengan modul kelas yang sama
+    ok 4 - D03 [Relasi lintas kelas dan modul] Kontrol: item roadmap dengan modul kelas yang sama
+      ---
+      duration_ms: 6.2115
+      type: 'test'
+      ...
+    # Subtest: D04 [Relasi lintas kelas dan modul] module_progress dengan modul dari kelas lain
+    ok 5 - D04 [Relasi lintas kelas dan modul] module_progress dengan modul dari kelas lain
+      ---
+      duration_ms: 11.1126
+      type: 'test'
+      ...
+    # Subtest: D05 [Relasi lintas kelas dan modul] module_progress dengan class_id tidak cocok enrollment
+    ok 6 - D05 [Relasi lintas kelas dan modul] module_progress dengan class_id tidak cocok enrollment
+      ---
+      duration_ms: 5.321
+      type: 'test'
+      ...
+    # Subtest: D06 [Relasi lintas kelas dan modul] Modul dengan skill di luar path kelasnya
+    ok 7 - D06 [Relasi lintas kelas dan modul] Modul dengan skill di luar path kelasnya
+      ---
+      duration_ms: 11.1255
+      type: 'test'
+      ...
+    # Subtest: D07 [Relasi lintas kelas dan modul] Modul dengan career_path_id berbeda dari path kelasnya
+    ok 8 - D07 [Relasi lintas kelas dan modul] Modul dengan career_path_id berbeda dari path kelasnya
+      ---
+      duration_ms: 9.6334
+      type: 'test'
+      ...
+    # Subtest: D08 [Satu yang aktif (kolom generated)] Dua modul aktif untuk skill yang sama di satu kelas
+    ok 9 - D08 [Satu yang aktif (kolom generated)] Dua modul aktif untuk skill yang sama di satu kelas
+      ---
+      duration_ms: 6.8444
+      type: 'test'
+      ...
+    # Subtest: D09 [Satu yang aktif (kolom generated)] Kontrol: modul nonaktif untuk skill yang sama boleh
+    ok 10 - D09 [Satu yang aktif (kolom generated)] Kontrol: modul nonaktif untuk skill yang sama boleh
+      ---
+      duration_ms: 10.5182
+      type: 'test'
+      ...
+    # Subtest: D10 [Relasi lintas kelas dan modul] project_progress dengan project milik modul lain
+    ok 11 - D10 [Relasi lintas kelas dan modul] project_progress dengan project milik modul lain
+      ---
+      duration_ms: 54.7789
+      type: 'test'
+      ...
+    # Subtest: D11 [Pengiriman, rubrik, dan review] Submission memakai rubrik milik project lain
+    ok 12 - D11 [Pengiriman, rubrik, dan review] Submission memakai rubrik milik project lain
+      ---
+      duration_ms: 9.2546
+      type: 'test'
+      ...
+    # Subtest: D12 [Satu yang aktif (kolom generated)] Dua submission terbuka untuk satu project
+    ok 13 - D12 [Satu yang aktif (kolom generated)] Dua submission terbuka untuk satu project
+      ---
+      duration_ms: 8.8145
+      type: 'test'
+      ...
+    # Subtest: D13 [Satu yang aktif (kolom generated)] Kontrol: submission berstatus REVIEWED tidak ikut dibatasi
+    ok 14 - D13 [Satu yang aktif (kolom generated)] Kontrol: submission berstatus REVIEWED tidak ikut dibatasi
+      ---
+      duration_ms: 8.7665
+      type: 'test'
+      ...
+    # Subtest: D14 [Pengiriman, rubrik, dan review] Review dengan assignment milik submission lain
+    ok 15 - D14 [Pengiriman, rubrik, dan review] Review dengan assignment milik submission lain
+      ---
+      duration_ms: 17.1331
+      type: 'test'
+      ...
+    # Subtest: D15 [Pengiriman, rubrik, dan review] Review dengan reviewer berbeda dari mentor assignment
+    ok 16 - D15 [Pengiriman, rubrik, dan review] Review dengan reviewer berbeda dari mentor assignment
+      ---
+      duration_ms: 5.4317
+      type: 'test'
+      ...
+    # Subtest: D16 [Pengiriman, rubrik, dan review] Kontrol: review dengan assignment dan reviewer yang sah
+    ok 17 - D16 [Pengiriman, rubrik, dan review] Kontrol: review dengan assignment dan reviewer yang sah
+      ---
+      duration_ms: 4.7856
+      type: 'test'
+      ...
+    # Subtest: D17 [Satu yang aktif (kolom generated)] Review kedua yang berlaku untuk submission yang sama
+    ok 18 - D17 [Satu yang aktif (kolom generated)] Review kedua yang berlaku untuk submission yang sama
+      ---
+      duration_ms: 3.6676
+      type: 'test'
+      ...
+    # Subtest: D18 [CHECK dan RESTRICT] Review SUPERSEDED tanpa admin yang mengoreksi
+    ok 19 - D18 [CHECK dan RESTRICT] Review SUPERSEDED tanpa admin yang mengoreksi
+      ---
+      duration_ms: 1.7163
+      type: 'test'
+      ...
+    # Subtest: D19 [Satu yang aktif (kolom generated)] Kontrol: review SUPERSEDED berdampingan dengan review aktif
+    ok 20 - D19 [Satu yang aktif (kolom generated)] Kontrol: review SUPERSEDED berdampingan dengan review aktif
+      ---
+      duration_ms: 5.085
+      type: 'test'
+      ...
+    # Subtest: D20 [Pengiriman, rubrik, dan review] Skor kriteria milik rubrik lain
+    ok 21 - D20 [Pengiriman, rubrik, dan review] Skor kriteria milik rubrik lain
+      ---
+      duration_ms: 29.5621
+      type: 'test'
+      ...
+    # Subtest: D21 [CHECK dan RESTRICT] Skor kriteria 101
+    ok 22 - D21 [CHECK dan RESTRICT] Skor kriteria 101
+      ---
+      duration_ms: 2.6186
+      type: 'test'
+      ...
+    # Subtest: D22 [Pengiriman, rubrik, dan review] Kontrol: skor kriteria sah
+    ok 23 - D22 [Pengiriman, rubrik, dan review] Kontrol: skor kriteria sah
+      ---
+      duration_ms: 6.4499
+      type: 'test'
+      ...
+    # Subtest: D23 [Kepemilikan dan opsi jawaban] Assignment ke akun yang bukan mentor
+    ok 24 - D23 [Kepemilikan dan opsi jawaban] Assignment ke akun yang bukan mentor
+      ---
+      duration_ms: 5.4889
+      type: 'test'
+      ...
+    # Subtest: D24 [Satu yang aktif (kolom generated)] Dua assignment ACTIVE untuk satu submission
+    ok 25 - D24 [Satu yang aktif (kolom generated)] Dua assignment ACTIVE untuk satu submission
+      ---
+      duration_ms: 4.4009
+      type: 'test'
+      ...
+    # Subtest: D25 [Satu yang aktif (kolom generated)] Kontrol: assignment lama berstatus REASSIGNED boleh
+    ok 26 - D25 [Satu yang aktif (kolom generated)] Kontrol: assignment lama berstatus REASSIGNED boleh
+      ---
+      duration_ms: 5.3774
+      type: 'test'
+      ...
+    # Subtest: D26 [Kepemilikan dan opsi jawaban] Kelas dimiliki akun yang bukan mentor
+    ok 27 - D26 [Kepemilikan dan opsi jawaban] Kelas dimiliki akun yang bukan mentor
+      ---
+      duration_ms: 19.1193
+      type: 'test'
+      ...
+    # Subtest: D27 [Satu yang aktif (kolom generated)] Dua kelas PUBLISHED untuk satu career path
+    ok 28 - D27 [Satu yang aktif (kolom generated)] Dua kelas PUBLISHED untuk satu career path
+      ---
+      duration_ms: 8.4551
+      type: 'test'
+      ...
+    # Subtest: D28 [Satu yang aktif (kolom generated)] Kontrol: kelas ARCHIVED untuk path yang sama boleh
+    ok 29 - D28 [Satu yang aktif (kolom generated)] Kontrol: kelas ARCHIVED untuk path yang sama boleh
+      ---
+      duration_ms: 6.6698
+      type: 'test'
+      ...
+    # Subtest: D29 [Satu yang aktif (kolom generated)] Dua enrollment ACTIVE untuk satu peserta
+    ok 30 - D29 [Satu yang aktif (kolom generated)] Dua enrollment ACTIVE untuk satu peserta
+      ---
+      duration_ms: 13.6341
+      type: 'test'
+      ...
+    # Subtest: D30 [Satu yang aktif (kolom generated)] Kontrol: enrollment ARCHIVED boleh dengan metadata lengkap
+    ok 31 - D30 [Satu yang aktif (kolom generated)] Kontrol: enrollment ARCHIVED boleh dengan metadata lengkap
+      ---
+      duration_ms: 6.4355
+      type: 'test'
+      ...
+    # Subtest: D31 [Satu yang aktif (kolom generated)] Dua opsi benar untuk satu soal quiz
+    ok 32 - D31 [Satu yang aktif (kolom generated)] Dua opsi benar untuk satu soal quiz
+      ---
+      duration_ms: 4.5909
+      type: 'test'
+      ...
+    # Subtest: D32 [Satu yang aktif (kolom generated)] Dua opsi benar untuk satu soal assessment
+    ok 33 - D32 [Satu yang aktif (kolom generated)] Dua opsi benar untuk satu soal assessment
+      ---
+      duration_ms: 5.8451
+      type: 'test'
+      ...
+    # Subtest: D33 [Satu yang aktif (kolom generated)] Kontrol: opsi salah tambahan boleh
+    ok 34 - D33 [Satu yang aktif (kolom generated)] Kontrol: opsi salah tambahan boleh
+      ---
+      duration_ms: 5.3094
+      type: 'test'
+      ...
+    # Subtest: D34 [Satu yang aktif (kolom generated)] Kontrol: attempt quiz pertama berjalan
+    ok 35 - D34 [Satu yang aktif (kolom generated)] Kontrol: attempt quiz pertama berjalan
+      ---
+      duration_ms: 24.0424
+      type: 'test'
+      ...
+    # Subtest: D35 [Satu yang aktif (kolom generated)] Attempt quiz berjalan kedua pada modul yang sama
+    ok 36 - D35 [Satu yang aktif (kolom generated)] Attempt quiz berjalan kedua pada modul yang sama
+      ---
+      duration_ms: 3.9769
+      type: 'test'
+      ...
+    # Subtest: D36 [Kepemilikan dan opsi jawaban] Jawaban quiz dengan soal dari quiz lain
+    ok 37 - D36 [Kepemilikan dan opsi jawaban] Jawaban quiz dengan soal dari quiz lain
+      ---
+      duration_ms: 13.7325
+      type: 'test'
+      ...
+    # Subtest: D37 [Kepemilikan dan opsi jawaban] Jawaban quiz memilih opsi milik soal lain
+    ok 38 - D37 [Kepemilikan dan opsi jawaban] Jawaban quiz memilih opsi milik soal lain
+      ---
+      duration_ms: 4.2716
+      type: 'test'
+      ...
+    # Subtest: D38 [Kepemilikan dan opsi jawaban] Kontrol: jawaban quiz sah
+    ok 39 - D38 [Kepemilikan dan opsi jawaban] Kontrol: jawaban quiz sah
+      ---
+      duration_ms: 5.1534
+      type: 'test'
+      ...
+    # Subtest: D39 [Kepemilikan dan opsi jawaban] Prasyarat skill yang tidak terdaftar di path
+    ok 40 - D39 [Kepemilikan dan opsi jawaban] Prasyarat skill yang tidak terdaftar di path
+      ---
+      duration_ms: 11.6309
+      type: 'test'
+      ...
+    # Subtest: D40 [CHECK dan RESTRICT] Skill menjadi prasyarat bagi dirinya sendiri
+    ok 41 - D40 [CHECK dan RESTRICT] Skill menjadi prasyarat bagi dirinya sendiri
+      ---
+      duration_ms: 2.576
+      type: 'test'
+      ...
+    # Subtest: D41 [Kepemilikan dan opsi jawaban] Kontrol: prasyarat skill sah
+    ok 42 - D41 [Kepemilikan dan opsi jawaban] Kontrol: prasyarat skill sah
+      ---
+      duration_ms: 5.5442
+      type: 'test'
+      ...
+    # Subtest: D42 [Kepemilikan dan opsi jawaban] Jawaban assessment memilih opsi milik soal lain
+    ok 43 - D42 [Kepemilikan dan opsi jawaban] Jawaban assessment memilih opsi milik soal lain
+      ---
+      duration_ms: 8.9526
+      type: 'test'
+      ...
+    # Subtest: D43 [Kepemilikan dan opsi jawaban] Kontrol: jawaban assessment sah
+    ok 44 - D43 [Kepemilikan dan opsi jawaban] Kontrol: jawaban assessment sah
+      ---
+      duration_ms: 5.2
+      type: 'test'
+      ...
+    # Subtest: D44 [Satu yang aktif (kolom generated)] Dua assessment berjalan untuk peserta dan path yang sama
+    ok 45 - D44 [Satu yang aktif (kolom generated)] Dua assessment berjalan untuk peserta dan path yang sama
+      ---
+      duration_ms: 4.5108
+      type: 'test'
+      ...
+    # Subtest: D45 [Satu yang aktif (kolom generated)] Kontrol: assessment berjalan untuk path lain boleh
+    ok 46 - D45 [Satu yang aktif (kolom generated)] Kontrol: assessment berjalan untuk path lain boleh
+      ---
+      duration_ms: 5.81
+      type: 'test'
+      ...
+    # Subtest: D46 [Satu yang aktif (kolom generated)] Dua sesi Career Discovery berjalan untuk satu peserta
+    ok 47 - D46 [Satu yang aktif (kolom generated)] Dua sesi Career Discovery berjalan untuk satu peserta
+      ---
+      duration_ms: 4.3535
+      type: 'test'
+      ...
+    # Subtest: D47 [Kepemilikan dan opsi jawaban] Rekomendasi dengan versi matriks yang tidak ada
+    ok 48 - D47 [Kepemilikan dan opsi jawaban] Rekomendasi dengan versi matriks yang tidak ada
+      ---
+      duration_ms: 11.9811
+      type: 'test'
+      ...
+    # Subtest: D48 [CHECK dan RESTRICT] Peringkat rekomendasi 4
+    ok 49 - D48 [CHECK dan RESTRICT] Peringkat rekomendasi 4
+      ---
+      duration_ms: 2.1513
+      type: 'test'
+      ...
+    # Subtest: D49 [Kepemilikan dan opsi jawaban] Kontrol: rekomendasi dengan versi matriks sah
+    ok 50 - D49 [Kepemilikan dan opsi jawaban] Kontrol: rekomendasi dengan versi matriks sah
+      ---
+      duration_ms: 5.261
+      type: 'test'
+      ...
+    # Subtest: D50 [Satu yang aktif (kolom generated)] Dua profil RIASEC berlaku untuk satu path
+    ok 51 - D50 [Satu yang aktif (kolom generated)] Dua profil RIASEC berlaku untuk satu path
+      ---
+      duration_ms: 5.6267
+      type: 'test'
+      ...
+    # Subtest: D51 [Satu yang aktif (kolom generated)] Dua rubrik berlaku untuk satu project
+    ok 52 - D51 [Satu yang aktif (kolom generated)] Dua rubrik berlaku untuk satu project
+      ---
+      duration_ms: 5.9903
+      type: 'test'
+      ...
+    # Subtest: D52 [Satu yang aktif (kolom generated)] Dua pengajuan moderasi terbuka untuk satu kelas
+    ok 53 - D52 [Satu yang aktif (kolom generated)] Dua pengajuan moderasi terbuka untuk satu kelas
+      ---
+      duration_ms: 17.5797
+      type: 'test'
+      ...
+    # Subtest: D53 [CHECK dan RESTRICT] Moderasi REJECTED tanpa catatan
+    ok 54 - D53 [CHECK dan RESTRICT] Moderasi REJECTED tanpa catatan
+      ---
+      duration_ms: 2.0267
+      type: 'test'
+      ...
+    # Subtest: D54 [Sertifikat] Dua sertifikat ISSUED untuk satu enrollment
+    ok 55 - D54 [Sertifikat] Dua sertifikat ISSUED untuk satu enrollment
+      ---
+      duration_ms: 9.9864
+      type: 'test'
+      ...
+    # Subtest: D55 [Sertifikat] Kontrol: cabut A, terbitkan B, hubungkan A ke B (versi 2)
+    ok 56 - D55 [Sertifikat] Kontrol: cabut A, terbitkan B, hubungkan A ke B (versi 2)
+      ---
+      duration_ms: 16.0772
+      type: 'test'
+      ...
+    # Subtest: D56 [Sertifikat] Pengganti berasal dari enrollment lain
+    ok 57 - D56 [Sertifikat] Pengganti berasal dari enrollment lain
+      ---
+      duration_ms: 9.6112
+      type: 'test'
+      ...
+    # Subtest: D57 [Sertifikat] Sertifikat mengganti dirinya sendiri
+    ok 58 - D57 [Sertifikat] Sertifikat mengganti dirinya sendiri
+      ---
+      duration_ms: 6.6152
+      type: 'test'
+      ...
+    # Subtest: D58 [Sertifikat] Siklus: B (versi 2) menunjuk balik ke A (versi 1)
+    ok 59 - D58 [Sertifikat] Siklus: B (versi 2) menunjuk balik ke A (versi 1)
+      ---
+      duration_ms: 2.3144
+      type: 'test'
+      ...
+    # Subtest: D59 [Sertifikat] Siklus: B menunjuk A dengan nomor versi yang dipaksa naik
+    ok 60 - D59 [Sertifikat] Siklus: B menunjuk A dengan nomor versi yang dipaksa naik
+      ---
+      duration_ms: 5.7908
+      type: 'test'
+      ...
+    # Subtest: D60 [Sertifikat] Kontrol: rantai A, B, C (B dicabut dan diganti C versi 3)
+    ok 61 - D60 [Sertifikat] Kontrol: rantai A, B, C (B dicabut dan diganti C versi 3)
+      ---
+      duration_ms: 16.9801
+      type: 'test'
+      ...
+    # Subtest: D61 [Sertifikat] Sertifikat dicabut karena PLAGIARISM diberi pengganti
+    ok 62 - D61 [Sertifikat] Sertifikat dicabut karena PLAGIARISM diberi pengganti
+      ---
+      duration_ms: 11.8948
+      type: 'test'
+      ...
+    # Subtest: D62 [Sertifikat] Sertifikat ISSUED yang membawa alasan pencabutan
+    ok 63 - D62 [Sertifikat] Sertifikat ISSUED yang membawa alasan pencabutan
+      ---
+      duration_ms: 2.3172
+      type: 'test'
+      ...
+    # Subtest: D63 [CHECK dan RESTRICT] Rating survei 0
+    ok 64 - D63 [CHECK dan RESTRICT] Rating survei 0
+      ---
+      duration_ms: 15.363
+      type: 'test'
+      ...
+    # Subtest: D64 [CHECK dan RESTRICT] Kontrol: rating survei 5, lalu survei kedua untuk enrollment yang sama
+    ok 65 - D64 [CHECK dan RESTRICT] Kontrol: rating survei 5, lalu survei kedua untuk enrollment yang sama
+      ---
+      duration_ms: 41.2924
+      type: 'test'
+      ...
+    # Subtest: D65 [Satu yang aktif (kolom generated)] Survei kedua untuk enrollment yang sama
+    ok 66 - D65 [Satu yang aktif (kolom generated)] Survei kedua untuk enrollment yang sama
+      ---
+      duration_ms: 5.0276
+      type: 'test'
+      ...
+    # Subtest: D66 [Satu yang aktif (kolom generated)] Badge yang sama diberikan dua kali
+    ok 67 - D66 [Satu yang aktif (kolom generated)] Badge yang sama diberikan dua kali
+      ---
+      duration_ms: 2.7766
+      type: 'test'
+      ...
+    # Subtest: D67 [CHECK dan RESTRICT] current_attempt_no melebihi max_attempts
+    ok 68 - D67 [CHECK dan RESTRICT] current_attempt_no melebihi max_attempts
+      ---
+      duration_ms: 2.4649
+      type: 'test'
+      ...
+    # Subtest: D68 [CHECK dan RESTRICT] Hapus soal quiz yang masih punya opsi
+    ok 69 - D68 [CHECK dan RESTRICT] Hapus soal quiz yang masih punya opsi
+      ---
+      duration_ms: 9.4763
+      type: 'test'
+      ...
+    # Subtest: D69 [CHECK dan RESTRICT] Hapus opsi quiz yang sudah dipilih pada jawaban
+    ok 70 - D69 [CHECK dan RESTRICT] Hapus opsi quiz yang sudah dipilih pada jawaban
+      ---
+      duration_ms: 10.1757
+      type: 'test'
+      ...
+    # Subtest: D70 [CHECK dan RESTRICT] Hapus soal assessment yang masih punya opsi
+    ok 71 - D70 [CHECK dan RESTRICT] Hapus soal assessment yang masih punya opsi
+      ---
+      duration_ms: 5.3922
+      type: 'test'
+      ...
+    # Subtest: D71 [CHECK dan RESTRICT] Hapus modul yang sudah punya materi, quiz, dan progress
+    ok 72 - D71 [CHECK dan RESTRICT] Hapus modul yang sudah punya materi, quiz, dan progress
+      ---
+      duration_ms: 9.264
+      type: 'test'
+      ...
+    # Subtest: D72 [CHECK dan RESTRICT] Kontrol: hapus opsi yang belum pernah dipilih
+    ok 73 - D72 [CHECK dan RESTRICT] Kontrol: hapus opsi yang belum pernah dipilih
+      ---
+      duration_ms: 11.4426
+      type: 'test'
+      ...
+    # Subtest: D73 [Satu yang aktif (kolom generated)] Persetujuan untuk dokumen dan versi yang sama dua kali
+    ok 74 - D73 [Satu yang aktif (kolom generated)] Persetujuan untuk dokumen dan versi yang sama dua kali
+      ---
+      duration_ms: 5.3685
+      type: 'test'
+      ...
+    # Subtest: D74 [Batas jaminan database (dijaga aplikasi)] Batas jaminan: prasyarat siklik (A butuh B, B butuh A) DITERIMA database
+    ok 75 - D74 [Batas jaminan database (dijaga aplikasi)] Batas jaminan: prasyarat siklik (A butuh B, B butuh A) DITERIMA database
+      ---
+      duration_ms: 5.6893
+      type: 'test'
+      ...
+    # Subtest: D75 [Batas jaminan database (dijaga aplikasi)] Batas jaminan: kelas dimiliki mentor berstatus PENDING DITERIMA database
+    ok 76 - D75 [Batas jaminan database (dijaga aplikasi)] Batas jaminan: kelas dimiliki mentor berstatus PENDING DITERIMA database
+      ---
+      duration_ms: 11.4225
+      type: 'test'
+      ...
+    # Subtest: D76 [Batas jaminan database (dijaga aplikasi)] Batas jaminan: sertifikat ISSUED untuk enrollment yang belum COMPLETED DITERIMA database
+    ok 77 - D76 [Batas jaminan database (dijaga aplikasi)] Batas jaminan: sertifikat ISSUED untuk enrollment yang belum COMPLETED DITERIMA database
+      ---
+      duration_ms: 23.8172
+      type: 'test'
+      ...
+    # Subtest: D77 [Kepemilikan dan opsi jawaban] Hasil assessment untuk skill di luar path attempt
+    ok 78 - D77 [Kepemilikan dan opsi jawaban] Hasil assessment untuk skill di luar path attempt
+      ---
+      duration_ms: 20.6393
+      type: 'test'
+      ...
+    # Subtest: D78 [Kepemilikan dan opsi jawaban] Kontrol: hasil assessment untuk skill yang terdaftar di path attempt
+    ok 79 - D78 [Kepemilikan dan opsi jawaban] Kontrol: hasil assessment untuk skill yang terdaftar di path attempt
+      ---
+      duration_ms: 5.7764
+      type: 'test'
+      ...
+    # Subtest: D79 [Kepemilikan dan opsi jawaban] Hasil assessment dengan career_path_id berbeda dari attempt-nya
+    ok 80 - D79 [Kepemilikan dan opsi jawaban] Hasil assessment dengan career_path_id berbeda dari attempt-nya
+      ---
+      duration_ms: 4.1128
+      type: 'test'
+      ...
+    # Subtest: D80 [Kepemilikan dan opsi jawaban] Kontrol: baris jawaban quiz kosong (opsi belum dipilih) diterima FK komposit
+    ok 81 - D80 [Kepemilikan dan opsi jawaban] Kontrol: baris jawaban quiz kosong (opsi belum dipilih) diterima FK komposit
+      ---
+      duration_ms: 13.783
+      type: 'test'
+      ...
+    # Subtest: D81 [Kepemilikan dan opsi jawaban] Kontrol: baris jawaban assessment kosong (opsi belum dipilih) diterima FK komposit
+    ok 82 - D81 [Kepemilikan dan opsi jawaban] Kontrol: baris jawaban assessment kosong (opsi belum dipilih) diterima FK komposit
+      ---
+      duration_ms: 5.677
+      type: 'test'
+      ...
+    1..82
+ok 6 - constraint database: pelanggaran ditolak, kontrol diterima
+  ---
+  duration_ms: 6770.4379
+  type: 'test'
+  ...
+# Subtest: positive metadata fixture satisfies ordered PK/FK, parent key, child index, UNIQUE, generated expression, CHECK and ledger
+ok 7 - positive metadata fixture satisfies ordered PK/FK, parent key, child index, UNIQUE, generated expression, CHECK and ledger
+  ---
+  duration_ms: 5.4008
+  type: 'test'
+  ...
+# Subtest: negative fixture detects wrong ordered FK columns and missing exact parent candidate key
+ok 8 - negative fixture detects wrong ordered FK columns and missing exact parent candidate key
+  ---
+  duration_ms: 0.9155
+  type: 'test'
+  ...
+# Subtest: negative fixture detects missing child index and wrong FK actions
+ok 9 - negative fixture detects missing child index and wrong FK actions
+  ---
+  duration_ms: 1.3349
+  type: 'test'
+  ...
+# Subtest: negative fixture detects changed CHECK and generated expressions
+ok 10 - negative fixture detects changed CHECK and generated expressions
+  ---
+  duration_ms: 0.5458
+  type: 'test'
+  ...
+# Subtest: negative fixture detects unexpected trigger and migration checksum mismatch
+ok 11 - negative fixture detects unexpected trigger and migration checksum mismatch
+  ---
+  duration_ms: 0.5949
+  type: 'test'
+  ...
+# Subtest: negative fixture identifies missing/extra columns, missing UNIQUE, and expected trigger mismatch
+ok 12 - negative fixture identifies missing/extra columns, missing UNIQUE, and expected trigger mismatch
+  ---
+  duration_ms: 0.8165
+  type: 'test'
+  ...
+# Subtest: support index requires ordered full-column prefix and rejects prefix indexes
+ok 13 - support index requires ordered full-column prefix and rejects prefix indexes
+  ---
+  duration_ms: 0.4134
+  type: 'test'
+  ...
+# Subtest: negative fixture detects duplicate indexes by ordered physical definition
+ok 14 - negative fixture detects duplicate indexes by ordered physical definition
+  ---
+  duration_ms: 0.4955
+  type: 'test'
+  ...
+# Subtest: duplicate UNIQUE index matching the PRIMARY key is also reported
+ok 15 - duplicate UNIQUE index matching the PRIMARY key is also reported
+  ---
+  duration_ms: 0.9293
+  type: 'test'
+  ...
+# Subtest: index definitions with different order, uniqueness or prefix are not duplicates
+ok 16 - index definitions with different order, uniqueness or prefix are not duplicates
+  ---
+  duration_ms: 0.978
+  type: 'test'
+  ...
+# Subtest: planned owner decisions stay separate from live legacy schema contract
+ok 17 - planned owner decisions stay separate from live legacy schema contract
+  ---
+  duration_ms: 0.7132
+  type: 'test'
+  ...
+# Subtest: read-only migration parser yields a column catalog for all 57 current tables
+ok 18 - read-only migration parser yields a column catalog for all 57 current tables
+  ---
+  duration_ms: 13.0871
+  type: 'test'
+  ...
+# Subtest: K-06 positive and negative contract fixtures distinguish positive INT UNSIGNED values
+ok 19 - K-06 positive and negative contract fixtures distinguish positive INT UNSIGNED values
+  ---
+  duration_ms: 0.4378
+  type: 'test'
+  ...
+# Subtest: K-09 positive and negative contract fixtures enforce all-or-none archive metadata and trimmed reason
+ok 20 - K-09 positive and negative contract fixtures enforce all-or-none archive metadata and trimmed reason
+  ---
+  duration_ms: 0.4217
+  type: 'test'
+  ...
+# Subtest: nullable composite ownership tuple is not treated as a fully mapped owner
+ok 21 - nullable composite ownership tuple is not treated as a fully mapped owner
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: target verifier accepts fixtures without treating them as installed schema
+ok 22 - target verifier accepts fixtures without treating them as installed schema
+  ---
+  duration_ms: 1.1367
+  type: 'test'
+  ...
+# Subtest: partial planned target contract cannot be reported as a matching installed schema
+ok 23 - partial planned target contract cannot be reported as a matching installed schema
+  ---
+  duration_ms: 1.0035
+  type: 'test'
+  ...
+# Subtest: target metadata fixture covers K-06, K-09, K-32 and K-39 physical guards
+ok 24 - target metadata fixture covers K-06, K-09, K-32 and K-39 physical guards
+  ---
+  duration_ms: 1.6898
+  type: 'test'
+  ...
+# Subtest: specification classifier distinguishes missing, proposed, decided and blocked without implying physical verification
+ok 25 - specification classifier distinguishes missing, proposed, decided and blocked without implying physical verification
+  ---
+  duration_ms: 0.2345
+  type: 'test'
+  ...
+# Subtest: target specification audit lists missing required categories and does not permit incomplete catalog
+ok 26 - target specification audit lists missing required categories and does not permit incomplete catalog
+  ---
+  duration_ms: 0.3977
+  type: 'test'
+  ...
+# Subtest: complete target specification requires every inventory item to be decided, explicit, reviewed and attributable
+ok 27 - complete target specification requires every inventory item to be decided, explicit, reviewed and attributable
+  ---
+  duration_ms: 0.4076
+  type: 'test'
+  ...
+# Subtest: catalog_complete true with a blocked K-41 dependency is rejected before target comparison
+ok 28 - catalog_complete true with a blocked K-41 dependency is rejected before target comparison
+  ---
+  duration_ms: 1.0018
+  type: 'test'
+  ...
+# Subtest: classifier rejects unknown status tokens as missing specification
+ok 29 - classifier rejects unknown status tokens as missing specification
+  ---
+  duration_ms: 0.3099
+  type: 'test'
+  ...
+# Subtest: negative metadata fixture detects nullability and default mismatches
+ok 30 - negative metadata fixture detects nullability and default mismatches
+  ---
+  duration_ms: 0.5347
+  type: 'test'
+  ...
+# Subtest: negative metadata fixture detects missing primary key and missing CHECK
+ok 31 - negative metadata fixture detects missing primary key and missing CHECK
+  ---
+  duration_ms: 0.352
+  type: 'test'
+  ...
+# Subtest: historical ownership tuple fixture rejects a mismatched or nullable owner component
+ok 32 - historical ownership tuple fixture rejects a mismatched or nullable owner component
+  ---
+  duration_ms: 0.2515
+  type: 'test'
+  ...
+1..32
+# tests 121
+# suites 0
+# pass 121
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18893.3721

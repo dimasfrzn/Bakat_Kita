@@ -1,0 +1,200 @@
+{
+  "demoOnly": true,
+  "totalQuestions": 128,
+  "questionsPerPath": {
+    "web-developer-frontend": 48,
+    "ui-ux-designer": 40,
+    "data-analyst": 40
+  },
+  "questionsPerSkill": {
+    "html-css": 8,
+    "javascript": 8,
+    "framework-react": 8,
+    "rest-api-database-dasar": 8,
+    "git-github": 8,
+    "deployment": 8,
+    "riset-pengguna": 8,
+    "wireframing": 8,
+    "prototyping-figma": 8,
+    "visual-design-design-system": 8,
+    "usability-testing": 8,
+    "spreadsheet": 8,
+    "sql": 8,
+    "statistik-dasar": 8,
+    "visualisasi-data": 8,
+    "data-cleaning-storytelling": 8
+  },
+  "allSkillsExactlyEight": true,
+  "allQuestionsExactlyFourOptions": true,
+  "allQuestionsExactlyOneCorrectAnswer": true,
+  "duplicateQuestionIds": [],
+  "duplicateAnswerKeyQuestionIds": [],
+  "duplicateOptionIds": [],
+  "duplicateOptionIdsWithinQuestion": [],
+  "exactDuplicateQuestionTextIds": [],
+  "nearDuplicateQuestionTextCandidates": [],
+  "missingRequiredFields": [],
+  "invalidSkillReferences": [],
+  "answerKeyUnknownQuestionOrOption": [],
+  "difficultyDistributionPerSkill": {
+    "easy": {
+      "html-css": 4,
+      "javascript": 4,
+      "framework-react": 3,
+      "rest-api-database-dasar": 4,
+      "git-github": 4,
+      "deployment": 3,
+      "riset-pengguna": 3,
+      "wireframing": 4,
+      "prototyping-figma": 3,
+      "visual-design-design-system": 3,
+      "usability-testing": 3,
+      "spreadsheet": 4,
+      "sql": 4,
+      "statistik-dasar": 4,
+      "visualisasi-data": 3,
+      "data-cleaning-storytelling": 3
+    },
+    "medium": {
+      "html-css": 4,
+      "javascript": 3,
+      "framework-react": 5,
+      "rest-api-database-dasar": 4,
+      "git-github": 4,
+      "deployment": 4,
+      "riset-pengguna": 3,
+      "wireframing": 3,
+      "prototyping-figma": 4,
+      "visual-design-design-system": 5,
+      "usability-testing": 4,
+      "spreadsheet": 4,
+      "sql": 3,
+      "statistik-dasar": 3,
+      "visualisasi-data": 4,
+      "data-cleaning-storytelling": 4
+    },
+    "hard": {
+      "html-css": 0,
+      "javascript": 1,
+      "framework-react": 0,
+      "rest-api-database-dasar": 0,
+      "git-github": 0,
+      "deployment": 1,
+      "riset-pengguna": 2,
+      "wireframing": 1,
+      "prototyping-figma": 1,
+      "visual-design-design-system": 0,
+      "usability-testing": 1,
+      "spreadsheet": 0,
+      "sql": 1,
+      "statistik-dasar": 1,
+      "visualisasi-data": 1,
+      "data-cleaning-storytelling": 1
+    }
+  },
+  "answerPositionCounts": {
+    "A": 32,
+    "B": 32,
+    "C": 32,
+    "D": 32
+  },
+  "answerPositionCountsPerSkill": {
+    "html-css": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "javascript": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "framework-react": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "rest-api-database-dasar": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "git-github": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "deployment": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "riset-pengguna": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "wireframing": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "prototyping-figma": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "visual-design-design-system": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "usability-testing": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "spreadsheet": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "sql": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "statistik-dasar": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "visualisasi-data": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "data-cleaning-storytelling": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    }
+  },
+  "checksPassed": true
+}
