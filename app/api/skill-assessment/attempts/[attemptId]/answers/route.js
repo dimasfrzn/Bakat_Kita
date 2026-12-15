@@ -13,7 +13,7 @@ export async function PATCH(request, { params }) {
   if (!idPattern.test(String(attemptId))) return fail("ID attempt tidak valid.", 400);
   let body;
   try { body = await request.json(); } catch { return fail("Body request tidak valid.", 400); }
-  if (!Array.isArray(body?.answers) || body.answers.length < 1 || body.answers.length > 8) return fail("Jawaban harus berisi 1–8 item.", 400);
+  if (!Array.isArray(body?.answers) || body.answers.length < 1 || body.answers.length > 25) return fail("Jawaban harus berisi 1–25 item.", 400);
   const seen = new Set();
   for (const answer of body.answers) {
     if (!answer || !idPattern.test(String(answer.questionId)) || !idPattern.test(String(answer.optionId)) || seen.has(String(answer.questionId))) return fail("Setiap jawaban harus memiliki pasangan soal dan opsi unik yang valid.", 400);

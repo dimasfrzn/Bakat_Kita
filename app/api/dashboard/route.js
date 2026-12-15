@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionUserById } from "@/lib/auth/user";
 import { requireUser } from "@/lib/auth/require-user";
 import pool from "@/lib/db/connection";
+import { getParticipantDashboardOverview } from "@/lib/dashboard/dashboard-service";
 
 export async function GET() {
   const auth = await requireUser();
@@ -176,10 +177,15 @@ export async function GET() {
       };
     }
 
+    const overview = await getParticipantDashboardOverview(user.id);
+
     return NextResponse.json({
       success: true,
       data: {
         userKey: String(user.id),
+        summary: overview.summary,
+        myPrograms: overview.myPrograms,
+        recentActivities: overview.recentActivities,
         careerPaths,
         activeAttempt: activeAttempts[0]
           ? {

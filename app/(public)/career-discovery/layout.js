@@ -1,10 +1,5 @@
-import { Suspense } from "react";
-import OptionalParticipantShell from "@/components/dashboard/optional-participant-shell";
+import PublicSiteLayout from "@/components/landing-page/public-site-layout";
 
 export default function CareerDiscoveryLayout({ children }) {
-  return (
-    <Suspense fallback={children}>
-      <OptionalParticipantShell>{children}</OptionalParticipantShell>
-    </Suspense>
-  );
+  return <PublicSiteLayout showFooter={false}>{children}</PublicSiteLayout>;
 }

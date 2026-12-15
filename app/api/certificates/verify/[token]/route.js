@@ -13,6 +13,12 @@ export async function GET(_request, { params }) {
       recipientName: certificate.recipient_name,
       programName: certificate.program_name,
       certificateNumber: certificate.certificate_code,
+      certificateType: certificate.certificate_type || "COMPLETION",
+      projectTitle: certificate.project_title || null,
+      finalScore:
+        certificate.final_score !== null && certificate.final_score !== undefined
+          ? Number(certificate.final_score)
+          : null,
       issuedAt: certificate.issued_at,
       status: certificate.status,
     } }, { headers: { "Cache-Control": "public, max-age=300" } });

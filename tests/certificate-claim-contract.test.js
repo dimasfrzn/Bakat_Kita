@@ -6,7 +6,7 @@ import { createCertificatePdf } from "../lib/programs/certificate-pdf.js";
 test("certificate claim input trims but preserves a valid recipient and review", () => {
   assert.deepEqual(validateCertificateClaimInput({
     recipientName: "  Siti Rahma  ", rating: 5, comment: "  Materinya sangat membantu.  ",
-  }), { ok: true, value: { recipientName: "Siti Rahma", rating: 5, comment: "Materinya sangat membantu." } });
+  }), { ok: true, value: { certificateType: "COMPLETION", recipientName: "Siti Rahma", rating: 5, comment: "Materinya sangat membantu." } });
 });
 
 test("claim input rejects unsupported, invalid, or whitespace-only values", () => {
@@ -35,5 +35,6 @@ test("certificate generator emits a real PDF byte stream from trusted details", 
   assert.match(text, /\/Type \/Page/);
   assert.match(text, /xref\n/);
   assert.match(text, /%%EOF/);
-  assert.throws(() => createCertificatePdf({ recipientName: "東京", programName: "Program", certificateNumber: "A1", issuedAt: "2026-12-02" }));
+  const unicodePdf = createCertificatePdf({ recipientName: "東京", programName: "Program", certificateNumber: "A1", issuedAt: "2026-12-02" });
+  assert.equal(unicodePdf.toString("latin1").startsWith("%PDF-1.4"), true);
 });

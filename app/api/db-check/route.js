@@ -1,8 +1,14 @@
 
 import { NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/auth/require-admin";
 import { query } from "@/lib/db/query";
 
 export async function GET() {
+  const auth = await requireAdmin();
+  if (!auth.user) {
+    return NextResponse.json(auth.error, { status: auth.status });
+  }
+
   try {
     const tables = [
       "users",

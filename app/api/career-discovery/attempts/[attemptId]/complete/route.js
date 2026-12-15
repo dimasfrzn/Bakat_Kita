@@ -1,86 +1,11 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db/connection";
 import { requireUser } from "@/lib/auth/require-user";
-
-const DIMENSIONS = ["R", "I", "A", "S", "E", "C"];
-const EXPECTED_QUESTIONS = 36;
-const QUESTIONS_PER_DIMENSION = 6;
-
-function calculatePearson(userScores, profile) {
-  const userMean =
-    userScores.reduce((sum, value) => sum + value, 0) /
-    userScores.length;
-
-  const profileMean =
-    profile.reduce((sum, value) => sum + value, 0) /
-    profile.length;
-
-  let numerator = 0;
-  let userVariance = 0;
-  let profileVariance = 0;
-
-  for (let i = 0; i < userScores.length; i++) {
-    const userDiff = userScores[i] - userMean;
-    const profileDiff = profile[i] - profileMean;
-
-    numerator += userDiff * profileDiff;
-    userVariance += userDiff ** 2;
-    profileVariance += profileDiff ** 2;
-  }
-
-  const denominator = Math.sqrt(userVariance * profileVariance);
-
-  if (denominator === 0) {
-    return null;
-  }
-
-  return numerator / denominator;
-}
-
-function calculateRiasecScores(answers) {
-  const totals = Object.fromEntries(
-    DIMENSIONS.map((dimension) => [dimension, 0])
-  );
-
-  const counts = Object.fromEntries(
-    DIMENSIONS.map((dimension) => [dimension, 0])
-  );
-
-  for (const answer of answers) {
-    if (!Object.hasOwn(totals, answer.dimension)) {
-      throw new Error("Dimensi pertanyaan tidak valid.");
-    }
-
-    const value = Number(answer.value);
-
-    if (!Number.isInteger(value) || value < 1 || value > 5) {
-      throw new Error("Nilai jawaban tidak valid.");
-    }
-
-    totals[answer.dimension] += value;
-    counts[answer.dimension]++;
-  }
-
-  for (const dimension of DIMENSIONS) {
-    if (counts[dimension] !== QUESTIONS_PER_DIMENSION) {
-      throw new Error(
-        `Jumlah jawaban dimensi ${dimension} tidak sesuai.`
-      );
-    }
-  }
-
-  return Object.fromEntries(
-    DIMENSIONS.map((dimension) => [dimension, totals[dimension]])
-  );
-}
-
-function validateProfile(profile) {
-  return DIMENSIONS.every((dimension) => {
-    const value = Number(profile[dimension.toLowerCase()]);
-
-    return Number.isInteger(value) && value >= 1 && value <= 5;
-  });
-}
+import {
+  computeCareerDiscoveryOutcome,
+  validateAnswerDistribution,
+} from "@/lib/career-discovery/riasec";
+import { recordUserActivity } from "@/lib/activity/log-activity";
 
 export async function POST(request, { params }) {
   const auth = await requireUser();
@@ -149,6 +74,7 @@ export async function POST(request, { params }) {
            dr.career_path_id AS careerPathId,
            cp.slug,
            cp.name AS careerPathName,
+           cp.description AS careerPathDescription,
            dr.profile_version AS profileVersion,
            dr.correlation AS correlation,
            dr.match_percent AS matchPercent
@@ -159,6 +85,30 @@ export async function POST(request, { params }) {
          ORDER BY dr.rank_no ASC`,
         [attemptId]
       );
+
+      let suggestedSkills = [];
+      let recommendedPrograms = [];
+      const topCareerPathId = savedRecommendations[0]?.careerPathId;
+      if (topCareerPathId) {
+        const [skillRows] = await connection.execute(
+          `SELECT s.id, s.name, ps.skill_type AS skillType
+           FROM path_skills ps
+           JOIN skills s ON s.id = ps.skill_id
+           WHERE ps.career_path_id = ?
+           ORDER BY CASE ps.skill_type WHEN 'CORE' THEN 0 ELSE 1 END, s.id ASC`,
+          [topCareerPathId]
+        );
+        suggestedSkills = skillRows.map((r) => ({ id: String(r.id), name: r.name, skillType: r.skillType }));
+
+        const [progRows] = await connection.execute(
+          `SELECT id, slug, title
+           FROM programs
+           WHERE career_path_id = ? AND is_active = 1
+           ORDER BY id ASC`,
+          [topCareerPathId]
+        );
+        recommendedPrograms = progRows.map((p) => ({ id: String(p.id), slug: p.slug, title: p.title }));
+      }
 
       await connection.commit();
 
@@ -176,6 +126,8 @@ export async function POST(request, { params }) {
             C: attempt.score_c,
           },
           recommendations: savedRecommendations,
+          suggestedSkills,
+          recommendedPrograms,
         },
       });
     }
@@ -207,159 +159,25 @@ export async function POST(request, { params }) {
       [attemptId]
     );
 
-    // Pastikan seluruh pertanyaan sudah dijawab.
-    if (
-      answers.length !== EXPECTED_QUESTIONS ||
-      answers.some(
-        (answer) =>
-          answer.value === null ||
-          !Number.isInteger(Number(answer.value)) ||
-          Number(answer.value) < 1 ||
-          Number(answer.value) > 5
-      )
-    ) {
+    const dist = validateAnswerDistribution(answers);
+    if (!dist.valid) {
       await connection.rollback();
-
       return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Semua 36 pertanyaan harus dijawab dengan nilai 1–5 sebelum menyelesaikan asesmen.",
-        },
-        { status: 400 }
+        { success: false, message: dist.message },
+        { status: dist.status }
       );
     }
 
-    // Pastikan setiap dimensi memiliki tepat 6 jawaban.
-    const answerCounts = Object.fromEntries(
-      DIMENSIONS.map((dimension) => [dimension, 0])
-    );
-
-    for (const answer of answers) {
-      if (!Object.hasOwn(answerCounts, answer.dimension)) {
-        await connection.rollback();
-
-        return NextResponse.json(
-          {
-            success: false,
-            message: "Ditemukan dimensi pertanyaan yang tidak valid.",
-          },
-          { status: 400 }
-        );
-      }
-
-      answerCounts[answer.dimension]++;
-    }
-
-    const validDistribution = DIMENSIONS.every(
-      (dimension) =>
-        answerCounts[dimension] === QUESTIONS_PER_DIMENSION
-    );
-
-    if (!validDistribution) {
+    const outcome = await computeCareerDiscoveryOutcome(connection, answers);
+    if (outcome.errorStatus) {
       await connection.rollback();
-
       return NextResponse.json(
-        {
-          success: false,
-          message: "Setiap dimensi RIASEC harus memiliki 6 jawaban.",
-        },
-        { status: 400 }
+        { success: false, message: outcome.errorMessage },
+        { status: outcome.errorStatus }
       );
     }
 
-    const scores = calculateRiasecScores(answers);
-
-    // Normalisasi skor 6–30 menjadi 0–1.
-    const normalizedScores = DIMENSIONS.map(
-      (dimension) => (scores[dimension] - 6) / 24
-    );
-
-    // Ambil profil terbaru untuk setiap career path aktif.
-    const [profiles] = await connection.execute(
-      `SELECT
-         cp.id AS career_path_id,
-         cp.name AS career_path_name,
-         cp.slug AS career_path_slug,
-         p.version,
-         p.r,
-         p.i,
-         p.a,
-         p.s,
-         p.e,
-         p.c
-       FROM path_riasec_profiles p
-       JOIN career_paths cp
-         ON cp.id = p.career_path_id
-       WHERE p.is_current = 1
-         AND cp.is_active = 1
-       ORDER BY cp.id ASC`
-    );
-
-    // Jangan menghitung rekomendasi menggunakan profil yang rusak.
-    if (profiles.some((profile) => !validateProfile(profile))) {
-      await connection.rollback();
-
-      console.error(
-        "Invalid RIASEC career profile detected.",
-        { attemptId }
-      );
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Terdapat profil RIASEC karier yang tidak valid.",
-        },
-        { status: 500 }
-      );
-    }
-
-    // Hitung korelasi Pearson dan persentase kecocokan.
-    const recommendations = profiles
-      .map((profile, index) => {
-        const profileValues = DIMENSIONS.map(
-          (dimension) =>
-            Number(profile[dimension.toLowerCase()]) / 5
-        );
-
-        const correlation = calculatePearson(
-          normalizedScores,
-          profileValues
-        );
-
-        return {
-          careerPathId: profile.career_path_id,
-          careerPathName: profile.career_path_name,
-          slug: profile.career_path_slug,
-          profileVersion: profile.version,
-          correlation,
-          matchPercent:
-            correlation === null
-              ? null
-              : ((correlation + 1) / 2) * 100,
-          originalIndex: index,
-        };
-      })
-      .filter((item) => item.correlation !== null)
-      .sort(
-        (a, b) =>
-          b.correlation - a.correlation ||
-          a.originalIndex - b.originalIndex
-      )
-      .slice(0, 3);
-
-    if (recommendations.length === 0) {
-      await connection.rollback();
-
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Sistem belum dapat menghitung rekomendasi dari profil jawaban ini. Silakan coba kembali atau pilih jalur karier secara manual.",
-        },
-        { status: 422 }
-      );
-    }
+    const { scores, recommendations, suggestedSkills, recommendedPrograms } = outcome;
 
     // Simpan rekomendasi dengan peringkat 1–3.
     for (const [index, recommendation] of recommendations.entries()) {
@@ -417,6 +235,17 @@ export async function POST(request, { params }) {
 
     await connection.commit();
 
+    await recordUserActivity({
+      userId: auth.user.userId,
+      activityType: "CAREER_DISCOVERY_COMPLETED",
+      title: "Mengikuti Career Discovery",
+      detail: "Menyelesaikan assessment minat karier (RIASEC)",
+      targetType: "DISCOVERY_ATTEMPT",
+      targetId: attemptId,
+      dedupeKey: `discovery_completed:${attemptId}`,
+      dedupeWindowSeconds: 0,
+    });
+
     return NextResponse.json({
       success: true,
       message: "Career Discovery berhasil diselesaikan.",
@@ -428,6 +257,7 @@ export async function POST(request, { params }) {
             rank: index + 1,
             careerPathId: recommendation.careerPathId,
             careerPathName: recommendation.careerPathName,
+            careerPathDescription: recommendation.careerPathDescription,
             slug: recommendation.slug,
             profileVersion: recommendation.profileVersion,
             correlation: Number(
@@ -438,6 +268,8 @@ export async function POST(request, { params }) {
             ),
           })
         ),
+        suggestedSkills,
+        recommendedPrograms,
       },
     });
   } catch (error) {

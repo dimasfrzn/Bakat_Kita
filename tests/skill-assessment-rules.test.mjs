@@ -10,10 +10,14 @@ test("score boundary uses unrounded percentage thresholds", () => {
   assert.equal(getLevelForScore(50), 2);
   assert.equal(getLevelForScore(74), 2);
   assert.equal(getLevelForScore(75), 3);
-  assert.deepEqual(getSkillLevel(1), { score: 12.5, level: 0 });
-  assert.deepEqual(getSkillLevel(2), { score: 25, level: 1 });
-  assert.deepEqual(getSkillLevel(4), { score: 50, level: 2 });
-  assert.deepEqual(getSkillLevel(6), { score: 75, level: 3 });
+  assert.deepEqual(getSkillLevel(1), { score: 20, level: 0, levelLabel: "Beginner" });
+  assert.deepEqual(getSkillLevel(2), { score: 40, level: 1, levelLabel: "Beginner" });
+  assert.deepEqual(getSkillLevel(3), { score: 60, level: 2, levelLabel: "Intermediate" });
+  assert.deepEqual(getSkillLevel(4), { score: 80, level: 3, levelLabel: "Advanced" });
+  assert.deepEqual(getSkillLevel(1, 8), { score: 12.5, level: 0, levelLabel: "Beginner" });
+  assert.deepEqual(getSkillLevel(2, 8), { score: 25, level: 1, levelLabel: "Beginner" });
+  assert.deepEqual(getSkillLevel(4, 8), { score: 50, level: 2, levelLabel: "Intermediate" });
+  assert.deepEqual(getSkillLevel(6, 8), { score: 75, level: 3, levelLabel: "Advanced" });
 });
 
 test("retake opens at precisely 168 hours from stored UTC completed_at", () => {

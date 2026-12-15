@@ -12,6 +12,12 @@ export async function GET() {
   if (!auth.user) {
     return NextResponse.json(auth.error, { status: auth.status });
   }
+  if (auth.user.role !== "USER") {
+    return NextResponse.json(
+      { success: false, message: "Daftar order program hanya tersedia untuk akun peserta." },
+      { status: 403 }
+    );
+  }
 
   try {
     const orders = await listUserOrders(auth.user.userId);
@@ -32,6 +38,12 @@ export async function POST(request) {
   const auth = await requireUser();
   if (!auth.user) {
     return NextResponse.json(auth.error, { status: auth.status });
+  }
+  if (auth.user.role !== "USER") {
+    return NextResponse.json(
+      { success: false, message: "Pembelian program hanya tersedia untuk akun peserta." },
+      { status: 403 }
+    );
   }
 
   let body;
@@ -57,7 +69,11 @@ export async function POST(request) {
   } catch (error) {
     if (error instanceof PurchaseError) {
       return NextResponse.json(
-        { success: false, message: error.message },
+        {
+          success: false,
+          ...(error.code ? { code: error.code } : {}),
+          message: error.message,
+        },
         { status: error.status }
       );
     }

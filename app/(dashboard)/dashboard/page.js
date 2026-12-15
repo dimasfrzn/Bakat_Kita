@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/require-user";
 import { buildLoginRedirect } from "@/lib/auth/login-redirect";
 import { query } from "@/lib/db/query";
+import { getParticipantDashboardOverview } from "@/lib/dashboard/dashboard-service";
 import DashboardView from "@/components/dashboard/dashboard-view";
 
 export const instant = false;
@@ -34,5 +35,13 @@ export default async function DashboardPage({ searchParams }) {
     console.error("Failed to load participant display name:", error.message);
   }
 
-  return <DashboardView participantName={participantName} userId={auth.user.userId} />;
+  const initialOverview = await getParticipantDashboardOverview(auth.user.userId);
+
+  return (
+    <DashboardView
+      participantName={participantName}
+      userId={auth.user.userId}
+      initialOverview={initialOverview}
+    />
+  );
 }

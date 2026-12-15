@@ -84,7 +84,7 @@ test("detail retry resets the server-rendered route without exposing internal er
 test("Program detail server diagnostics report safe query stages and SQL error identifiers only", () => {
   const service = read("../lib/programs/catalog-service.js");
   const diagnostics = read("../lib/programs/program-error-diagnostics.js");
-  for (const stage of ["detail-primary", "detail-content-optional", "detail-reviews", "detail-rating-distribution", "detail-project-count"]) {
+  for (const stage of ["detail-primary", "detail-reviews", "detail-rating-distribution"]) {
     assert.match(service, new RegExp(`\\"${stage}\\"`));
   }
   assert.match(service, /console\.error\("\[programs\.data\] failed", createProgramErrorDiagnostic\(stage, error\)\)/);

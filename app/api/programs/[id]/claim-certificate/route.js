@@ -17,7 +17,14 @@ export async function POST(request, { params }) {
   if (!validated.ok) return response({ success: false, message: validated.message }, 400);
 
   try {
-    const result = await claimProgramCertificate({ userId: auth.user.userId, programId: Number(id) });
+    const result = await claimProgramCertificate({
+      userId: auth.user.userId,
+      programId: Number(id),
+      certificateType: validated.value.certificateType,
+      recipientName: validated.value.recipientName,
+      rating: validated.value.rating,
+      comment: validated.value.comment,
+    });
     return response(result.body, result.status);
   } catch (error) {
     console.error("[programs.certificate-claim] failed", error?.code || error?.name || "Error");

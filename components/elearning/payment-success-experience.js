@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -12,7 +13,8 @@ import {
   Layers3,
   ShieldCheck,
 } from "lucide-react";
-import ProgramHeader from "@/components/elearning/program-header";
+import LandingHeader from "@/components/landing-page/landing-header";
+import PublicFooter from "@/components/landing-page/public-footer";
 
 const METHOD_LABELS = {
   QRIS: "QRIS",
@@ -45,9 +47,11 @@ export default function PaymentSuccessExperience({ order }) {
       : "Tidak tersedia";
 
   return (
-    <>
-      <ProgramHeader />
-      <main className="bk-page bg-[#f8f8fc] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="public-site flex min-h-screen flex-col">
+      <Suspense fallback={<div className="h-[77px] border-b border-slate-200 bg-white" />}>
+        <LandingHeader />
+      </Suspense>
+      <main className="bk-page flex-1 bg-[#f8f8fc] px-4 py-8 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-white shadow-[0_18px_50px_rgba(15,23,42,.12)]">
           <div className="h-2 bg-gradient-to-r from-emerald-600 via-blue-600 to-indigo-600" />
           {!order ? (
@@ -226,23 +230,26 @@ export default function PaymentSuccessExperience({ order }) {
                 </ol>
 
                 <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                  <Link
+                    href={
+                      order?.program?.slug
+                        ? `/program-belajar/${encodeURIComponent(order.program.slug)}`
+                        : "/program-belajar"
+                    }
+                    className="bk-button-secondary min-h-14 px-4 text-sm"
+                  >
+                    Kembali ke Detail Program
+                  </Link>
                   <button
                     type="button"
                     onClick={() => router.push("/dashboard")}
                     className="bk-button-primary min-h-14 px-4 text-sm sm:text-base"
                   >
-                    Masuk ke Dashboard Peserta
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="bk-button-secondary min-h-14 px-4 text-sm"
-                  >
-                    Cetak bukti pembayaran
+                    Mulai Belajar
                   </button>
                 </div>
               </section>
-              <footer className="flex flex-wrap items-center justify-between gap-3 bg-[#f0f1ff] px-5 py-4 text-xs text-body sm:px-10">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#f0f1ff] px-5 py-4 text-xs text-body sm:px-10">
                 <span className="flex items-center gap-2">
                   <CircleCheck
                     className="h-4 w-4 text-emerald-700"
@@ -257,11 +264,12 @@ export default function PaymentSuccessExperience({ order }) {
                   />
                   Tersimpan di MySQL
                 </span>
-              </footer>
+              </div>
             </>
           )}
         </div>
       </main>
-    </>
+      <PublicFooter />
+    </div>
   );
 }

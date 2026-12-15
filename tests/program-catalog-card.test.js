@@ -24,13 +24,11 @@ test("catalog statistics are program scoped and derived in one public catalog qu
   const catalog = service.slice(service.indexOf("export async function listPublicPrograms()"), service.indexOf("export async function getPublicProgramBySlug"));
 
   assert.equal((catalog.match(/\bquery\(/g) ?? []).length, 1);
-  assert.match(catalog, /COUNT\(DISTINCT e\.user_id\)[\s\S]*?e\.program_id=p\.id AND e\.status IN \('ACTIVE','COMPLETED'\)/);
+  assert.match(catalog, /COUNT\(DISTINCT e\.user_id\)[\s\S]*?e\.program_id\s*=\s*p\.id AND e\.status IN \('ACTIVE','COMPLETED'\)/);
   assert.doesNotMatch(catalog, /'ARCHIVED'/);
-  assert.match(catalog, /AVG\(r\.rating\)[\s\S]*?r\.program_id=p\.id/);
-  assert.match(catalog, /pc\.id=c\.id AND pc\.program_id=p\.id/);
-  assert.match(catalog, /pvc\.id=cv\.id AND pvc\.program_id=p\.id/);
-  assert.match(catalog, /COUNT\(DISTINCT m\.id\)/);
-  assert.match(catalog, /COUNT\(DISTINCT mt\.id\)[\s\S]*?mt\.content_status='APPROVED'/);
+  assert.match(catalog, /AVG\(r\.rating\)[\s\S]*?r\.program_id\s*=\s*p\.id/);
+  assert.match(catalog, /FROM program_stages ps[\s\S]*?ps\.program_id\s*=\s*p\.id/);
+  assert.match(catalog, /FROM program_lessons pl[\s\S]*?JOIN program_stages ps ON ps\.id\s*=\s*pl\.stage_id/);
   assert.match(catalog, /moduleCount: Number\(row\.module_count \?\? 0\)/);
   assert.match(catalog, /materialCount: Number\(row\.material_count \?\? 0\)/);
   assert.match(catalog, /averageRating: row\.average_rating === null \? null/);

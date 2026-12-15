@@ -4,9 +4,22 @@ import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import pool from "@/lib/db/connection";
 import { registerSchema } from "@/lib/validations/auth";
+import {
+  checkRateLimit,
+  extractTrustedClientIp,
+  rateLimitErrorResponse,
+} from "@/lib/security/rate-limit";
 
 
 export async function POST(request) {
+  const rate = await checkRateLimit({
+    scope: "auth_register",
+    identifier: extractTrustedClientIp(request),
+    limit: 5,
+    windowSeconds: 3600,
+  });
+  if (!rate.allowed) return rateLimitErrorResponse(rate);
+
   let input;
 
   try {

@@ -1,5 +1,11 @@
-﻿import DevelopmentPage from "@/components/ui/development-page";
+import { connection } from "next/server";
+import { getAdminOverview } from "@/lib/admin/overview-service";
+import AdminOverviewView from "@/components/admin/admin-overview-view";
 
-export default function AdminPage() {
-  return <DevelopmentPage title="Area admin" description="Fitur administrasi belum tersedia pada demo BakatKita." backHref="/" backLabel="Beranda" />;
+export const instant = false;
+
+export default async function AdminPage() {
+  await connection();
+  const initialData = await getAdminOverview({ period: "30d" });
+  return <AdminOverviewView initialData={initialData} />;
 }

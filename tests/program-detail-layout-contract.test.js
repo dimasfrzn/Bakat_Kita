@@ -18,7 +18,7 @@ test("Program Detail keeps the reference section order and shared public header/
   ];
 
   assert.match(layout, /PublicSiteLayout/);
-  assert.match(publicLayout, /<LandingHeader\s*\/>[\s\S]*\{children\}[\s\S]*<PublicFooter\s*\/>/);
+  assert.match(publicLayout, /<(?:LandingHeader|HeaderWithSession)\s*\/>[\s\S]*\{children\}[\s\S]*<PublicFooter\s*\/>/);
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.match(rendered, /lg:grid-cols-\[minmax\(0,1\.45fr\)_minmax\(330px,\.85fr\)\]/);
@@ -48,7 +48,7 @@ test("program images use local image optimization and an internal missing-image 
   assert.match(image, /Ilustrasi program belum tersedia/);
   assert.match(image, /if \(!src \|\| failed\)/);
   assert.doesNotMatch(map, /https?:\/\//);
-  assert.match(detail, /<ProgramImage src=\{details\.image\}/);
+  assert.match(detail, /<ProgramImage[\s\S]*?src=\{details\.image\}/);
 });
 
 test("review display has no standalone review entry point and uses library star icons", () => {
@@ -58,5 +58,5 @@ test("review display has no standalone review entry point and uses library star 
   assert.match(detail, /import \{[^}]*\bStar\b[^}]*\} from "lucide-react"/);
   assert.doesNotMatch(detail, /Tulis Ulasan|ProgramReviewForm/);
   assert.match(reviewApi, /REVIEW_REQUIRES_CERTIFICATE_CLAIM/);
-  assert.match(detail, /Belum ada ulasan untuk program ini/);
+  assert.match(detail, /DUMMY_REVIEWS_PREVIEW/);
 });

@@ -10,14 +10,38 @@ export default async function ParticipantLayout({ children }) {
   if (auth.user && auth.user.role !== "USER") redirect(auth.user.role === "ADMIN" ? "/admin" : "/mentor");
 
   let participantName = "Peserta";
+  let participantEmail = "";
+  let participantAvatarUrl = null;
   if (auth.user) {
     try {
-      const profiles = await query("SELECT full_name FROM profiles WHERE user_id = ? LIMIT 1", [auth.user.userId]);
+      const profiles = await query(
+        `SELECT u.email, pr.full_name, pr.avatar_file_id
+         FROM users u
+         LEFT JOIN profiles pr ON pr.user_id = u.id
+         WHERE u.id = ?
+         LIMIT 1`,
+        [auth.user.userId]
+      );
       if (profiles[0]?.full_name?.trim()) participantName = profiles[0].full_name.trim();
+      if (profiles[0]?.email?.trim()) participantEmail = profiles[0].email.trim();
+      if (profiles[0]?.avatar_file_id) {
+        participantAvatarUrl = `/api/profile/avatar/${encodeURIComponent(
+          String(profiles[0].avatar_file_id)
+        )}`;
+      }
     } catch (error) {
       console.error("Failed to load participant display name:", error.message);
     }
   }
 
-  return <ParticipantShell participantName={participantName}>{children}</ParticipantShell>;
+  return (
+    <ParticipantShell
+      participantName={participantName}
+      participantEmail={participantEmail}
+      participantAvatarUrl={participantAvatarUrl}
+      isAuthenticated={Boolean(auth.user)}
+    >
+      {children}
+    </ParticipantShell>
+  );
 }

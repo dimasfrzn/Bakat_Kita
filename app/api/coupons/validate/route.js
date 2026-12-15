@@ -3,8 +3,21 @@ import {
   PurchaseError,
   validateCouponForProgram,
 } from "@/lib/elearning/purchase-service";
+import {
+  checkRateLimit,
+  extractTrustedClientIp,
+  rateLimitErrorResponse,
+} from "@/lib/security/rate-limit";
 
 export async function POST(request) {
+  const rate = await checkRateLimit({
+    scope: "coupon_validate",
+    identifier: extractTrustedClientIp(request),
+    limit: 30,
+    windowSeconds: 300,
+  });
+  if (!rate.allowed) return rateLimitErrorResponse(rate);
+
   let body;
   try {
     body = await request.json();

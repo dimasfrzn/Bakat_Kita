@@ -1,5 +1,13 @@
-﻿import DevelopmentPage from "@/components/ui/development-page";
+import { requireMentor } from "@/lib/auth/require-mentor";
+import { getMentorOverview } from "@/lib/mentor/mentor-service";
+import MentorOverviewView from "@/components/mentor/mentor-overview-view";
 
-export default function MentorPage() {
-  return <DevelopmentPage title="Area mentor" description="Fitur mentor belum tersedia pada demo BakatKita." backHref="/" backLabel="Beranda" />;
+export const instant = false;
+
+export default async function MentorPage() {
+  const auth = await requireMentor();
+  if (!auth.user) return null;
+
+  const data = await getMentorOverview(auth.user.userId);
+  return <MentorOverviewView initialData={data} />;
 }

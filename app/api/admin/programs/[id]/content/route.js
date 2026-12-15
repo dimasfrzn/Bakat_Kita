@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db/connection";
-import { requireUser } from "@/lib/auth/require-user";
+import { requireAdmin } from "@/lib/auth/require-admin";
+import { logAdminAudit } from "@/lib/admin/audit-service";
 
 const respond = (body, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
-const fields = ["practicalActivities", "benefits", "requirements"];
+const fields = ["skills", "outcomes", "benefits"];
 
 function validateList(value, label) {
   if (!Array.isArray(value) || value.length > 30) return `${label} harus berupa daftar maksimal 30 item.`;
@@ -16,9 +17,8 @@ function validateList(value, label) {
 }
 
 export async function PUT(request, { params }) {
-  const auth = await requireUser();
+  const auth = await requireAdmin();
   if (!auth.user) return respond(auth.error, auth.status);
-  if (auth.user.role !== "ADMIN") return respond({ success: false, message: "Akses pengelolaan konten Program ditolak." }, 403);
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(String(id)) || !Number.isSafeInteger(Number(id))) return respond({ success: false, message: "Program tidak valid." }, 400);
   let body;
@@ -32,13 +32,20 @@ export async function PUT(request, { params }) {
   }
   const values = fields.map((field) => JSON.stringify(body[field].map((item) => item.trim())));
   try {
-    await pool.execute(
-      `INSERT INTO program_content (program_id, practical_activities, benefits, requirements)
-       VALUES (?, CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON))
-       ON DUPLICATE KEY UPDATE practical_activities=VALUES(practical_activities),
-         benefits=VALUES(benefits), requirements=VALUES(requirements)`,
-      [Number(id), ...values]
+    const [res] = await pool.execute(
+      `UPDATE programs
+       SET skills = CAST(? AS JSON), outcomes = CAST(? AS JSON), benefits = CAST(? AS JSON)
+       WHERE id = ?`,
+      [...values, Number(id)]
     );
+    if (!res.affectedRows) return respond({ success: false, message: "Program tidak ditemukan." }, 404);
+    await logAdminAudit({
+      actorId: auth.user.userId,
+      action: "ADMIN_PROGRAM_CONTENT_UPDATE",
+      module: "PROGRAMS",
+      targetType: "PROGRAM",
+      targetId: Number(id),
+    });
     return respond({ success: true });
   } catch (error) {
     if (error?.code === "ER_NO_REFERENCED_ROW_2") return respond({ success: false, message: "Program tidak ditemukan." }, 404);

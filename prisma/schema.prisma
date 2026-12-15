@@ -221,19 +221,24 @@ model enrollments {
   id                   BigInt                @id @default(autoincrement()) @db.UnsignedBigInt
   status               enrollments_status    @default(ACTIVE)
   user_id              BigInt                @db.UnsignedBigInt
-  class_id             BigInt                @db.UnsignedBigInt
+  class_id             BigInt?               @db.UnsignedBigInt
+  program_id           BigInt?               @db.UnsignedBigInt
+  order_id             BigInt?               @db.UnsignedBigInt
+  payment_id           BigInt?               @db.UnsignedBigInt
+  payment_verified_at  DateTime?             @db.DateTime(0)
   enrolled_at          DateTime              @default(now()) @db.DateTime(0)
   completed_at         DateTime?             @db.DateTime(0)
   updated_at           DateTime              @default(now()) @db.DateTime(0)
   active_user_key      BigInt?               @unique(map: "uqg_enrollments_1") @db.UnsignedBigInt
   certificates         certificates[]
   users                users                 @relation(fields: [user_id], references: [id], onUpdate: Restrict, map: "fk_enrollments_1")
-  classes              classes               @relation(fields: [class_id], references: [id], onUpdate: Restrict, map: "fk_enrollments_2")
+  classes              classes?              @relation(fields: [class_id], references: [id], onUpdate: Restrict, map: "fk_enrollments_2")
   module_progress      module_progress[]
   roadmaps             roadmaps[]
   satisfaction_surveys satisfaction_surveys?
 
   @@unique([user_id, class_id], map: "uq_enrollments_1")
+  @@unique([user_id, program_id], map: "uq_enrollments_user_program")
   @@unique([id, class_id], map: "uq_enrollments_2")
   @@index([class_id], map: "fk_enrollments_2")
 }
@@ -1308,9 +1313,11 @@ model program_orders {
   total_idr          Int                 @db.UnsignedInt
   payment_method     payment_method_type
   bank_code          String?             @db.VarChar(30)
+  gateway_trx_id     String?             @db.VarChar(120)
   status             order_status        @default(PENDING)
   expires_at         DateTime?           @db.DateTime(0)
   paid_at            DateTime?           @db.DateTime(0)
+  metadata_json      Json?
   created_at         DateTime            @default(now()) @db.DateTime(0)
   updated_at         DateTime            @default(now()) @updatedAt @db.DateTime(0)
   users              users               @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_orders_user")
@@ -1330,9 +1337,14 @@ model program_payments {
   amount_idr     Int                 @db.UnsignedInt
   payment_method payment_method_type
   bank_code      String?             @db.VarChar(30)
+  va_number      String?             @db.VarChar(40)
+  qris_payload   String?             @db.Text
   status         payment_status      @default(PENDING)
   external_ref   String?             @db.VarChar(120)
+  gateway_trx_id String?             @db.VarChar(120)
   paid_at        DateTime?           @db.DateTime(0)
+  expired_at     DateTime?           @db.DateTime(0)
+  metadata_json  Json?
   created_at     DateTime            @default(now()) @db.DateTime(0)
   updated_at     DateTime            @default(now()) @updatedAt @db.DateTime(0)
   program_orders program_orders      @relation(fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "fk_program_payments_order")
@@ -1362,4 +1374,5 @@ enum payment_status {
   PENDING
   SUCCESS
   FAILED
+  EXPIRED
 }

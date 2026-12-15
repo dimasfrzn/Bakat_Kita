@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import pool from "@/lib/db/connection";
 import { requireUser } from "@/lib/auth/require-user";
+import { recordUserActivity } from "@/lib/activity/log-activity";
 
 const DIMENSIONS = ["R", "I", "A", "S", "E", "C"];
 const EXPECTED_QUESTIONS = 36;
@@ -14,6 +15,12 @@ export async function POST() {
       status: auth.status,
     });
   }
+  if (auth.user.role !== "USER") {
+    return NextResponse.json(
+      { success: false, message: "Career Discovery peserta hanya tersedia untuk akun peserta." },
+      { status: 403 }
+    );
+  }
 
   const connection = await pool.getConnection();
 
@@ -26,7 +33,7 @@ export async function POST() {
       `SELECT id
        FROM users
        WHERE id = ?
-         AND status = 'ACTIVE'
+         AND status IN ('ACTIVE', 'UNVERIFIED')
          AND deleted_at IS NULL
        LIMIT 1
        FOR UPDATE`,
@@ -138,6 +145,17 @@ export async function POST() {
     }
 
     await connection.commit();
+
+    await recordUserActivity({
+      userId: auth.user.userId,
+      activityType: "CAREER_DISCOVERY_STARTED",
+      title: "Memulai Career Discovery",
+      detail: "Memulai assessment minat karier (RIASEC)",
+      targetType: "DISCOVERY_ATTEMPT",
+      targetId: attemptId,
+      dedupeKey: `discovery_started:${attemptId}`,
+      dedupeWindowSeconds: 0,
+    });
 
     return NextResponse.json(
       {

@@ -1,178 +1,665 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Check, CircleHelp, ClipboardCheck, LoaderCircle, RotateCcw, Target } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import AssessmentHeader from "./assessment-header";
+import AssessmentTimer from "./assessment-timer";
+import AssessmentProgressCard from "./assessment-progress-card";
+import QuestionNavigatorGrid from "./question-navigator-grid";
+import QuestionCard from "./question-card";
+import AssessmentResultsView from "./assessment-results-view";
 
 async function requestJson(url, options) {
-  const response = await fetch(url, { credentials: "same-origin", cache: "no-store", ...options, headers: { "content-type": "application/json", ...options?.headers } });
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    cache: "no-store",
+    ...options,
+    headers: { "content-type": "application/json", ...options?.headers },
+  });
   const payload = await response.json().catch(() => null);
-  if (!response.ok || !payload?.success) throw new Error(payload?.message || "Permintaan belum berhasil. Coba kembali.");
+  if (!response.ok || !payload?.success) {
+    const error = new Error(payload?.message || "Permintaan belum berhasil. Coba kembali.");
+    error.code = payload?.code || null;
+    error.availableAt = payload?.availableAt || null;
+    throw error;
+  }
   return payload.data;
 }
 
 function formatDate(value) {
   if (!value) return "";
-  const utcValue = typeof value === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value) ? `${value.replace(" ", "T")}Z` : value;
-  return new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeStyle: "short" }).format(new Date(utcValue));
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
 }
 
-export default function SkillAssessmentPreview({ careerPaths, loadError, defaultPathSlug = "" }) {
-  const [selectedPathId, setSelectedPathId] = useState(() => careerPaths.find((path) => path.slug === defaultPathSlug)?.id || "");
-  const [selectedSkillId, setSelectedSkillId] = useState("");
-  const [status, setStatus] = useState(null);
-  const [statusLoading, setStatusLoading] = useState(false);
+const LEVEL_BADGE_TONES = {
+  Advanced: "bg-emerald-50 text-emerald-700",
+  Intermediate: "bg-blue-50 text-brand",
+  Beginner: "bg-slate-100 text-slate-600",
+};
+
+export default function SkillAssessmentPreview({
+  careerPaths,
+  openAttempts = [],
+  completedHistory = [],
+  loadError,
+  defaultPathSlug = "",
+  autostart = false,
+  initialAttemptId = "",
+}) {
+  const defaultPath = careerPaths.find((path) => path.slug === defaultPathSlug) || null;
   const [attempt, setAttempt] = useState(null);
-  const [gap, setGap] = useState(null);
-  const [pathAssessmentComplete, setPathAssessmentComplete] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  const [cooldownNotice, setCooldownNotice] = useState("");
+  const [saveFeedback, setSaveFeedback] = useState("");
   const dialogRef = useRef(null);
+  const completingRef = useRef(false);
 
-  const selectedPath = careerPaths.find((path) => path.id === selectedPathId);
-  const selectedSkill = selectedPath?.skills.find((skill) => skill.id === selectedSkillId);
   const questions = attempt?.questions || [];
   const currentQuestion = questions[currentIndex];
-  const answeredCount = questions.filter((question) => question.selectedOptionId).length;
-  const progress = questions.length ? (answeredCount / questions.length) * 100 : 0;
-  const result = attempt?.status === "COMPLETED" ? attempt.result : null;
+  const answeredCount = questions.filter((question) => Boolean(question.selectedOptionId)).length;
+  const unansweredCount = questions.length - answeredCount;
 
+  const syncAttemptUrl = useCallback((data) => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("autostart");
+    if (data.careerPathSlug) url.searchParams.set("path", data.careerPathSlug);
+    url.searchParams.set("attemptId", String(data.attemptId));
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }, []);
+
+  const loadAttempt = useCallback(
+    async (attemptId, shouldSyncUrl = true) => {
+      const data = await requestJson(
+        `/api/skill-assessment/attempts/${encodeURIComponent(attemptId)}`
+      );
+      setAttempt(data);
+      const firstUnanswered = data.questions.findIndex((question) => !question.selectedOptionId);
+      setCurrentIndex(firstUnanswered < 0 ? 0 : firstUnanswered);
+      if (shouldSyncUrl) syncAttemptUrl(data);
+    },
+    [syncAttemptUrl]
+  );
+
+  // Memuat attempt saat refresh halaman (?attemptId=...)
   useEffect(() => {
-    if (!selectedPathId || !selectedSkillId) return undefined;
+    if (!initialAttemptId) return undefined;
     const controller = new AbortController();
-    fetch(`/api/skill-assessment/status?careerPathId=${encodeURIComponent(selectedPathId)}&skillId=${encodeURIComponent(selectedSkillId)}`, { credentials: "same-origin", cache: "no-store", signal: controller.signal })
+    fetch(`/api/skill-assessment/attempts/${encodeURIComponent(initialAttemptId)}`, {
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then(async (response) => {
         const payload = await response.json().catch(() => null);
-        if (!response.ok || !payload?.success) throw new Error(payload?.message || "Status assessment tidak dapat dimuat.");
-        setStatus(payload.data);
+        if (!response.ok || !payload?.success) {
+          throw new Error(payload?.message || "Attempt assessment tidak dapat dimuat.");
+        }
+        const data = payload.data;
+        setAttempt(data);
+        const firstUnanswered = data.questions.findIndex((question) => !question.selectedOptionId);
+        setCurrentIndex(firstUnanswered < 0 ? 0 : firstUnanswered);
       })
-      .catch((loadFailure) => { if (loadFailure.name !== "AbortError") { setStatus(null); setError(loadFailure.message); } })
-      .finally(() => { if (!controller.signal.aborted) setStatusLoading(false); });
+      .catch((failure) => {
+        if (failure.name !== "AbortError") setError(failure.message);
+      });
     return () => controller.abort();
-  }, [selectedPathId, selectedSkillId]);
+  }, [initialAttemptId]);
+
+  // Autostart langsung ke Workspace ketika user klik "Mulai Skill Assessment" di Career Path
+  useEffect(() => {
+    if (!autostart || !defaultPath || initialAttemptId) return undefined;
+    const controller = new AbortController();
+
+    fetch("/api/skill-assessment/attempts", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ careerPathId: defaultPath.id }),
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (response.status === 429 && payload?.code === "RETAKE_COOLDOWN") {
+          const statusRes = await fetch(
+            `/api/skill-assessment/status?careerPathId=${encodeURIComponent(defaultPath.id)}`,
+            { credentials: "same-origin", cache: "no-store", signal: controller.signal }
+          );
+          const statusPayload = await statusRes.json().catch(() => null);
+          const latestId = statusPayload?.data?.latestAttemptId;
+          if (!latestId) {
+            throw new Error(payload?.message || "Assessment sedang dalam masa jeda retake.");
+          }
+          const untilText = payload?.availableAt ? formatDate(payload.availableAt) : "";
+          setCooldownNotice(
+            untilText
+              ? `Assessment ${defaultPath.name} baru dapat diulang pada ${untilText}. Menampilkan hasil terakhirmu.`
+              : `Assessment ${defaultPath.name} sedang dalam masa jeda retake. Menampilkan hasil terakhirmu.`
+          );
+          const attemptRes = await fetch(
+            `/api/skill-assessment/attempts/${encodeURIComponent(latestId)}`,
+            { credentials: "same-origin", cache: "no-store", signal: controller.signal }
+          );
+          const attemptPayload = await attemptRes.json().catch(() => null);
+          if (!attemptRes.ok || !attemptPayload?.success) {
+            throw new Error(attemptPayload?.message || "Hasil terakhir belum dapat dimuat.");
+          }
+          setAttempt(attemptPayload.data);
+          syncAttemptUrl(attemptPayload.data);
+          return;
+        }
+
+        if (!response.ok || !payload?.success) {
+          throw new Error(payload?.message || "Gagal memulai assessment.");
+        }
+
+        const attemptRes = await fetch(
+          `/api/skill-assessment/attempts/${encodeURIComponent(payload.data.attemptId)}`,
+          { credentials: "same-origin", cache: "no-store", signal: controller.signal }
+        );
+        const attemptPayload = await attemptRes.json().catch(() => null);
+        if (!attemptRes.ok || !attemptPayload?.success) {
+          throw new Error(attemptPayload?.message || "Soal assessment belum dapat dimuat.");
+        }
+        const data = attemptPayload.data;
+        setAttempt(data);
+        const firstUnanswered = data.questions.findIndex((question) => !question.selectedOptionId);
+        setCurrentIndex(firstUnanswered < 0 ? 0 : firstUnanswered);
+        syncAttemptUrl(data);
+      })
+      .catch((failure) => {
+        if (failure.name !== "AbortError") setError(failure.message);
+      });
+
+    return () => controller.abort();
+  }, [autostart, defaultPath, initialAttemptId, syncAttemptUrl]);
 
   useEffect(() => {
     if (!confirmSubmit) return undefined;
     const previousFocus = document.activeElement;
     dialogRef.current?.querySelector("button")?.focus();
-    function onKeyDown(event) { if (event.key === "Escape") setConfirmSubmit(false); }
+    function onKeyDown(event) {
+      if (event.key === "Escape") setConfirmSubmit(false);
+    }
     document.addEventListener("keydown", onKeyDown);
-    return () => { document.removeEventListener("keydown", onKeyDown); previousFocus?.focus?.(); };
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus?.();
+    };
   }, [confirmSubmit]);
 
-  async function loadAttempt(attemptId) {
-    const data = await requestJson(`/api/skill-assessment/attempts/${encodeURIComponent(attemptId)}`);
-    setAttempt(data);
-    const selectedIndex = data.questions.findIndex((question) => !question.selectedOptionId);
-    setCurrentIndex(selectedIndex < 0 ? 0 : selectedIndex);
-    if (data.status === "COMPLETED") {
-      const skillGaps = await requestJson(`/api/skill-gaps?careerPathId=${encodeURIComponent(data.careerPathId)}`);
-      setGap(skillGaps.skills.find((item) => item.skillId === data.skillId) || null);
-      setPathAssessmentComplete(skillGaps.skills.length > 0 && skillGaps.skills.every((item) => item.assessmentLevel !== null));
-    }
-  }
-
-  function choosePath(pathId) {
-    setSelectedPathId(pathId);
-    setSelectedSkillId("");
-    setStatus(null);
-    setStatusLoading(false);
+  async function openExistingAttempt(attemptId) {
+    if (!attemptId || busy) return;
+    setBusy(true);
     setError("");
-    setAttempt(null);
-    setGap(null);
-    setPathAssessmentComplete(false);
-    setSuccessMessage("");
-  }
-
-  function chooseSkill(skillId) {
-    setSelectedSkillId(skillId);
-    setStatus(null);
-    setStatusLoading(true);
-    setError("");
-    setAttempt(null);
-    setGap(null);
-    setPathAssessmentComplete(false);
-    setSuccessMessage("");
-  }
-
-  async function beginAssessment() {
-    if (!selectedPath || !selectedSkill || busy || statusLoading) return;
-    setBusy(true); setError(""); setSuccessMessage("");
+    setCooldownNotice("");
     try {
-      let attemptId = status?.openAttempt?.skillId === selectedSkillId ? status.openAttempt.attemptId : null;
-      if (!attemptId) {
-        const data = await requestJson("/api/skill-assessment/attempts", { method: "POST", body: JSON.stringify({ careerPathId: selectedPathId, skillId: selectedSkillId }) });
-        attemptId = data.attemptId;
-      }
-      await loadAttempt(attemptId);
-      setStatus(await requestJson(`/api/skill-assessment/status?careerPathId=${encodeURIComponent(selectedPathId)}&skillId=${encodeURIComponent(selectedSkillId)}`));
-    } catch (failure) { setError(failure.message); }
-    finally { setBusy(false); }
-  }
-
-  async function viewLatestResult() {
-    if (!status?.latestResult?.attemptId || busy) return;
-    setBusy(true); setError("");
-    try { await loadAttempt(status.latestResult.attemptId); }
-    catch (failure) { setError(failure.message); }
-    finally { setBusy(false); }
+      await loadAttempt(attemptId, true);
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function selectOption(optionId) {
     if (!attempt || !currentQuestion || busy || attempt.status !== "IN_PROGRESS") return;
-    setBusy(true); setError(""); setSuccessMessage("");
+    setBusy(true);
+    setError("");
+    setSaveFeedback("");
     try {
-      await requestJson(`/api/skill-assessment/attempts/${encodeURIComponent(attempt.attemptId)}/answers`, { method: "PATCH", body: JSON.stringify({ answers: [{ questionId: currentQuestion.id, optionId }] }) });
-      setAttempt((previous) => ({ ...previous, questions: previous.questions.map((question) => question.id === currentQuestion.id ? { ...question, selectedOptionId: optionId } : question) }));
-      setSuccessMessage("Jawaban tersimpan.");
-    } catch (failure) { setError(failure.message); }
-    finally { setBusy(false); }
+      await requestJson(
+        `/api/skill-assessment/attempts/${encodeURIComponent(attempt.attemptId)}/answers`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({
+            answers: [{ questionId: currentQuestion.id, optionId }],
+          }),
+        }
+      );
+      setAttempt((previous) => ({
+        ...previous,
+        questions: previous.questions.map((question) =>
+          question.id === currentQuestion.id
+            ? { ...question, selectedOptionId: optionId }
+            : question
+        ),
+      }));
+      setSaveFeedback("Jawaban tersimpan.");
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
-  async function completeAssessment() {
-    if (!attempt || answeredCount !== 8 || busy) return;
-    setBusy(true); setError(""); setConfirmSubmit(false);
+  const completeAssessment = useCallback(async () => {
+    if (!attempt || completingRef.current || attempt.status === "COMPLETED") return;
+    completingRef.current = true;
+    setBusy(true);
+    setError("");
+    setConfirmSubmit(false);
     try {
-      await requestJson(`/api/skill-assessment/attempts/${encodeURIComponent(attempt.attemptId)}/complete`, { method: "POST", body: "{}" });
-      await loadAttempt(attempt.attemptId);
-      setStatus(await requestJson(`/api/skill-assessment/status?careerPathId=${encodeURIComponent(selectedPathId)}&skillId=${encodeURIComponent(selectedSkillId)}`));
-    } catch (failure) { setError(failure.message); }
-    finally { setBusy(false); }
+      await requestJson(
+        `/api/skill-assessment/attempts/${encodeURIComponent(attempt.attemptId)}/complete`,
+        { method: "POST", body: "{}" }
+      );
+      await loadAttempt(attempt.attemptId, true);
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      completingRef.current = false;
+      setBusy(false);
+    }
+  }, [attempt, loadAttempt]);
+
+  function resetToOverview() {
+    setAttempt(null);
+    setError("");
+    setCooldownNotice("");
+    setSaveFeedback("");
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", "/skill-assessment");
+    }
   }
 
-  function resetSelection() {
-    setAttempt(null); setGap(null); setPathAssessmentComplete(false); setSelectedPathId(""); setSelectedSkillId(""); setStatus(null); setError(""); setSuccessMessage("");
-  }
-
-  function continueSkills() {
-    setAttempt(null); setGap(null); setStatus(null); setSelectedSkillId(""); setError(""); setSuccessMessage("");
-  }
-
-  const startLabel = status?.openAttempt?.skillId === selectedSkillId ? "Lanjutkan assessment" : status?.latestResult ? "Mulai retake assessment" : "Mulai assessment";
-
-  return (
-    <main className="bk-page">
-      <div className="bk-container max-w-5xl py-8 sm:py-12">
-        <div className="mb-7 flex items-center gap-2 text-sm text-muted"><Target className="h-4 w-4 text-brand" aria-hidden="true" /><span>Pengembangan skill</span><span aria-hidden="true">/</span><span className="font-semibold text-ink">Skill Assessment</span></div>
-
-        {loadError ? <section className="bk-surface p-6 sm:p-9" role="alert"><p className="bk-eyebrow">Data belum tersedia</p><h1 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Career Path belum dapat dimuat</h1><p className="mt-3 max-w-2xl leading-7 text-body">Daftar path dan skill dari database belum bisa ditampilkan.</p><button type="button" onClick={() => window.location.reload()} className="bk-button-primary mt-6"><RotateCcw className="h-4 w-4" aria-hidden="true" /> Coba lagi</button></section>
-          : careerPaths.length === 0 ? <section className="bk-surface p-6 sm:p-9"><p className="bk-eyebrow">Skill Assessment</p><h1 className="mt-2 text-2xl font-bold text-ink">Belum ada Career Path aktif</h1><p className="mt-3 text-body">Path dan skill akan muncul setelah tersedia pada katalog.</p><Link href="/career-discovery" className="bk-button-secondary mt-6">Jelajahi Career Discovery</Link></section>
-          : attempt?.status === "COMPLETED" && result ? <section className="bk-surface p-6 sm:p-10" aria-labelledby="result-title"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bk-soft)] text-brand"><Check className="h-6 w-6" aria-hidden="true" /></span><p className="bk-eyebrow mt-6">Hasil assessment tersimpan</p><h1 id="result-title" className="mt-2 text-2xl font-bold text-ink sm:text-3xl">{attempt.skillName}</h1><p className="mt-2 text-body">{attempt.careerPathName}</p><div className="mt-7 grid gap-4 sm:grid-cols-3"><div className="rounded-2xl border border-[var(--bk-border)] bg-white p-5"><p className="text-sm text-muted">Skor</p><p className="mt-1 text-3xl font-bold text-ink">{result.score}%</p><p className="mt-1 text-sm text-body">{result.correctCount} dari {result.totalCount} jawaban benar</p></div><div className="rounded-2xl border border-[var(--bk-border)] bg-white p-5"><p className="text-sm text-muted">Level skill</p><p className="mt-1 text-3xl font-bold text-ink">{result.level}</p></div><div className="rounded-2xl border border-[var(--bk-border)] bg-white p-5"><p className="text-sm text-muted">Skill gap path ini</p><p className="mt-1 text-3xl font-bold text-ink">{gap ? gap.gap : "—"}</p><p className="mt-1 text-sm text-body">Prioritas {gap ? gap.priority : "belum tersedia"}</p></div></div><p className="mt-5 text-sm leading-6 text-body">Level hasil mengikuti persentase benar tanpa pembulatan sebelum pemetaan. Assessment berikutnya untuk skill ini tersedia {formatDate(status?.availableAt) || "setelah jeda retake berakhir"}.</p>{!pathAssessmentComplete && <p className="mt-3 rounded-xl bg-[var(--background)] p-4 text-sm leading-6 text-body">Selesaikan assessment semua skill pada path ini sebelum enrollment dan roadmap dapat dibuka.</p>}<div className="mt-7 flex flex-col gap-3 sm:flex-row">{pathAssessmentComplete ? <Link href={`/career-paths/${encodeURIComponent(selectedPath?.slug || "")}`} className="bk-button-primary">Lanjut ke Career Path </Link> : <button type="button" onClick={continueSkills} className="bk-button-primary">Lanjutkan skill berikutnya </button>}<button type="button" onClick={resetSelection} className="bk-button-secondary">Pilih Career Path lain</button></div></section>
-          : attempt?.status === "IN_PROGRESS" && currentQuestion ? <section className="space-y-6"><div className="bk-surface p-5 sm:p-7"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="bk-eyebrow">{attempt.careerPathName}</p><h1 className="mt-1 text-xl font-bold text-ink sm:text-2xl">{attempt.skillName}</h1><p className="mt-2 text-sm text-body">Jawaban tersimpan otomatis di server. Kamu dapat melanjutkan attempt ini setelah halaman dimuat ulang.</p></div><span className="rounded-full bg-[var(--bk-soft)] px-3 py-1.5 text-sm font-semibold text-brand">{answeredCount} / {questions.length} dijawab</span></div><div className="mt-6 h-2 overflow-hidden rounded-full bg-[var(--bk-border)]" role="progressbar" aria-label="Progres assessment" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={answeredCount}><div className="h-full rounded-full bg-brand transition-all" style={{ width: `${progress}%` }} /></div><nav className="mt-4 flex flex-wrap gap-2" aria-label="Navigasi pertanyaan">{questions.map((question, index) => <button key={question.id} type="button" onClick={() => setCurrentIndex(index)} disabled={busy} aria-current={index === currentIndex ? "step" : undefined} aria-label={`Pertanyaan ${index + 1}${question.selectedOptionId ? ", sudah dijawab" : ", belum dijawab"}`} className={`flex h-9 w-9 items-center justify-center rounded-lg border text-sm font-semibold ${index === currentIndex ? "border-brand bg-brand text-white" : question.selectedOptionId ? "border-brand/30 bg-[var(--bk-soft)] text-brand" : "border-[var(--bk-border)] bg-white text-body"}`}>{index + 1}</button>)}</nav></div>
-            <article className="bk-surface p-5 sm:p-8"><div className="flex items-center gap-2 text-sm font-semibold text-brand"><ClipboardCheck className="h-4 w-4" aria-hidden="true" />Pertanyaan {currentIndex + 1} dari {questions.length}</div><h2 className="mt-4 text-lg font-semibold leading-8 text-ink sm:text-xl">{currentQuestion.text}</h2><div className="mt-6 space-y-3">{currentQuestion.options.map((option, index) => <button key={option.id} type="button" onClick={() => selectOption(option.id)} disabled={busy} aria-pressed={currentQuestion.selectedOptionId === option.id} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-wait disabled:opacity-70 ${currentQuestion.selectedOptionId === option.id ? "border-brand bg-[var(--bk-soft)]" : "border-[var(--bk-border)] bg-white hover:border-brand/50"}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-current text-sm font-bold">{String.fromCharCode(65 + index)}</span><span className="pt-0.5 text-sm leading-6 text-ink">{option.text}</span>{busy && currentQuestion.selectedOptionId !== option.id && index === 0 && <LoaderCircle className="ml-auto h-4 w-4 animate-spin" aria-hidden="true" />}</button>)}</div><div className="mt-7 flex flex-col-reverse gap-3 border-t border-[var(--bk-border)] pt-5 sm:flex-row sm:items-center sm:justify-between"><button type="button" onClick={() => setCurrentIndex((index) => Math.max(0, index - 1))} disabled={currentIndex === 0 || busy} className="bk-button-secondary">Sebelumnya</button><div className="flex flex-col gap-3 sm:flex-row"><button type="button" onClick={() => setCurrentIndex((index) => Math.min(questions.length - 1, index + 1))} disabled={currentIndex === questions.length - 1 || busy} className="bk-button-secondary">Berikutnya</button><button type="button" onClick={() => setConfirmSubmit(true)} disabled={answeredCount !== questions.length || busy} className="bk-button-primary">{busy ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Check className="h-4 w-4" aria-hidden="true" />}Selesaikan assessment</button></div></div>{successMessage && <p className="mt-3 text-sm text-brand" role="status">{successMessage}</p>}</article></section>
-          : <div className="space-y-6"><section className="bk-surface p-6 sm:p-9"><p className="bk-eyebrow">Assessment skill berbasis data</p><h1 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Kenali kemampuan yang sudah kamu kuasai</h1><p className="mt-3 max-w-3xl leading-7 text-body">Pilih Career Path dan satu skill. Assessment berisi 8 soal pilihan ganda dari bank demo yang sudah diremediasi secara struktural; kontennya tetap berstatus demo dan belum menjadi validasi pakar. Jawaban tersimpan di server, dan hasil hanya dibuat setelah seluruh soal dijawab.</p><div className="bk-alert-info mt-5 flex items-start gap-3 p-4 text-sm leading-6" role="note"><CircleHelp className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /><p><strong>Mode demo konten.</strong> Hasil dicatat di database development dan tidak mewakili asesmen psikometrik atau sertifikasi resmi.</p></div></section>
-            <section className="bk-surface p-5 sm:p-7" aria-labelledby="path-title"><p className="bk-eyebrow">Langkah 1</p><h2 id="path-title" className="mt-1 text-xl font-bold text-ink">Pilih Career Path</h2><div className="mt-5 grid gap-3 md:grid-cols-3">{careerPaths.map((path) => <button key={path.id} type="button" aria-pressed={path.id === selectedPathId} onClick={() => choosePath(path.id)} className={`rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${path.id === selectedPathId ? "border-brand bg-[var(--bk-soft)]" : "border-[var(--bk-border)] bg-white hover:border-brand/50"}`}><span className="text-xs font-bold uppercase tracking-wide text-brand">{path.skills.length} skill</span><span className="mt-2 block font-bold text-ink">{path.name}</span><span className="mt-2 block text-sm leading-5 text-body">{path.description || "Deskripsi belum tersedia."}</span></button>)}</div></section>
-            {selectedPath && <section className="bk-surface p-5 sm:p-7" aria-labelledby="skill-title"><p className="bk-eyebrow">Langkah 2</p><h2 id="skill-title" className="mt-1 text-xl font-bold text-ink">Pilih skill untuk dinilai</h2><p className="mt-2 text-sm text-body">Skill dan target level dibaca dari mapping Career Path di database.</p>{selectedPath.skills.length ? <div className="mt-5 grid gap-3 sm:grid-cols-2">{selectedPath.skills.map((skill) => <button key={skill.id} type="button" aria-pressed={skill.id === selectedSkillId} onClick={() => chooseSkill(skill.id)} className={`rounded-xl border p-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${skill.id === selectedSkillId ? "border-brand bg-[var(--bk-soft)]" : "border-[var(--bk-border)] bg-white hover:border-brand/50"}`}><span className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold text-ink">{skill.name}</span><span className="rounded-full bg-[var(--background)] px-2.5 py-1 text-xs font-semibold text-body">{skill.type === "CORE" ? "Inti" : "Pendukung"}</span></span>{skill.description && <span className="mt-2 block text-sm leading-5 text-body">{skill.description}</span>}<span className="mt-2 block text-xs text-muted">Target level {skill.targetLevel}</span></button>)}</div> : <p className="mt-5 rounded-xl border border-dashed border-[var(--bk-border)] p-5 text-sm text-body">Skill belum terdaftar pada path ini.</p>}
-              {selectedSkill && <div className="mt-5 rounded-xl border border-[var(--bk-border)] bg-white p-4 sm:p-5">{statusLoading ? <p className="flex items-center gap-2 text-sm text-body"><LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />Memeriksa status assessment…</p> : status?.openAttempt && status.openAttempt.skillId !== selectedSkillId ? <p className="text-sm leading-6 text-body">Ada attempt aktif untuk skill <strong>{status.openAttempt.skillName || "lain"}</strong>. Lanjutkan atau selesaikan attempt tersebut sebelum memulai skill lain pada path ini.</p> : status?.cooldown ? <p className="text-sm leading-6 text-body">Retake tersedia pada <strong>{formatDate(status.availableAt)}</strong>. Hasil terakhir: level {status.latestResult?.level}, skor {status.latestResult?.score}%.</p> : status?.latestResult ? <p className="text-sm leading-6 text-body">Hasil terakhir: level {status.latestResult.level}, skor {status.latestResult.score}%. Kamu dapat memulai retake sekarang.</p> : <p className="text-sm leading-6 text-body">Belum ada hasil assessment tersimpan untuk skill ini.</p>}
-                <div className="mt-5 flex flex-wrap gap-3"><button type="button" onClick={beginAssessment} disabled={!selectedSkill || busy || statusLoading || status?.cooldown || Boolean(status?.openAttempt && status.openAttempt.skillId !== selectedSkillId)} className="bk-button-primary w-full sm:w-auto">{busy ? <><LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />Menyiapkan assessment…</> : <>{startLabel}</>}</button>{status?.latestResult && !status?.openAttempt && <button type="button" onClick={viewLatestResult} disabled={busy || statusLoading} className="bk-button-secondary w-full sm:w-auto">Lihat hasil terakhir</button>}</div>
-              </div>}</section>}
-          </div>}
-        {error && <div role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm leading-6 text-rose-800">{error}<button type="button" onClick={() => setError("")} className="ml-2 font-semibold underline">Tutup</button></div>}
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" role="alert">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand">
+            Data belum tersedia
+          </p>
+          <h1 className="mt-2 text-2xl font-bold text-ink">Career Path belum dapat dimuat</h1>
+          <p className="mt-2 text-sm text-body">
+            Daftar Career Path dan kompetensi dari database belum bisa ditampilkan.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-5 inline-flex min-h-10 items-center rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white"
+          >
+            Coba lagi
+          </button>
+        </section>
       </div>
-      {confirmSubmit && <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 sm:items-center sm:p-5" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setConfirmSubmit(false); }}><section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="confirm-title" className="w-full max-w-md rounded-t-3xl border border-[var(--bk-border)] bg-white p-6 shadow-xl sm:rounded-3xl"><p className="bk-eyebrow">Konfirmasi</p><h2 id="confirm-title" className="mt-2 text-xl font-bold text-ink">Selesaikan assessment?</h2><p className="mt-3 text-sm leading-6 text-body">Jawaban akan dinilai dan hasil level disimpan. Setelah selesai, jawaban pada attempt ini tidak dapat diubah.</p><div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button type="button" onClick={() => setConfirmSubmit(false)} className="bk-button-secondary">Periksa kembali</button><button type="button" onClick={completeAssessment} disabled={busy} className="bk-button-primary">{busy ? "Menyimpan…" : "Ya, selesaikan"}</button></div></section></div>}
-    </main>
+    );
+  }
+
+  if (careerPaths.length === 0) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand">Skill Assessment</p>
+          <h1 className="mt-2 text-2xl font-bold text-ink">Belum ada Career Path aktif</h1>
+          <p className="mt-2 text-sm text-body">
+            Career Path dan kompetensi akan muncul setelah tersedia pada katalog.
+          </p>
+          <Link
+            href="/career-paths"
+            className="mt-5 inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-ink"
+          >
+            Pilih Career Path
+          </Link>
+        </section>
+      </div>
+    );
+  }
+
+  /* 1. HALAMAN HASIL ASSESSMENT */
+  if (attempt?.status === "COMPLETED") {
+    return (
+      <>
+        {cooldownNotice && (
+          <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 lg:px-8">
+            <div className="rounded-xl border border-blue-200 bg-[#eff6ff] px-4 py-3 text-sm text-ink">
+              {cooldownNotice}
+            </div>
+          </div>
+        )}
+        <AssessmentResultsView attempt={attempt} onChooseOtherPath={resetToOverview} />
+      </>
+    );
+  }
+
+  /* 2. HALAMAN PENGERJAAN ASSESSMENT (WORKSPACE) */
+  if (attempt?.status === "IN_PROGRESS" && currentQuestion) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <AssessmentHeader
+          breadcrumbs={[
+            { label: "Dashboard", href: "/dashboard" },
+            { label: "Skill Assessment", href: "/skill-assessment" },
+          ]}
+          eyebrow="Skill Assessment"
+          title={`Assessment ${attempt.careerPathName}`}
+          description="Kerjakan setiap soal dengan teliti dan pilih jawaban yang paling tepat."
+        />
+
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.75fr)] lg:items-start">
+          <QuestionCard
+            question={currentQuestion}
+            questionNumber={currentIndex + 1}
+            totalQuestions={questions.length}
+            busy={busy}
+            saveFeedback={saveFeedback}
+            onSelectOption={selectOption}
+            onPrevious={() => {
+              setSaveFeedback("");
+              setCurrentIndex((idx) => Math.max(0, idx - 1));
+            }}
+            onNext={() => {
+              setSaveFeedback("");
+              setCurrentIndex((idx) => Math.min(questions.length - 1, idx + 1));
+            }}
+            onRequestSubmit={() => setConfirmSubmit(true)}
+            isFirst={currentIndex === 0}
+            isLast={currentIndex === questions.length - 1}
+          />
+
+          <aside className="space-y-4">
+            <AssessmentTimer
+              deadlineAt={attempt.deadlineAt}
+              disabled={busy}
+              onExpire={completeAssessment}
+            />
+            <AssessmentProgressCard
+              answeredCount={answeredCount}
+              totalCount={questions.length}
+            />
+            <QuestionNavigatorGrid
+              questions={questions}
+              currentIndex={currentIndex}
+              disabled={busy}
+              onSelect={(idx) => {
+                setSaveFeedback("");
+                setCurrentIndex(idx);
+              }}
+            />
+          </aside>
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          >
+            {error}
+            <button
+              type="button"
+              onClick={() => setError("")}
+              className="ml-2 font-semibold underline"
+            >
+              Tutup
+            </button>
+          </div>
+        )}
+
+        {confirmSubmit && (
+          <div
+            className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 sm:items-center sm:p-5"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setConfirmSubmit(false);
+            }}
+          >
+            <section
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="confirm-title"
+              className="w-full max-w-md rounded-t-3xl border border-slate-200 bg-white p-6 shadow-xl sm:rounded-3xl"
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand">
+                Konfirmasi
+              </p>
+              <h2 id="confirm-title" className="mt-1.5 text-xl font-bold text-ink">
+                Selesaikan assessment?
+              </h2>
+              <p className="mt-2.5 text-sm leading-6 text-body">
+                {unansweredCount > 0
+                  ? `Masih ada ${unansweredCount} soal yang belum dijawab. Lengkapi seluruh soal sebelum menyelesaikan assessment.`
+                  : `Seluruh ${questions.length} jawaban akan dinilai untuk masing-masing kompetensi. Setelah selesai, jawaban tidak dapat diubah.`}
+              </p>
+              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setConfirmSubmit(false)}
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-50"
+                >
+                  Periksa kembali
+                </button>
+                {unansweredCount === 0 && (
+                  <button
+                    type="button"
+                    onClick={completeAssessment}
+                    disabled={busy}
+                    className="inline-flex min-h-10 items-center justify-center rounded-xl bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-[#0d4ea0] disabled:opacity-60"
+                  >
+                    {busy ? "Menyimpan…" : "Ya, selesaikan"}
+                  </button>
+                )}
+              </div>
+            </section>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  /* 3. LOADING SAAT AUTOSTART ATAU MEMUAT ATTEMPT */
+  if ((initialAttemptId || (autostart && defaultPath)) && !attempt && !error) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <AssessmentHeader
+          breadcrumbs={[
+            { label: "Dashboard", href: "/dashboard" },
+            { label: "Skill Assessment" },
+          ]}
+          eyebrow="Skill Assessment"
+          title={defaultPath ? `Menyiapkan Assessment ${defaultPath.name}` : "Memuat Skill Assessment"}
+          description="Sistem sedang menyiapkan 25 soal acak sesuai kompetensi Career Path pilihanmu."
+        />
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+          <div className="h-2 w-48 animate-pulse rounded-full bg-blue-100" />
+          <p className="mt-3 text-sm font-medium text-body">
+            Mengambil snapshot soal dan menyinkronkan waktu pengerjaan 35 menit…
+          </p>
+        </section>
+      </div>
+    );
+  }
+
+  /* 4. HALAMAN SKILL ASSESSMENT SAAT DIBUKA LANGSUNG DARI SIDEBAR */
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <AssessmentHeader
+        breadcrumbs={[
+          { label: "Dashboard", href: "/dashboard" },
+          { label: "Skill Assessment" },
+        ]}
+        eyebrow="Skill Assessment"
+        title="Evaluasi Kompetensi Career Path"
+        description="Pilih Career Path terlebih dahulu untuk memulai assessment 25 soal dan memetakan kemampuan awalmu."
+      />
+
+      {error && (
+        <div
+          role="alert"
+          className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+        >
+          {error}
+          <button
+            type="button"
+            onClick={() => setError("")}
+            className="ml-2 font-semibold underline"
+          >
+            Tutup
+          </button>
+        </div>
+      )}
+
+      <div className="space-y-5">
+        {/* JIKA ADA ATTEMPT AKTIF (1 ATAU LEBIH) */}
+        {openAttempts.length > 0 ? (
+          <section
+            aria-labelledby="active-attempts-title"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="active-attempts-title" className="text-lg font-bold text-ink">
+                  Assessment yang Sedang Berjalan
+                </h2>
+                <p className="mt-1 text-sm text-body">
+                  {openAttempts.length > 1
+                    ? "Kamu memiliki lebih dari satu assessment yang belum selesai. Pilih assessment yang ingin dilanjutkan."
+                    : "Kamu memiliki assessment yang belum selesai dan dapat dilanjutkan sekarang."}
+                </p>
+              </div>
+              <Link
+                href="/career-paths"
+                className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-slate-50"
+              >
+                Pilih Career Path Lain
+              </Link>
+            </div>
+
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {openAttempts.map((item) => {
+                const percent =
+                  item.totalQuestions > 0
+                    ? Math.round((item.answeredCount / item.totalQuestions) * 100)
+                    : 0;
+                return (
+                  <article
+                    key={item.attemptId}
+                    className="flex flex-col justify-between rounded-xl border border-blue-200/80 bg-[#f8fbff] p-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-bold text-ink">{item.careerPathName}</h3>
+                        <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-brand">
+                          Sedang Berjalan
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm text-body">
+                        {item.answeredCount} dari {item.totalQuestions} soal terjawab ({percent}%)
+                      </p>
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
+                        <div
+                          className="h-full rounded-full bg-brand"
+                          style={{ width: `${percent}%` }}
+                        />
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => openExistingAttempt(item.attemptId)}
+                      className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0d4ea0] disabled:opacity-60"
+                    >
+                      {busy ? "Membuka…" : "Lanjutkan Assessment"}
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ) : (
+          /* JIKA BELUM MEMILIH CAREER PATH & BELUM ADA ATTEMPT AKTIF */
+          <section
+            aria-labelledby="choose-path-guide-title"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-7"
+          >
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand">
+                  Pilih Career Path Terlebih Dahulu
+                </span>
+                <h2
+                  id="choose-path-guide-title"
+                  className="mt-3 text-xl font-bold text-ink"
+                >
+                  Belum ada Career Path yang dipilih untuk assessment
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-body">
+                  Tentukan Career Path tujuanmu terlebih dahulu di halaman Career Path (Web Development, UI/UX Design, atau Data Analytics) untuk langsung memulai 25 soal Skill Assessment.
+                </p>
+              </div>
+              <Link
+                href="/career-paths"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d4ea0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                Pilih Career Path
+              </Link>
+            </div>
+          </section>
+        )}
+
+        {/* RIWAYAT ASSESSMENT SELESAI (UNTUK USER LAMA) */}
+        {completedHistory.length > 0 && (
+          <section
+            aria-labelledby="history-title"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-6"
+          >
+            <h2 id="history-title" className="text-lg font-bold text-ink">
+              Riwayat Skill Assessment
+            </h2>
+            <p className="mt-1 text-sm text-body">
+              Seluruh hasil percobaan tersimpan. Hasil terbaru menjadi acuan perhitungan Skill Gap.
+            </p>
+            <div className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200/80">
+              {completedHistory.map((item) => {
+                const badgeTone =
+                  LEVEL_BADGE_TONES[item.levelLabel] || LEVEL_BADGE_TONES.Beginner;
+                return (
+                  <div
+                    key={item.attemptId}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
+                  >
+                    <div>
+                      <p className="font-semibold text-ink">{item.careerPathName}</p>
+                      <p className="mt-0.5 text-xs text-muted">
+                        Selesai {formatDate(item.completedAt)} · {item.totalCorrect} dari{" "}
+                        {item.totalQuestions} benar
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-bold tabular-nums text-ink">
+                        {item.overallScore}/100
+                      </span>
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${badgeTone}`}>
+                        {item.levelLabel}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => openExistingAttempt(item.attemptId)}
+                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-slate-50"
+                      >
+                        Lihat Hasil
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
   );
 }

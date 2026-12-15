@@ -1,7 +1,8 @@
-﻿import { createReadStream } from "node:fs";
+import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
 import path from "node:path";
+import { requireUser } from "@/lib/auth/require-user";
 
 const VIDEO_PATH = path.join(
   process.cwd(),
@@ -22,6 +23,20 @@ function rangeNotSatisfiable(size) {
 }
 
 async function serveVideo(request, headOnly = false) {
+  const auth = await requireUser();
+  if (!auth.user) {
+    return new Response("Silakan masuk untuk mengakses video pembelajaran.", {
+      status: auth.status || 401,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+  if (auth.user.role !== "USER") {
+    return new Response("Video pembelajaran hanya tersedia untuk akun peserta.", {
+      status: 403,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+
   let file;
   try {
     file = await stat(VIDEO_PATH);
@@ -32,7 +47,7 @@ async function serveVideo(request, headOnly = false) {
   const size = file.size;
   const headers = new Headers({
     "Accept-Ranges": "bytes",
-    "Cache-Control": "public, max-age=3600",
+    "Cache-Control": "private, no-store",
     "Content-Type": "video/mp4",
     "X-Content-Type-Options": "nosniff",
   });

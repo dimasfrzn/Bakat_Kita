@@ -17,8 +17,9 @@ export const metadata = {
   description:
     "Kenali potensimu, kembangkan skillmu, dan raih kariermu bersama BakatKita.",
   icons: {
-    icon: "/images/branding/bakatkita-favicon-512.png",
-    apple: "/images/branding/bakatkita-favicon-512.png",
+    icon: [{ url: "/images/branding/favicon.png?v=2", type: "image/png", sizes: "512x512" }],
+    shortcut: [{ url: "/images/branding/favicon.png?v=2", type: "image/png" }],
+    apple: [{ url: "/images/branding/favicon.png?v=2", type: "image/png", sizes: "512x512" }],
   },
 };
 

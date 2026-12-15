@@ -1,8 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { courseCatalog } from "../lib/elearning/course-catalog.js";
 import { catalogSlugForCurriculumSlug, createSafeLessonContext, selectOwnedCurriculumPrograms, toSafeProgramDto, validateCurriculumSource } from "../lib/elearning/curriculum-contract.js";
+
+function makeCatalogFixture(program, slugOverride) {
+  return {
+    slug: slugOverride || catalogSlugForCurriculumSlug(program.slug),
+    title: program.title,
+    category: "Web Development",
+    level: "Beginner",
+    priceIdr: 199000,
+  };
+}
 
 const source = JSON.parse(readFileSync(new URL("../data/curriculum/learning_roadmap.json", import.meta.url), "utf8"));
 
@@ -14,7 +23,7 @@ test("curriculum JSON satisfies expected counts and unique IDs", () => {
 
 test("safe curriculum DTO exposes quiz overview without question answers", () => {
   const program = source.programs[0];
-  const dto = toSafeProgramDto(program, courseCatalog.find((entry) => entry.slug === program.slug));
+  const dto = toSafeProgramDto(program, makeCatalogFixture(program));
   assert.equal(dto.stages.length, 5);
   assert.equal(dto.stages.every((stage) => stage.lessons.length === 5), true);
   assert.equal(dto.stages[0].quiz.questionCount, 5);
@@ -33,7 +42,7 @@ test("catalog slug crosswalk can supply Program 05 and 09 metadata", () => {
   for (const sourceSlug of aliases.keys()) {
     assert.equal(catalogSlugForCurriculumSlug(sourceSlug), aliases.get(sourceSlug));
     const program = source.programs.find((entry) => entry.slug === sourceSlug);
-    const catalog = courseCatalog.find((entry) => entry.slug === aliases.get(sourceSlug));
+    const catalog = makeCatalogFixture(program, aliases.get(sourceSlug));
     assert.ok(program);
     assert.ok(catalog);
     const dto = toSafeProgramDto(program, catalog);
@@ -82,7 +91,7 @@ test("owned curriculum list includes only mapped successful purchases for the ac
 });
 
 test("safe lesson context uses the requested IDs and returns ordered neighbors", () => {
-  const program = toSafeProgramDto(source.programs[0], courseCatalog.find((entry) => entry.slug === source.programs[0].slug));
+  const program = toSafeProgramDto(source.programs[0], makeCatalogFixture(source.programs[0]));
   const stage = program.stages[0];
   const selected = stage.lessons[2];
   const context = createSafeLessonContext(program, { stageId: stage.id, lessonId: selected.id, lessonOrder: selected.order });

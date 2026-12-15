@@ -4,9 +4,10 @@ import ProgramDetail from "@/components/elearning/program-detail";
 import { getPublicProgramBySlug, getRecommendedPublicPrograms, logPublicProgramFailure } from "@/lib/programs/catalog-service";
 import { getSession } from "@/lib/auth/session";
 
-export default async function ProgramBelajarDetailPage({ params }) {
+export default async function ProgramBelajarDetailPage({ params, searchParams }) {
   await connection();
   const { slug } = await params;
+  const sp = await searchParams;
   let program;
   try {
     program = await getPublicProgramBySlug(slug);
@@ -38,5 +39,6 @@ export default async function ProgramBelajarDetailPage({ params }) {
     recommendationsUnavailable={recommendationsUnavailable}
     isAuthenticated={Boolean(session)}
     isRoleAllowed={session?.role === "USER"}
+    initialOpenCheckout={Boolean(session?.role === "USER" && sp?.checkout === "1")}
   />;
 }
