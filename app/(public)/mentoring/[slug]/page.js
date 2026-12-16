@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import PublicSiteLayout from "@/components/landing-page/public-site-layout";
 import MentoringCategoryDetailView from "@/components/mentoring/mentoring-category-detail-view";
 import { getSession } from "@/lib/auth/session";
@@ -16,6 +17,7 @@ export const metadata = {
 };
 
 async function MentoringCategoryDetailContent({ params }) {
+  await connection();
   const { slug } = await params;
   const categoryCode = slugToCategoryCode(slug);
   const category = await getMentoringCategory(categoryCode);

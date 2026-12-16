@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import PublicSiteLayout from "@/components/landing-page/public-site-layout";
 import MentoringCatalogView from "@/components/mentoring/mentoring-catalog-view";
 import { getSession } from "@/lib/auth/session";
@@ -13,6 +14,7 @@ export const metadata = {
 };
 
 async function MentoringCatalogContent() {
+  await connection();
   const [session, categories, mentors] = await Promise.all([
     getSession(),
     listMentoringCategories({ activeOnly: true }),
