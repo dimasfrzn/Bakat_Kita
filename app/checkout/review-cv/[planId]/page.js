@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/require-user";
 import { buildLoginRedirect } from "@/lib/auth/login-redirect";
 import { getCvCheckoutContext } from "@/lib/review-cv/cv-subscription-service";
+import { isPaymentSimulationEnabled } from "@/lib/payments/payment-security";
 import PublicSiteLayout from "@/components/landing-page/public-site-layout";
 import CvCheckoutExperience from "@/components/review-cv/cv-checkout-experience";
 
@@ -30,7 +31,7 @@ export default async function CvReviewCheckoutPage({ params }) {
   }
 
   const context = await getCvCheckoutContext(auth.user.userId, planId);
-  const allowLocalSimulation = process.env.NODE_ENV !== "production";
+  const allowLocalSimulation = isPaymentSimulationEnabled();
 
   return (
     <PublicSiteLayout>

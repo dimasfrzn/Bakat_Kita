@@ -141,6 +141,7 @@ export default function ProgramDetail({
   isAuthenticated,
   isRoleAllowed,
   initialOpenCheckout = false,
+  allowLocalSimulation = false,
 }) {
   const router = useRouter();
   const details = program.program;
@@ -560,7 +561,7 @@ export default function ProgramDetail({
         onClose={() => setCheckoutModalOpen(false)}
         program={details}
         onPaymentSuccess={handlePaymentSuccess}
-        allowLocalSimulation={process.env.NODE_ENV !== "production"}
+        allowLocalSimulation={allowLocalSimulation}
       />
 
       <ProgramReviewsModal

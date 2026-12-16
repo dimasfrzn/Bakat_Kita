@@ -26,6 +26,7 @@ export default function FloatingSubscriptionCheckoutModal({
   isOpen,
   onClose,
   onSuccess,
+  allowLocalSimulation,
 }) {
   if (!isOpen || !plan) return null;
   const planKey = `${mode}-${plan.slug || plan.id}`;
@@ -37,6 +38,7 @@ export default function FloatingSubscriptionCheckoutModal({
       plan={plan}
       onClose={onClose}
       onSuccess={onSuccess}
+      allowLocalSimulationProp={allowLocalSimulation}
     />
   );
 }
@@ -46,6 +48,7 @@ function FloatingSubscriptionCheckoutModalContent({
   plan,
   onClose,
   onSuccess,
+  allowLocalSimulationProp,
 }) {
   const router = useRouter();
   const isCvReview = mode === "cv-review";
@@ -59,7 +62,10 @@ function FloatingSubscriptionCheckoutModalContent({
   const [order, setOrder] = useState(null);
   const [activeSubscription, setActiveSubscription] = useState(null);
   const [activeGuideTab, setActiveGuideTab] = useState(0);
-  const [allowLocalSimulation] = useState(() => {
+  const [allowLocalSimulation, setAllowLocalSimulation] = useState(() => {
+    if (typeof allowLocalSimulationProp === "boolean") {
+      return allowLocalSimulationProp;
+    }
     if (process.env.NODE_ENV !== "production") return true;
     if (typeof window !== "undefined") {
       const host = window.location.hostname;
@@ -68,18 +74,23 @@ function FloatingSubscriptionCheckoutModalContent({
     return false;
   });
 
-  // Fetch active subscription context (for Program Belajar extension notice)
+  // Fetch status context (active subscription notice + server-side simulationEnabled flag)
   useEffect(() => {
-    if (isCvReview) return;
     let active = true;
-    fetch("/api/subscriptions/status", {
+    const statusUrl = isCvReview ? "/api/review-cv/status" : "/api/subscriptions/status";
+    fetch(statusUrl, {
       cache: "no-store",
       credentials: "same-origin",
     })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data?.success) {
+      .then((payload) => {
+        if (!active || !payload?.success) return;
+        const data = payload.data || payload;
+        if (!isCvReview) {
           setActiveSubscription(data);
+        }
+        if (typeof data?.simulationEnabled === "boolean") {
+          setAllowLocalSimulation(data.simulationEnabled);
         }
       })
       .catch(() => {});
@@ -508,9 +519,10 @@ function FloatingSubscriptionCheckoutModalContent({
                       {
                         label: "Kuota Analisis",
                         value:
-                          order.quotaTotal === null || order.quotaTotal === undefined
+                          (order.quotaLimit ?? order.quotaTotal) === null ||
+                          (order.quotaLimit ?? order.quotaTotal) === undefined
                             ? "Unlimited"
-                            : `${order.quotaTotal}x Review CV`,
+                            : `${order.quotaLimit ?? order.quotaTotal}x Review CV`,
                       },
                       {
                         label: "Masa Aktif",

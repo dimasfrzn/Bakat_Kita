@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/require-user";
 import { buildLoginRedirect } from "@/lib/auth/login-redirect";
 import { getSubscriptionCheckoutContext } from "@/lib/subscriptions/subscription-service";
+import { isPaymentSimulationEnabled } from "@/lib/payments/payment-security";
 import SubscriptionCheckoutExperience from "@/components/elearning/subscription-checkout-experience";
 
 export const instant = false;
@@ -29,7 +30,7 @@ export default async function SubscriptionCheckoutPage({ params }) {
   }
 
   const context = await getSubscriptionCheckoutContext(auth.user.userId, planId);
-  const allowLocalSimulation = process.env.NODE_ENV !== "production";
+  const allowLocalSimulation = isPaymentSimulationEnabled();
 
   return (
     <SubscriptionCheckoutExperience

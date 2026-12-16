@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import ProgramDetail from "@/components/elearning/program-detail";
 import { getPublicProgramBySlug, getRecommendedPublicPrograms, logPublicProgramFailure } from "@/lib/programs/catalog-service";
 import { getSession } from "@/lib/auth/session";
+import { isPaymentSimulationEnabled } from "@/lib/payments/payment-security";
 
 export default async function ProgramBelajarDetailPage({ params, searchParams }) {
   await connection();
@@ -40,5 +41,6 @@ export default async function ProgramBelajarDetailPage({ params, searchParams })
     isAuthenticated={Boolean(session)}
     isRoleAllowed={session?.role === "USER"}
     initialOpenCheckout={Boolean(session?.role === "USER" && sp?.checkout === "1")}
+    allowLocalSimulation={isPaymentSimulationEnabled()}
   />;
 }

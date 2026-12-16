@@ -5,6 +5,7 @@ import CheckoutExperience from "@/components/elearning/checkout-experience";
 import { buildLoginRedirect } from "@/lib/auth/login-redirect";
 import { requireUser } from "@/lib/auth/require-user";
 import { getCheckoutProgramContext } from "@/lib/elearning/purchase-service";
+import { isPaymentSimulationEnabled } from "@/lib/payments/payment-security";
 
 async function CheckoutRouteContent({ params }) {
   const { slug } = await params;
@@ -67,7 +68,7 @@ async function CheckoutRouteContent({ params }) {
     );
   }
 
-  const allowLocalSimulation = process.env.NODE_ENV !== "production";
+  const allowLocalSimulation = isPaymentSimulationEnabled();
 
   return (
     <CheckoutExperience

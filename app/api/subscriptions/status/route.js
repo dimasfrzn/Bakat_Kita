@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/require-user";
 import { getActiveSubscriptionSummary } from "@/lib/subscriptions/subscription-access-service";
 import { isUserEligibleForSubscriptionPromo } from "@/lib/subscriptions/subscription-service";
+import { isPaymentSimulationEnabled } from "@/lib/payments/payment-security";
 
 export async function GET() {
   const auth = await requireUser();
@@ -24,6 +25,7 @@ export async function GET() {
         data: {
           ...summary,
           promoEligible,
+          simulationEnabled: isPaymentSimulationEnabled(),
         },
       },
       { headers: { "Cache-Control": "private, no-store" } }

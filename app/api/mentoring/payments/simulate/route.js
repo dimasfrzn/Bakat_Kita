@@ -13,6 +13,12 @@ export async function POST(request) {
   }
   const auth = await requireUser();
   if (!auth.user) return NextResponse.json(auth.error, { status: auth.status });
+  if (auth.user.role !== "USER") {
+    return NextResponse.json(
+      { success: false, message: "Hanya akun peserta yang dapat mensimulasikan pembayaran mentoring." },
+      { status: 403 }
+    );
+  }
 
   const parsed = await parseJsonBody(request);
   if (!parsed.ok) return parsed.response;
