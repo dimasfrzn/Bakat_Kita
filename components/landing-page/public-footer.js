@@ -8,6 +8,7 @@ const PRODUCT_LINKS = [
   ["Skill Gap", "/skill-gaps"],
   ["Program Pembelajaran", "/program"],
   ["Review CV AI", "/review-cv-ai"],
+  ["Mentoring 1-on-1", "/mentoring"],
 ];
 
 const PAYMENT_LOGOS = [
@@ -104,7 +105,7 @@ export default function PublicFooter() {
                 </Link>
               </li>
               <li>
-                <Link className={footerLinkClass} href="/program-belajar">
+                <Link className={footerLinkClass} href="/program">
                   Program
                 </Link>
               </li>
@@ -140,6 +141,16 @@ export default function PublicFooter() {
               <li>
                 <Link className={footerLinkClass} href="/#faq">
                   FAQ
+                </Link>
+              </li>
+              <li>
+                <Link className={footerLinkClass} href="/tentang-kami">
+                  Tentang BakatKita
+                </Link>
+              </li>
+              <li>
+                <Link className={footerLinkClass} href="/career-discovery">
+                  Mulai Tes Minat
                 </Link>
               </li>
             </ul>

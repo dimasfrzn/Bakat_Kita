@@ -117,6 +117,124 @@ body {
 @keyframes home-trail-spin {
   to { transform: rotate(360deg); }
 }
+@keyframes home-connector-flow {
+  0% { stroke-dashoffset: 180; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes home-node-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.72; box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+  50% { transform: scale(1.28); opacity: 1; box-shadow: 0 0 14px rgba(14, 165, 233, 0.95); }
+}
+@keyframes home-sparkle-twinkle {
+  0%, 100% { opacity: 0.65; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes home-smoke-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.86; }
+  50% { transform: translate3d(-1.8%, 1.4%, 0) scale(1.03); opacity: 1; }
+}
+@keyframes home-cta-shine {
+  0%, 62% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  72% { opacity: 0.55; }
+  92%, 100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+}
+@keyframes home-text-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes home-garland-sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+@keyframes stats-border-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes stats-lamp-sweep {
+  0% { transform: translateX(-120%); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateX(420%); opacity: 0; }
+}
+@keyframes stats-connector-run {
+  0%, 100% { opacity: 0.45; transform: scaleX(0.92); box-shadow: 0 0 6px rgba(186, 230, 253, 0.55); }
+  40% { opacity: 1; transform: scaleX(1.15); box-shadow: 0 0 16px rgba(255, 255, 255, 1), 0 0 24px rgba(56, 189, 248, 0.9); }
+}
+@keyframes stats-icon-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes cv-scan-sweep {
+  0%, 100% { transform: translateY(8%); opacity: 0.35; }
+  50% { transform: translateY(82%); opacity: 0.95; }
+}
+@keyframes journey-dash-flow {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes testimoni-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes pillar-float-depth {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+.home-connector-beam {
+  stroke-dasharray: 28 152;
+  animation: home-connector-flow 3.2s linear infinite;
+}
+.home-connector-node {
+  animation: home-node-pulse 2.8s ease-in-out infinite;
+}
+.home-sparkle {
+  animation: home-sparkle-twinkle 4.2s ease-in-out infinite;
+}
+.home-smoke-drift {
+  animation: home-smoke-drift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.home-cta-shine {
+  animation: home-cta-shine 4.8s ease-in-out infinite;
+}
+.home-text-shimmer {
+  background-size: 200% auto;
+  animation: home-text-shimmer 7s ease-in-out infinite;
+}
+.home-garland-sway {
+  transform-origin: 50% 0%;
+  animation: home-garland-sway 5.5s ease-in-out infinite;
+}
+.stats-border-runner {
+  animation: stats-border-spin 5s linear infinite;
+}
+.stats-lamp-sweep {
+  animation: stats-lamp-sweep 2.6s linear infinite;
+}
+.stats-connector-glow {
+  animation: stats-connector-run 2.4s ease-in-out infinite;
+}
+.stats-icon-float {
+  animation: stats-icon-float 3.5s ease-in-out infinite;
+}
+.cv-scan-line {
+  animation: cv-scan-sweep 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.journey-road-dash {
+  animation: journey-dash-flow 1.8s linear infinite;
+}
+.testimoni-marquee-track {
+  animation: testimoni-marquee 30s linear infinite;
+  will-change: transform;
+}
+.testimoni-marquee-wrap:hover .testimoni-marquee-track {
+  animation-play-state: paused;
+}
+.pillar-float-depth {
+  animation: pillar-float-depth 5.2s ease-in-out infinite;
+  will-change: transform;
+}
 
 .home-hero-glow { animation: home-glow-drift 14s ease-in-out infinite; }
 .home-bg-glow { animation: home-bg-glow 18s ease-in-out infinite; will-change: transform; }
@@ -138,7 +256,7 @@ body {
   transition: transform .25s ease, box-shadow .25s ease, filter .25s ease, background-color .25s ease;
 }
 .home-cta-secondary {
-  transition: border-color .25s ease, background-color .25s ease, color .25s ease;
+  transition: transform .25s ease, border-color .25s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease;
 }
 @media (hover: hover) {
   .home-cta-primary:hover { transform: scale(1.02); filter: brightness(1.06); box-shadow: 0 16px 32px rgba(16, 95, 190, .32); }
@@ -151,7 +269,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-glow, .home-bg-glow, .home-float-a, .home-float-b, .home-float-c, .home-float-d, .home-float-soft, .home-light-trail { animation: none !important; }
+  .home-hero-glow, .home-bg-glow, .home-float-a, .home-float-b, .home-float-c, .home-float-d, .home-float-soft, .home-light-trail, .home-connector-beam, .home-connector-node, .home-sparkle, .home-smoke-drift, .home-cta-shine, .home-text-shimmer, .home-garland-sway, .stats-border-runner, .stats-lamp-sweep, .stats-connector-glow, .stats-icon-float, .cv-scan-line, .journey-road-dash, .testimoni-marquee-track, .pillar-float-depth { animation: none !important; }
   .home-cta-primary:hover, .home-card-lift:hover { transform: none !important; }
 }
 

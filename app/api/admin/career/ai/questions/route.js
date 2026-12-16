@@ -7,6 +7,8 @@ import {
   rateLimitErrorResponse,
 } from "@/lib/security/rate-limit";
 
+export const maxDuration = 60;
+
 export async function POST(request) {
   const auth = await requireAdmin();
   if (!auth.user) return NextResponse.json(auth.error, { status: auth.status });

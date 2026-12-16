@@ -63,7 +63,7 @@ test("CareerDiscoveryIntro matches reference sections, image, and has no breadcr
 test("CareerDiscoveryWorkspace matches reference sections, 5-point scale, and has no arrow glyphs", () => {
   assert.doesNotMatch(workspaceSource, /ArrowRight|ArrowLeft|ChevronRight|→|←/);
   for (const snippet of [
-    "/images/hero-landing-page/hero-career-discovery.png",
+    "/images/career-discovery/ava.png",
     "Pengerjaan Assessment Minat Karier",
     "Progress Pengerjaan",
     "± 10–15 Menit",
@@ -85,7 +85,7 @@ test("CareerDiscoveryResults matches reference layout, radar chart, hover button
   assert.doesNotMatch(resultsSource, /ArrowRight|ArrowLeft|ChevronRight|→|←/);
   assert.doesNotMatch(resultsSource, /Tentang RIASEC|<footer|Kembali ke halaman awal/i);
   for (const snippet of [
-    "/images/hero-landing-page/hero-berhasil.png",
+    "/images/career-discovery/ava.png",
     "Career Discovery berhasil diselesaikan.",
     "Asesmen Berhasil Diselesaikan!",
     "Profil Minat Karier (RIASEC)",

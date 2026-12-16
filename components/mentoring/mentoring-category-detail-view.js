@@ -7,13 +7,54 @@ import { useRouter } from "next/navigation";
 import {
   Calendar,
   CheckCircle2,
-  Clock,
-  ShieldCheck,
   Tag,
 } from "lucide-react";
 import MentoringCheckoutModal from "@/components/mentoring/mentoring-checkout-modal";
 import { formatIdr } from "@/components/mentoring/mentoring-status-badge";
 import { CATEGORY_DETAILS_MAP } from "@/lib/mentoring/mentoring-category-meta";
+
+const DETAIL_BANNER_THEMES = {
+  CAREER_CONSULTATION: {
+    background:
+      "linear-gradient(112deg, #F4FAFF 0%, #FFFFFF 36%, #DDF1FF 65%, #67CEFF 88%, #0284C7 100%)",
+    borderClass: "border-[#9BD8FF]",
+    kickerClass: "text-[#0284C7]",
+    accentHex: "#0EA5E9",
+    ctaClass:
+      "bg-gradient-to-r from-[#0EA5E9] via-[#0284C7] to-[#0369A1] shadow-[0_10px_24px_rgba(14,165,233,0.32)]",
+    smoke: { primary: "#7DD3FC", secondary: "#0EA5E9", highlight: "#FFFFFF" },
+  },
+  PROJECT_MENTORING: {
+    background:
+      "linear-gradient(112deg, #F2F8FF 0%, #FFFFFF 36%, #D7EBFF 64%, #4DB8FF 86%, #086BFF 100%)",
+    borderClass: "border-[#7CC4FF]",
+    kickerClass: "text-[#086BFF]",
+    accentHex: "#086BFF",
+    ctaClass:
+      "bg-gradient-to-r from-[#1D9BF0] via-[#086BFF] to-[#0052D4] shadow-[0_10px_24px_rgba(8,107,255,0.32)]",
+    smoke: { primary: "#93C5FD", secondary: "#086BFF", highlight: "#FFFFFF" },
+  },
+  HUMAN_CV_REVIEW: {
+    background:
+      "linear-gradient(112deg, #F0FBFF 0%, #FFFFFF 36%, #D2F3FF 64%, #38D9F5 86%, #0077E6 100%)",
+    borderClass: "border-[#7CE0FF]",
+    kickerClass: "text-[#0077CC]",
+    accentHex: "#0099FF",
+    ctaClass:
+      "bg-gradient-to-r from-[#00B4F0] via-[#0077E6] to-[#0051B3] shadow-[0_10px_24px_rgba(0,119,230,0.32)]",
+    smoke: { primary: "#67E8F9", secondary: "#0088FF", highlight: "#FFFFFF" },
+  },
+  INTERVIEW_PREP: {
+    background:
+      "linear-gradient(112deg, #F2F6FF 0%, #FFFFFF 36%, #D9E8FF 64%, #539BFF 86%, #0047CC 100%)",
+    borderClass: "border-[#8AB8FF]",
+    kickerClass: "text-[#0055E6]",
+    accentHex: "#1D4ED8",
+    ctaClass:
+      "bg-gradient-to-r from-[#2563EB] via-[#0856E8] to-[#003EB3] shadow-[0_10px_24px_rgba(37,99,235,0.32)]",
+    smoke: { primary: "#93C5FD", secondary: "#1D4ED8", highlight: "#FFFFFF" },
+  },
+};
 
 function todayWibString() {
   const now = new Date();
@@ -29,7 +70,10 @@ export default function MentoringCategoryDetailView({
 }) {
   const router = useRouter();
   const meta = CATEGORY_DETAILS_MAP[category.code] || {};
-  const bannerSrc = meta.detailBanner || "/images/mentoring/detail-banner.png";
+  const bannerTheme =
+    DETAIL_BANNER_THEMES[category.code] || DETAIL_BANNER_THEMES.PROJECT_MENTORING;
+  const bannerSrc = meta.detailBanner || "/images/mentoring/pricing-career-consultation.png";
+  const bannerHighlights = meta.bannerHighlights || [];
   const [selectedMentor, setSelectedMentor] = useState(initialMentors[0] || null);
   const [dateWib, setDateWib] = useState(todayWibString);
   const [slots, setSlots] = useState([]);
@@ -101,66 +145,133 @@ export default function MentoringCategoryDetailView({
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f4f9ff] pb-16 pt-6 sm:pt-8">
       <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
-        {/* 1. HERO BANNER */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#042d72] via-[#0d57bf] to-[#1c7be6] text-white shadow-[0_18px_42px_rgba(10,64,148,0.22)]">
+        {/* 1. HERO BANNER — Sky Blue & Blue Electric + Smoke + Avatar Khusus Kategori */}
+        <section
+          className={`relative overflow-hidden rounded-3xl border shadow-[0_16px_40px_rgba(8,107,255,0.14)] ${bannerTheme.borderClass}`}
+          style={{ background: bannerTheme.background }}
+        >
+          {/* Layered Sky Blue & Blue Electric Smoke Wave */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 900 300"
-            className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+            viewBox="0 0 960 360"
             preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-90"
           >
+            <defs>
+              <linearGradient id={`detailSmokeA-${category.code}`} x1="10%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor={bannerTheme.smoke.highlight} stopOpacity="0" />
+                <stop offset="48%" stopColor={bannerTheme.smoke.primary} stopOpacity="0.48" />
+                <stop offset="100%" stopColor={bannerTheme.smoke.secondary} stopOpacity="0.62" />
+              </linearGradient>
+              <linearGradient id={`detailSmokeB-${category.code}`} x1="20%" y1="100%" x2="95%" y2="10%">
+                <stop offset="0%" stopColor={bannerTheme.smoke.highlight} stopOpacity="0" />
+                <stop offset="55%" stopColor={bannerTheme.smoke.highlight} stopOpacity="0.6" />
+                <stop offset="100%" stopColor={bannerTheme.smoke.primary} stopOpacity="0.42" />
+              </linearGradient>
+              <filter id={`detailSmokeBlur-${category.code}`} x="-12%" y="-12%" width="124%" height="124%">
+                <feGaussianBlur stdDeviation="14" />
+              </filter>
+            </defs>
             <path
-              d="M440 290 C580 195, 750 230, 900 170"
-              fill="none"
-              stroke="rgba(165, 224, 255, 0.75)"
-              strokeWidth="4"
+              d="M220,360 C380,270 540,320 710,195 C815,118 890,50 980,0 L980,380 L220,380 Z"
+              fill={`url(#detailSmokeA-${category.code})`}
+              filter={`url(#detailSmokeBlur-${category.code})`}
             />
-            <ellipse
-              cx="765"
-              cy="240"
-              rx="220"
-              ry="40"
+            <path
+              d="M320,360 C490,260 640,290 800,175 C875,120 930,95 980,60"
               fill="none"
-              stroke="rgba(147, 210, 255, 0.4)"
-              strokeWidth="2.5"
+              stroke={`url(#detailSmokeB-${category.code})`}
+              strokeWidth="26"
+              strokeLinecap="round"
+              filter={`url(#detailSmokeBlur-${category.code})`}
+            />
+            <path
+              d="M440,360 C590,295 720,235 860,210 C920,200 955,165 980,140"
+              fill="none"
+              stroke={bannerTheme.smoke.highlight}
+              strokeOpacity="0.52"
+              strokeWidth="12"
+              strokeLinecap="round"
+              filter={`url(#detailSmokeBlur-${category.code})`}
             />
           </svg>
 
-          <div className="relative grid items-center gap-6 px-6 pt-7 sm:px-10 sm:pt-9 lg:grid-cols-[1.25fr_0.75fr] lg:gap-4 lg:py-0">
-            <div className="z-10 pb-2 lg:py-9">
-              <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-                {category.name}
+          <div className="relative z-10 grid items-end gap-6 px-6 pt-6 sm:px-9 sm:pt-8 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,0.68fr)] lg:gap-4 lg:pt-0">
+            {/* LEFT: Rich Informative Content */}
+            <div className="pb-2 lg:py-8">
+              <p className={`text-[11.5px] font-extrabold uppercase tracking-[0.08em] ${bannerTheme.kickerClass}`}>
+                Mentoring 1-on-1{meta.focusLabel ? ` • ${meta.focusLabel}` : ""}
+              </p>
+
+              <h1 className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-[#072B61] sm:text-[2rem] lg:text-[2.25rem]">
+                <span className="relative inline-block pb-1.5">
+                  {category.name}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 240 12"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute -bottom-0.5 left-0 h-[7px] w-full"
+                  >
+                    <path
+                      d="M 2,8 C 72,3 168,2 238,7"
+                      stroke={bannerTheme.accentHex}
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
               </h1>
-              <p className="mt-2.5 max-w-xl text-sm leading-6 text-sky-100 sm:text-base">
+
+              <p className="mt-2.5 max-w-2xl text-[13.5px] font-medium leading-[1.6] text-[#284470] sm:text-[14.5px]">
                 {category.description || meta.tagline}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold">
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/20 px-3.5 py-2 text-white">
-                  <Clock className="h-4 w-4 text-sky-200" aria-hidden="true" />
-                  Durasi {category.durationMinutes} Menit
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-slate-950/20 px-3.5 py-2 text-white">
-                  <ShieldCheck className="h-4 w-4 text-sky-200" aria-hidden="true" />
-                  Jaminan Refund H-6 Jam
-                </span>
+              {/* Key Focus Highlights */}
+              {bannerHighlights.length > 0 && (
+                <ul className="mt-3.5 grid gap-1.5 sm:grid-cols-3 sm:gap-2">
+                  {bannerHighlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 rounded-xl border border-sky-200/75 bg-white/80 px-3 py-2 text-[11.5px] font-semibold leading-4 text-[#092B70] backdrop-blur-xs"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#086BFF]"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Action Buttons (No arrow icons) */}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href="#pilih-mentor-jadwal"
+                  className={`inline-flex min-h-[42px] items-center justify-center rounded-full px-5 text-[13px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#086BFF] ${bannerTheme.ctaClass}`}
+                >
+                  Pilih Mentor &amp; Jadwal
+                </a>
                 <Link
                   href="/mentoring"
-                  className="inline-flex items-center rounded-xl border border-white/40 bg-white/10 px-3.5 py-2 text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-sky-200 bg-white/95 px-5 text-[13px] font-bold text-[#072B61] shadow-[0_4px_12px_rgba(14,116,214,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:text-[#086BFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#086BFF]"
                 >
                   Lihat Semua Layanan
                 </Link>
               </div>
             </div>
 
-            <div className="relative flex items-end justify-center lg:h-full lg:justify-end">
+            {/* RIGHT: Category-Specific Uncropped 3D Avatar */}
+            <div className="relative flex h-[230px] w-full items-end justify-center sm:h-[265px] lg:h-[315px] lg:justify-end">
               <Image
                 src={bannerSrc}
                 alt={`Mentor ${category.name} BakatKita`}
-                width={380}
-                height={340}
+                width={420}
+                height={420}
                 priority
-                className="h-[210px] w-auto select-none object-contain object-bottom sm:h-[250px] lg:h-[275px]"
+                sizes="(max-width: 1024px) 260px, 340px"
+                className="h-full w-auto max-w-full select-none object-contain object-bottom drop-shadow-[0_14px_26px_rgba(7,43,97,0.22)]"
               />
             </div>
           </div>
@@ -228,7 +339,7 @@ export default function MentoringCategoryDetailView({
         </section>
 
         {/* 4. PEMILIHAN MENTOR TERVERIFIKASI & JADWAL (WIB) */}
-        <section className="grid gap-6 lg:grid-cols-2">
+        <section id="pilih-mentor-jadwal" className="scroll-mt-24 grid gap-6 lg:grid-cols-2">
           {/* Card Kiri: Pilih Mentor */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_24px_rgba(16,43,85,0.04)]">
             <h2 className="text-base font-extrabold text-public-navy sm:text-lg">

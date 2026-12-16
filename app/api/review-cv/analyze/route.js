@@ -12,6 +12,8 @@ import {
   validateUploadFileMetadata,
 } from "@/lib/security/upload-validation";
 
+export const maxDuration = 60;
+
 const MAX_CV_BYTES = 5 * 1024 * 1024;
 
 const respond = (body, status = 200) =>

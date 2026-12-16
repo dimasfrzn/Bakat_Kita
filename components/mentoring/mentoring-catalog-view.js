@@ -3,28 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Briefcase,
   CheckCircle2,
-  Clock,
-  FileCheck2,
-  FolderGit2,
-  MessageSquareText,
   ShieldCheck,
   UserCheck,
   Wallet,
 } from "lucide-react";
-import { formatIdr } from "@/components/mentoring/mentoring-status-badge";
-import {
-  CATEGORY_DETAILS_MAP,
-  categoryCodeToSlug,
-} from "@/lib/mentoring/mentoring-category-meta";
-
-const CATEGORY_ICONS = {
-  CAREER_CONSULTATION: Briefcase,
-  PROJECT_MENTORING: FolderGit2,
-  HUMAN_CV_REVIEW: FileCheck2,
-  INTERVIEW_PREP: MessageSquareText,
-};
+import MentoringPricingCard from "@/components/mentoring/mentoring-pricing-card";
+import { CATEGORY_DETAILS_MAP } from "@/lib/mentoring/mentoring-category-meta";
 
 const HANGING_BENEFITS = [
   {
@@ -324,45 +309,27 @@ export default function MentoringCatalogView({
             </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {initialCategories.map((cat) => {
-              const Icon = CATEGORY_ICONS[cat.code] || Briefcase;
-              const slug = categoryCodeToSlug(cat.code);
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {initialCategories.map((cat, index) => {
               const meta = CATEGORY_DETAILS_MAP[cat.code];
 
               return (
-                <Link
-                  key={cat.code}
-                  href={`/mentoring/${encodeURIComponent(slug)}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_4px_14px_rgba(16,43,85,0.04)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#105fbe] hover:bg-[#f8fbff] hover:shadow-[0_18px_36px_rgba(16,95,190,0.14)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#105fbe]"
-                >
-                  <div>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-[#105fbe] transition-colors duration-300 group-hover:bg-[#105fbe] group-hover:text-white">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-4 text-base font-extrabold text-public-navy transition-colors duration-300 group-hover:text-[#105fbe]">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-5 text-slate-600">
-                      {meta?.tagline || cat.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="inline-flex items-center gap-1 font-medium text-slate-500">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        {cat.durationMinutes} Menit
-                      </span>
-                      <span className="text-sm font-extrabold text-[#105fbe]">
-                        {formatIdr(cat.priceIdr)}
-                      </span>
-                    </div>
-                    <span className="inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-sky-50 px-3 text-xs font-extrabold text-[#105fbe] transition-colors duration-300 group-hover:bg-[#105fbe] group-hover:text-white">
-                      Lihat Detail &amp; Pilih Jadwal
+                <div key={cat.code} className="relative h-full">
+                  <MentoringPricingCard
+                    category={cat}
+                    description={meta?.tagline || cat.description}
+                    index={index}
+                    idPrefix="mentoring-page"
+                  />
+                  {index < initialCategories.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-3 top-1/2 z-20 hidden h-5 w-5 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-white shadow-[0_2px_10px_rgba(8,107,255,0.28)] lg:flex"
+                    >
+                      <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#38BDF8] to-[#086BFF] shadow-[0_0_8px_rgba(8,107,255,0.65)]" />
                     </span>
-                  </div>
-                </Link>
+                  )}
+                </div>
               );
             })}
           </div>

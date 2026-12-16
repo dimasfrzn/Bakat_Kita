@@ -22,7 +22,9 @@ export default function HomeFaq({ items }) {
           <div
             key={item.id}
             className={`overflow-hidden rounded-2xl border bg-white transition-colors duration-200 ${
-              isOpen ? "border-sky-200 shadow-[0_10px_26px_rgba(16,43,85,.07)]" : "border-slate-200 shadow-xs"
+              isOpen
+                ? "border-sky-200 shadow-[0_12px_28px_rgba(16,43,85,0.08)]"
+                : "border-slate-200/90 shadow-xs"
             }`}
           >
             <h3>
@@ -32,7 +34,7 @@ export default function HomeFaq({ items }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId((prev) => (prev === item.id ? null : item.id))}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-public-navy transition hover:bg-sky-50/60"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-public-navy transition hover:bg-sky-50/60 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-public-royal"
               >
                 <span>{item.question}</span>
                 <span

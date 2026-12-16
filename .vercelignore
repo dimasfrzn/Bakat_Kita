@@ -1,0 +1,15 @@
+# Keep Vercel CLI deployments lean and free of local/non-runtime files
+video-phkm-2027
+docs
+artifacts
+storage
+tests
+bakat_kita_dump.sql
+audit-report.json
+PRD.md
+BAKATKITA_PROGRAM_TEMPLATE_V2.xlsx
+traceability-audit*.csv
+traceability-audit.md
+.env
+.env.local
+.env.*.local

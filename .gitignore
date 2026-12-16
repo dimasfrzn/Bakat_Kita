@@ -50,3 +50,8 @@ next-env.d.ts
 
 # Local QA screenshots and generated artifacts
 /artifacts/
+
+# Local database dumps, audit outputs, and video production workspace
+/bakat_kita_dump.sql
+/audit-report.json
+/video-phkm-2027/

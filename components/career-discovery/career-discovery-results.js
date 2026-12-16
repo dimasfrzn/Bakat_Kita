@@ -224,36 +224,90 @@ export default function CareerDiscoveryResults({
           {/* HERO BANNER HASIL */}
           <section
             aria-labelledby="results-hero-title"
-            className="rounded-2xl border border-sky-100 bg-gradient-to-r from-[#eef5ff] via-[#f4f8ff] to-[#e6f0ff] shadow-[0_4px_16px_rgba(15,23,42,0.04)]"
+            className="relative overflow-hidden rounded-[26px] border border-white/85 shadow-[0_18px_46px_rgba(14,116,214,0.12)] sm:rounded-[30px]"
+            style={{
+              background:
+                "linear-gradient(108deg, #F5FAFF 0%, #FFFFFF 36%, #E3F3FF 67%, #B8E3FF 100%)",
+            }}
           >
-            <div className="grid items-end gap-4 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-              <div className="self-center p-6 sm:py-7 sm:pl-7 sm:pr-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-semibold text-brand shadow-2xs">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+              <div
+                className="absolute right-[6%] top-[6%] h-[240px] w-[240px] rounded-full blur-3xl sm:h-[300px] sm:w-[300px]"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(125,211,252,0.58) 0%, rgba(56,189,248,0.22) 50%, transparent 74%)",
+                }}
+              />
+              <svg
+                viewBox="0 0 1200 380"
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full"
+              >
+                <defs>
+                  <linearGradient id="cdResWaveBack" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#93D5FF" stopOpacity="0.18" />
+                    <stop offset="55%" stopColor="#7DD3FC" stopOpacity="0.34" />
+                    <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.48" />
+                  </linearGradient>
+                  <linearGradient id="cdResWaveMid" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.2" />
+                    <stop offset="48%" stopColor="#7DD3FC" stopOpacity="0.42" />
+                    <stop offset="100%" stopColor="#2589FF" stopOpacity="0.52" />
+                  </linearGradient>
+                  <linearGradient id="cdResWaveRightSwoosh" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="#1D7AFC" stopOpacity="0.78" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 610,380 C 760,340 880,255 1015,215 C 1095,192 1155,155 1200,115 L 1200,380 Z"
+                  fill="url(#cdResWaveRightSwoosh)"
+                />
+                <path
+                  d="M 110,380 C 290,345 435,280 595,285 C 745,290 830,350 970,330 C 1075,315 1145,260 1200,225 L 1200,380 Z"
+                  fill="url(#cdResWaveBack)"
+                />
+                <path
+                  d="M 240,380 C 415,355 520,295 660,305 C 795,315 895,372 1045,355 C 1120,346 1165,320 1200,298 L 1200,380 Z"
+                  fill="url(#cdResWaveMid)"
+                />
+                <path
+                  d="M 240,380 C 415,355 520,295 660,305 C 795,315 895,372 1045,355 C 1120,346 1165,320 1200,298"
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.72)"
+                  strokeWidth="2.2"
+                />
+              </svg>
+            </div>
+
+            <div className="relative z-10 grid items-end gap-4 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+              <div className="self-center p-6 sm:py-7 sm:pl-8 sm:pr-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-white/90 px-3.5 py-1 text-xs font-bold text-[#086BFF] shadow-[0_4px_14px_rgba(14,116,214,0.1)]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   Career Discovery
                 </span>
 
                 <h1
                   id="results-hero-title"
-                  className="mt-3.5 text-2xl font-bold leading-tight tracking-tight text-ink sm:text-[1.75rem]"
+                  className="mt-3.5 text-2xl font-extrabold leading-tight tracking-tight text-[#092B70] sm:text-[1.75rem]"
                 >
                   Asesmen Berhasil Diselesaikan!
                 </h1>
 
-                <p className="mt-2 text-sm leading-6 text-body">
+                <p className="mt-2 text-sm font-medium leading-6 text-[#4A638D]">
                   Terima kasih telah menyelesaikan seluruh {questionsCount} pertanyaan. Berikut adalah hasil analisis minat karier untukmu.
                 </p>
               </div>
 
               <div className="flex items-end justify-center px-4 pt-2 sm:justify-end sm:px-6 sm:pt-4">
                 <Image
-                  src="/images/hero-landing-page/hero-berhasil.png"
-                  alt="Ilustrasi Asesmen Berhasil Diselesaikan"
-                  width={800}
-                  height={500}
+                  src="/images/career-discovery/ava.png"
+                  alt="Avatar BakatKita Career Discovery"
+                  width={1312}
+                  height={1199}
                   priority
                   sizes="(max-width: 640px) 100vw, 42vw"
-                  className="h-auto max-h-[220px] w-auto max-w-full object-contain object-bottom sm:max-h-[240px]"
+                  className="h-auto max-h-[220px] w-auto max-w-full select-none object-contain object-bottom drop-shadow-[0_14px_28px_rgba(9,43,112,0.18)] sm:max-h-[240px]"
                 />
               </div>
             </div>

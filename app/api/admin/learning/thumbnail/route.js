@@ -1,9 +1,12 @@
-import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { logAdminAudit } from "@/lib/admin/audit-service";
+import {
+  deleteStoredFile,
+  uploadStoredFile,
+} from "@/lib/storage/blob-storage";
 import {
   parseBoundedFormData,
   validateUploadFileMetadata,
@@ -85,13 +88,16 @@ export async function POST(request) {
   }
 
   const fileName = `prog-${randomUUID()}.${detected.ext}`;
-  const fullPath = path.join(THUMB_DIR, fileName);
 
-  let fileWritten = false;
+  let uploaded = null;
   try {
-    await fs.mkdir(THUMB_DIR, { recursive: true });
-    await fs.writeFile(fullPath, buffer);
-    fileWritten = true;
+    uploaded = await uploadStoredFile({
+      namespace: "program-thumbnails",
+      fileName,
+      buffer,
+      contentType: detected.mimeType,
+      localDir: THUMB_DIR,
+    });
     const url = `/api/programs/thumbnail/${fileName}`;
 
     await logAdminAudit({
@@ -99,13 +105,24 @@ export async function POST(request) {
       action: "ADMIN_PROGRAM_THUMBNAIL_UPLOAD",
       module: "PROGRAMS",
       targetType: "FILE",
-      after: { fileName, mimeType: detected.mimeType, sizeBytes: buffer.length, url },
+      after: {
+        fileName,
+        mimeType: detected.mimeType,
+        sizeBytes: buffer.length,
+        url,
+        storageDriver: uploaded.driver,
+      },
     });
 
     return respond({ success: true, data: { url, mimeType: detected.mimeType } }, 201);
   } catch (error) {
-    if (fileWritten) {
-      await fs.unlink(fullPath).catch(() => {});
+    if (uploaded) {
+      await deleteStoredFile({
+        namespace: "program-thumbnails",
+        fileName,
+        url: uploaded.url,
+        localDir: THUMB_DIR,
+      });
     }
     console.error("[admin.learning.thumbnail] failed", error?.code || error?.name || "Error");
     return respond({ success: false, message: "Gambar thumbnail gagal disimpan." }, 500);

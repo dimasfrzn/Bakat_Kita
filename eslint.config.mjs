@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Non-application assets, docs, and local storage:
+    "docs/**",
+    "video-phkm-2027/**",
+    "artifacts/**",
+    "storage/**",
   ]),
 ]);
 
