@@ -1,6 +1,14 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Crown, ShoppingBag, Tag, Wallet } from "lucide-react";
+import {
+  AlertTriangle,
+  CalendarClock,
+  CheckCircle2,
+  Crown,
+  FileText,
+  ShoppingBag,
+  Wallet,
+} from "lucide-react";
 import { formatIdr } from "@/components/admin/finance/finance-formatters";
 
 export default function AdminFinanceKpiStrip({ summary = {} }) {
@@ -23,6 +31,22 @@ export default function AdminFinanceKpiStrip({ summary = {} }) {
       span: "lg:col-span-2",
     },
     {
+      label: "Pendapatan Review CV AI",
+      value: formatIdr(s.cvReviewRevenueIdr),
+      sub: `${s.cvReviewPaidCount ?? 0} order PAID`,
+      icon: FileText,
+      tone: "bg-violet-100 text-violet-700",
+      span: "lg:col-span-2",
+    },
+    {
+      label: "Pendapatan Mentoring 1-on-1",
+      value: formatIdr(s.mentoringRevenueIdr),
+      sub: `${s.mentoringPaidCount ?? 0} order PAID`,
+      icon: CalendarClock,
+      tone: "bg-teal-100 text-teal-700",
+      span: "lg:col-span-2",
+    },
+    {
       label: "Subscription Aktif",
       value: String(s.activeSubscriptions ?? 0),
       sub: "Peserta berlangganan",
@@ -31,20 +55,12 @@ export default function AdminFinanceKpiStrip({ summary = {} }) {
       span: "lg:col-span-2",
     },
     {
-      label: "Kupon Aktif",
-      value: String(s.activeCoupons ?? 0),
-      sub: "Promo tersedia",
-      icon: Tag,
-      tone: "bg-cyan-100 text-[#0e8f89]",
-      span: "sm:col-span-1 lg:col-span-3",
-    },
-    {
-      label: "Perlu Rekonsiliasi",
-      value: String(s.anomalyCount ?? 0),
-      sub: (s.anomalyCount ?? 0) === 0 ? "Semua tersinkronisasi" : "Order PAID belum aktif",
+      label: "Kupon & Rekonsiliasi",
+      value: `${s.activeCoupons ?? 0} Kupon · ${s.anomalyCount ?? 0} Anomali`,
+      sub: (s.anomalyCount ?? 0) === 0 ? "Semua order tersinkronisasi" : "Order PAID perlu rekonsiliasi",
       icon: (s.anomalyCount ?? 0) === 0 ? CheckCircle2 : AlertTriangle,
       tone: (s.anomalyCount ?? 0) === 0 ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700",
-      span: "sm:col-span-2 lg:col-span-3",
+      span: "lg:col-span-2",
     },
   ];
 

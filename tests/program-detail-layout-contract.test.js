@@ -22,7 +22,7 @@ test("Program Detail keeps the reference section order and shared public header/
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.match(rendered, /lg:grid-cols-\[minmax\(0,1\.45fr\)_minmax\(330px,\.85fr\)\]/);
-  assert.match(rendered, /md:grid-cols-\[minmax\(0,1\.1fr\)_minmax\(220px,\.9fr\)\]/);
+  assert.match(rendered, /<ProgramImage[\s\S]*?object-cover object-center/);
 });
 
 test("recommendations distinguish empty data from query failure and retain catalog link", () => {

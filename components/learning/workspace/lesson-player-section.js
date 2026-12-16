@@ -8,6 +8,57 @@ import {
 } from "lucide-react";
 import LessonDiscussionPanel from "@/components/learning/lesson-discussion-panel";
 
+function resolveVideoEmbedUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith("/")) return null;
+
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+
+  // YouTube (watch, shorts, embed, youtu.be)
+  if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+    let videoId = parsed.searchParams.get("v");
+    if (!videoId) {
+      const match = /^\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{6,})/.exec(parsed.pathname);
+      if (match) videoId = match[1];
+    }
+    if (videoId && /^[a-zA-Z0-9_-]{6,}$/.test(videoId)) {
+      return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+    }
+  }
+  if (host === "youtu.be") {
+    const videoId = parsed.pathname.replace(/^\/+/, "").split("/")[0];
+    if (videoId && /^[a-zA-Z0-9_-]{6,}$/.test(videoId)) {
+      return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+    }
+  }
+
+  // Vimeo
+  if (host === "vimeo.com" || host === "player.vimeo.com") {
+    const match = /\/(?:video\/)?(\d+)/.exec(parsed.pathname);
+    if (match) {
+      return `https://player.vimeo.com/video/${match[1]}`;
+    }
+  }
+
+  // Google Drive
+  if (host === "drive.google.com") {
+    const match = /\/file\/d\/([a-zA-Z0-9_-]+)/.exec(parsed.pathname);
+    if (match) {
+      return `https://drive.google.com/file/d/${match[1]}/preview`;
+    }
+  }
+
+  return null;
+}
+
 export default function LessonPlayerSection({
   programId,
   activeStage,
@@ -17,12 +68,17 @@ export default function LessonPlayerSection({
   prevLesson,
   nextLesson,
   isStageQuizUnlocked,
+  hasStageQuiz = true,
+  isStageCompleted = false,
+  allStageLessonsCompleted = false,
+  stageCompleting = false,
   completingLessonId,
   lessonTab,
   fallbackVideoSrc,
   onSelectLesson,
   onCompleteLesson,
   onSelectQuiz,
+  onMarkStageComplete,
   onChangeLessonTab,
 }) {
   if (!isCurrentLessonAccessible) {
@@ -40,19 +96,33 @@ export default function LessonPlayerSection({
     );
   }
 
+  const embedUrl = resolveVideoEmbedUrl(activeLesson.videoUrl);
+
   return (
     <div className="space-y-4">
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-black">
-        <video
-          key={activeLesson.id}
-          controls
-          controlsList="nodownload"
-          disablePictureInPicture
-          onContextMenu={(e) => e.preventDefault()}
-          preload="metadata"
-          className="aspect-video w-full"
-          src={activeLesson.videoUrl || fallbackVideoSrc}
-        />
+        {embedUrl ? (
+          <iframe
+            key={activeLesson.id}
+            src={embedUrl}
+            title={activeLesson.title || "Video Pembelajaran"}
+            className="aspect-video w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <video
+            key={activeLesson.id}
+            controls
+            controlsList="nodownload"
+            disablePictureInPicture
+            onContextMenu={(e) => e.preventDefault()}
+            preload="metadata"
+            className="aspect-video w-full"
+            src={activeLesson.videoUrl || fallbackVideoSrc}
+          />
+        )}
       </div>
 
       {/* Bar Aksi & Navigasi Utama (Tepat di Bawah Video) */}
@@ -109,6 +179,20 @@ export default function LessonPlayerSection({
             >
               <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
               Kerjakan Quiz
+            </button>
+          ) : !hasStageQuiz && allStageLessonsCompleted && !isStageCompleted && onMarkStageComplete ? (
+            <button
+              type="button"
+              onClick={onMarkStageComplete}
+              disabled={stageCompleting}
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-5 text-xs font-bold text-white shadow-2xs transition hover:bg-emerald-700 disabled:opacity-60 sm:text-sm"
+            >
+              {stageCompleting ? (
+                <LoaderCircle className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+              ) : (
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              Selesaikan Topik
             </button>
           ) : null}
         </div>

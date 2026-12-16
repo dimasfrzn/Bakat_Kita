@@ -98,33 +98,44 @@ function ReviewerAvatar({ label, index }) {
   );
 }
 
-function ProgramHighlights({ program }) {
+function ProgramHighlights({ program, darkSurface = false }) {
+  const itemClass = darkSurface
+    ? "flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-white backdrop-blur-md"
+    : "flex items-center gap-3";
+  const iconClass = darkSurface
+    ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 text-sky-200"
+    : "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-[#105fbe]";
+
   return (
     <div className="mt-5">
       <h2 className="sr-only">Akan Didapatkan</h2>
-      <ul className="grid gap-x-6 gap-y-3 text-sm font-medium text-slate-700 sm:grid-cols-2">
-        <li className="flex items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-[#105fbe]">
+      <ul
+        className={`grid gap-3 text-sm font-medium sm:grid-cols-2 ${
+          darkSurface ? "text-white" : "gap-x-6 text-slate-700"
+        }`}
+      >
+        <li className={itemClass}>
+          <span className={iconClass}>
             <BookOpen className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{program.program.stats.moduleCount} Topik Pembelajaran</span>
         </li>
         {program.hasProject && (
-          <li className="flex items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-[#105fbe]">
+          <li className={itemClass}>
+            <span className={iconClass}>
               <Code2 className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>Proyek Praktik</span>
           </li>
         )}
-        <li className="flex items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-[#105fbe]">
+        <li className={itemClass}>
+          <span className={iconClass}>
             <FileText className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{program.program.stats.materialCount} Materi Pembelajaran</span>
         </li>
-        <li className="flex items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-[#105fbe]">
+        <li className={itemClass}>
+          <span className={iconClass}>
             <Award className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>Sertifikat Penyelesaian</span>
@@ -303,53 +314,50 @@ export default function ProgramDetail({
 
         {/* HERO + KURIKULUM PROGRAM */}
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(330px,.85fr)]">
-          <section className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-white via-[#f4f9ff] to-[#dff0ff] shadow-[0_12px_34px_rgba(16,43,85,.07)]">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 600 400"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 text-[#cbe4ff]/55"
-            >
-              <path
-                fill="currentColor"
-                d="M190,0 C310,95 250,245 430,295 C520,320 570,355 600,385 L600,0 Z"
+          <section className="relative overflow-hidden rounded-3xl border border-slate-900/15 bg-[#071836] shadow-[0_18px_44px_rgba(7,24,54,.22)]">
+            {/* Background Thumbnail Program Full-Bleed */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+              <ProgramImage
+                src={details.image}
+                alt={`Ilustrasi ${details.name}`}
+                priority
+                sizes="(max-width: 1024px) 100vw, 760px"
+                className="scale-[1.03] object-cover object-center"
               />
-              <path
-                fill="currentColor"
-                fillOpacity="0.45"
-                d="M270,400 C360,310 470,330 600,220 L600,400 Z"
-              />
-            </svg>
-            <div className="relative z-10 grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1.1fr)_minmax(220px,.9fr)] lg:pr-5">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#05122b]/95 via-[#091f47]/88 to-[#0c295c]/74 backdrop-blur-[1.5px]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#040e22]/85 via-transparent to-[#05122b]/45" />
+            </div>
+
+            <div className="relative z-10 flex flex-col justify-between p-6 sm:p-8">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/90 bg-sky-50 px-3 py-1 text-xs font-bold text-[#105fbe] shadow-2xs">
-                    <Monitor className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                    <Monitor className="h-3.5 w-3.5 shrink-0 text-sky-200" aria-hidden="true" />
                     {program.careerPath?.name || "Program Belajar"}
                   </span>
                   {isHeroEnrolled ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 shadow-2xs">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/40 bg-emerald-500/25 px-3 py-1 text-xs font-bold text-emerald-100 backdrop-blur-md">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                       Program Aktif
                     </span>
                   ) : (
-                    <span className="inline-flex rounded-full bg-sky-100 px-3 py-1 text-xs font-extrabold text-public-navy">
+                    <span className="inline-flex rounded-full border border-amber-300/40 bg-amber-400/20 px-3 py-1 text-xs font-extrabold text-amber-100 backdrop-blur-md">
                       {price}
                     </span>
                   )}
                 </div>
 
-                <h1 className="mt-3.5 text-2xl font-extrabold leading-[1.15] tracking-tight text-public-navy sm:text-[32px]">
+                <h1 className="mt-4 text-2xl font-extrabold leading-[1.18] tracking-tight text-white drop-shadow-xs sm:text-[32px]">
                   {details.name}
                 </h1>
 
                 {details.description && (
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-100/90">
                     {details.description}
                   </p>
                 )}
 
-                <ProgramHighlights program={program} />
+                <ProgramHighlights program={program} darkSurface />
 
                 <ProgramEnrollmentAction
                   programId={details.id}
@@ -357,22 +365,13 @@ export default function ProgramDetail({
                   learningHref={nextLearningHref}
                   completedCount={heroCompletedCount}
                   showInlineStatusBadge={false}
+                  darkSurface
                   priceIdr={details.priceIdr}
                   currency={details.currency}
                   isAuthenticated={isAuthenticated}
                   isRoleAllowed={isRoleAllowed}
                   onOpenCheckout={() => setCheckoutModalOpen(true)}
                   refreshTrigger={enrollmentRefreshKey}
-                />
-              </div>
-
-              <div className="relative mx-auto aspect-[1.12] w-full max-w-[380px] sm:max-w-[420px] md:max-w-none">
-                <ProgramImage
-                  src={details.image}
-                  alt={`Ilustrasi ${details.name}`}
-                  priority
-                  sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-contain object-center md:object-right"
                 />
               </div>
             </div>

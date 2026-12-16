@@ -14,6 +14,7 @@ export default function ProgramEnrollmentAction({
   learningHref = "/learning",
   completedCount = 0,
   showInlineStatusBadge = true,
+  darkSurface = false,
   priceIdr,
   currency,
   isAuthenticated,
@@ -157,7 +158,7 @@ export default function ProgramEnrollmentAction({
           >
             Daftar Sekarang
           </Link>
-          <p className="text-xs leading-5 text-slate-600">
+          <p className={`text-xs leading-5 ${darkSurface ? "text-slate-100/90" : "text-slate-600"}`}>
             Masuk terlebih dahulu untuk melanjutkan ke metode pembayaran.
           </p>
         </div>
@@ -170,7 +171,7 @@ export default function ProgramEnrollmentAction({
       )}
 
       {isAuthenticated && isRoleAllowed && status === "checking" && (
-        <p role="status" className="inline-flex min-h-12 items-center gap-2 text-sm text-slate-600">
+        <p role="status" className={`inline-flex min-h-12 items-center gap-2 text-sm ${darkSurface ? "text-slate-100" : "text-slate-600"}`}>
           <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
           Memeriksa status pendaftaran...
         </p>
@@ -260,7 +261,7 @@ export default function ProgramEnrollmentAction({
               Daftar Sekarang
             </Link>
           )}
-          <span className="text-xs text-slate-600">
+          <span className={`text-xs ${darkSurface ? "text-slate-100/90" : "text-slate-600"}`}>
             Pembayaran mendukung Virtual Account &amp; E-Wallet.
           </span>
         </div>

@@ -12,7 +12,7 @@ export default function AccountTransactionsTab({ transactions = [] }) {
           Riwayat Transaksi
         </h2>
         <p className="mt-0.5 text-sm text-slate-600">
-          Seluruh transaksi pembelian program satuan dan paket berlanggananmu.
+          Seluruh transaksi pembelian program satuan, langganan, Review CV AI, dan Mentoring 1-on-1.
         </p>
       </div>
 

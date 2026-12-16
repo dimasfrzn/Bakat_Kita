@@ -76,8 +76,8 @@ export default function StageQuizSection({
               }`}
             >
               {quizEvaluation.passed
-                ? "Quiz Lulus (≥ 75)"
-                : "Belum Mencapai Nilai Kelulusan (< 75)"}
+                ? `Quiz Lulus (≥ ${quizEvaluation.passingScore ?? 75})`
+                : `Belum Mencapai Nilai Kelulusan (< ${quizEvaluation.passingScore ?? 75})`}
             </span>
             <h2 className="mt-2 text-2xl font-extrabold text-public-navy">
               Nilai Akhir: {quizEvaluation.score} / 100
@@ -227,7 +227,9 @@ export default function StageQuizSection({
           <div className="rounded-2xl border border-sky-100 bg-[#f4f9ff] p-4 text-xs leading-5 text-slate-700 sm:text-sm">
             Jawab seluruh <strong>{quizData.questionCount} soal</strong> pilihan ganda di
             bawah ini. Nilai kelulusan minimal adalah{" "}
-            <strong>{quizData.passingScore}</strong> (minimal 4 jawaban benar).
+            <strong>{quizData.passingScore}</strong> (minimal{" "}
+            {Math.ceil(((quizData.passingScore || 75) / 100) * (quizData.questionCount || 1))}{" "}
+            jawaban benar).
           </div>
 
           {quizData.questions.map((q) => (

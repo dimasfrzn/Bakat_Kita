@@ -262,7 +262,9 @@ export default function ProgramLessonWorkspace({
     if (!details?.id || !activeStage?.id || !quizData?.questions?.length || quizSubmitting) return;
     const unanswered = quizData.questions.some((q) => !quizAnswers[q.id]);
     if (unanswered) {
-      setActionError("Harap jawab seluruh 5 soal quiz sebelum mengirim jawaban.");
+      setActionError(
+        `Harap jawab seluruh ${quizData.questions.length} soal quiz sebelum mengirim jawaban.`
+      );
       return;
     }
 
@@ -590,12 +592,17 @@ export default function ProgramLessonWorkspace({
                   prevLesson={prevLesson}
                   nextLesson={nextLesson}
                   isStageQuizUnlocked={isStageQuizUnlocked}
+                  hasStageQuiz={activeStageState?.hasQuiz !== false}
+                  isStageCompleted={isStageCompleted}
+                  allStageLessonsCompleted={Boolean(activeStageState?.allLessonsCompleted)}
+                  stageCompleting={stageCompleting}
                   completingLessonId={completingLessonId}
                   lessonTab={lessonTab}
                   fallbackVideoSrc={FALLBACK_VIDEO_SRC}
                   onSelectLesson={handleSelectLesson}
                   onCompleteLesson={handleCompleteSingleLesson}
                   onSelectQuiz={handleSelectQuiz}
+                  onMarkStageComplete={handleMarkStageComplete}
                   onChangeLessonTab={setLessonTab}
                 />
               )}

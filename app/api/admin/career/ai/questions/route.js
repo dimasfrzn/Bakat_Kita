@@ -48,9 +48,13 @@ export async function POST(request) {
     }
     return NextResponse.json({ success: true, questions: result.questions });
   } catch (err) {
-    console.error("[api.admin.career.ai.questions.POST]", err?.code || err?.name || "Error");
+    const message =
+      err instanceof Error && err.message && err.message.length <= 240
+        ? err.message
+        : "Gagal menghasilkan soal dari AI.";
+    console.error("[api.admin.career.ai.questions.POST]", err?.code || err?.name || "Error", err?.message || "");
     return NextResponse.json(
-      { success: false, message: "Gagal menghasilkan soal dari AI." },
+      { success: false, message },
       { status: 500 }
     );
   }
