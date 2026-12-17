@@ -297,6 +297,14 @@ function formatPlanEquivalent(plan) {
   return `${quotaText} · Masa aktif ${plan.durationDays} hari`;
 }
 
+function formatPlanQuotaShort(plan, fallbackText) {
+  if (!plan) return fallbackText;
+  if (plan.quotaLimit && Number(plan.quotaLimit) > 0) {
+    return `${plan.quotaLimit}x Review`;
+  }
+  return "Unlimited (Fair-Use)";
+}
+
 function buildDisplayPlans(initialPlans) {
   if (!Array.isArray(initialPlans) || initialPlans.length === 0) {
     return DEFAULT_REVIEW_CV_PLANS;
@@ -317,6 +325,8 @@ function buildDisplayPlans(initialPlans) {
       id: slug,
       slug,
       duration: plan.name || fallback?.duration || slug,
+      durationDays: Number(plan.durationDays || 30),
+      quotaLimit: plan.quotaLimit ?? null,
       subtitle: "Paket Review CV AI",
       priceTopLabel: "Sekali Bayar",
       offerPrice: `Rp ${priceIdr.toLocaleString("id-ID")}`,
@@ -335,6 +345,33 @@ export default function ReviewCvLandingView({ initialPlans = [] }) {
   const [openFaqId, setOpenFaqId] = useState("cara-kerja");
   const [selectedPlan, setSelectedPlan] = useState(null);
   const plans = buildDisplayPlans(initialPlans);
+  const starterPlan = plans.find((p) => p.slug === "starter") || plans[0];
+  const professionalPlan = plans.find((p) => p.slug === "professional") || plans[1];
+  const ultimatePlan = plans.find((p) => p.slug === "ultimate") || plans[2];
+
+  const starterQuota = formatPlanQuotaShort(starterPlan, "2x Review");
+  const proQuota = formatPlanQuotaShort(professionalPlan, "5x Review");
+  const ultQuota = formatPlanQuotaShort(ultimatePlan, "Unlimited (Fair-Use)");
+
+  const starterDays = starterPlan?.durationDays ? `${starterPlan.durationDays} Hari` : "30 Hari";
+  const proDays = professionalPlan?.durationDays ? `${professionalPlan.durationDays} Hari` : "60 Hari";
+  const ultDays = ultimatePlan?.durationDays ? `${ultimatePlan.durationDays} Hari` : "90 Hari";
+
+  const dynamicComparisonRows = [
+    {
+      feature: "Kuota Review CV",
+      starter: starterQuota,
+      professional: proQuota,
+      ultimate: ultQuota,
+    },
+    {
+      feature: "Masa Aktif Subscription",
+      starter: starterDays,
+      professional: proDays,
+      ultimate: ultDays,
+    },
+    ...COMPARISON_ROWS.slice(2),
+  ];
 
   return (
     <main className="bg-gradient-to-b from-[#eef6ff] via-[#f7fbff] to-white text-public-navy">
@@ -806,32 +843,36 @@ export default function ReviewCvLandingView({ initialPlans = [] }) {
                       Fitur
                     </th>
                     <th className="rounded-tl-2xl bg-sky-50/70 px-4 py-3.5 text-center">
-                      <span className="block text-sm font-extrabold text-[#072B61]">Starter</span>
+                      <span className="block text-sm font-extrabold text-[#072B61]">
+                        {starterPlan?.duration || "Starter"}
+                      </span>
                       <span className="text-[11px] font-semibold text-slate-500">
-                        2x Review · 30 Hari
+                        {starterQuota} · {starterDays}
                       </span>
                     </th>
                     <th className="relative border-t-2 border-[#086BFF] bg-gradient-to-b from-[#E5F2FF] to-[#F2F8FF] px-4 py-3.5 text-center">
                       <span className="mb-1 inline-block rounded-full bg-[#086BFF] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
-                        Rekomendasi
+                        {professionalPlan?.badge || "Rekomendasi"}
                       </span>
                       <span className="block text-sm font-extrabold text-[#086BFF]">
-                        Professional
+                        {professionalPlan?.duration || "Professional"}
                       </span>
                       <span className="text-[11px] font-semibold text-[#3E5680]">
-                        5x Review · 60 Hari
+                        {proQuota} · {proDays}
                       </span>
                     </th>
                     <th className="rounded-tr-2xl bg-teal-50/75 px-4 py-3.5 text-center">
-                      <span className="block text-sm font-extrabold text-teal-800">Ultimate</span>
+                      <span className="block text-sm font-extrabold text-teal-800">
+                        {ultimatePlan?.duration || "Ultimate"}
+                      </span>
                       <span className="text-[11px] font-semibold text-slate-500">
-                        Unlimited · 90 Hari
+                        {ultQuota === "Unlimited (Fair-Use)" ? "Unlimited" : ultQuota} · {ultDays}
                       </span>
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {COMPARISON_ROWS.map((row) => (
+                  {dynamicComparisonRows.map((row) => (
                     <tr
                       key={row.feature}
                       className="transition-colors duration-150 hover:bg-sky-50/55"
