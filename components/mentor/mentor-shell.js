@@ -114,26 +114,35 @@ export default function MentorShell({ mentorProfile, children }) {
         </nav>
       </div>
 
-      <div className="rounded-2xl border border-sky-100 bg-sky-50/70 p-3.5 text-xs">
-        <p className="font-extrabold text-public-navy">Status Verifikasi</p>
-        <p className="mt-1 flex items-center gap-1.5 font-bold">
-          <span
-            className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
-              verificationStatus === "VERIFIED"
-                ? "bg-emerald-100 text-emerald-800"
-                : verificationStatus === "REJECTED"
-                  ? "bg-rose-100 text-rose-800"
-                  : "bg-amber-100 text-amber-800"
-            }`}
-          >
-            {verificationStatus}
-          </span>
-        </p>
-        <p className="mt-1.5 text-[11px] leading-4 text-slate-600">
-          {verificationStatus === "VERIFIED"
-            ? "Anda aktif menilai submission dan mengelola rubrik."
-            : "Menunggu verifikasi Admin sebelum menilai project."}
-        </p>
+      <div className="space-y-2.5">
+        <Link
+          href="/"
+          onClick={() => setMobileOpen(false)}
+          className="flex min-h-10 w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 transition hover:border-sky-300 hover:text-[#105fbe] sm:hidden"
+        >
+          Lihat Website
+        </Link>
+        <div className="rounded-2xl border border-sky-100 bg-sky-50/70 p-3.5 text-xs">
+          <p className="font-extrabold text-public-navy">Status Verifikasi</p>
+          <p className="mt-1 flex items-center gap-1.5 font-bold">
+            <span
+              className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
+                verificationStatus === "VERIFIED"
+                  ? "bg-emerald-100 text-emerald-800"
+                  : verificationStatus === "REJECTED"
+                    ? "bg-rose-100 text-rose-800"
+                    : "bg-amber-100 text-amber-800"
+              }`}
+            >
+              {verificationStatus}
+            </span>
+          </p>
+          <p className="mt-1.5 text-[11px] leading-4 text-slate-600">
+            {verificationStatus === "VERIFIED"
+              ? "Anda aktif menilai submission dan mengelola rubrik."
+              : "Menunggu verifikasi Admin sebelum menilai project."}
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -152,12 +161,12 @@ export default function MentorShell({ mentorProfile, children }) {
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 border-r border-slate-200 bg-white shadow-2xl">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-r border-slate-200 bg-white shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Tutup menu mentor"
-              className="absolute right-3 top-4 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+              className="absolute right-3 top-4 z-10 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
             >
               <X className="h-5 w-5" />
             </button>
@@ -169,20 +178,20 @@ export default function MentorShell({ mentorProfile, children }) {
       {/* Main Content */}
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 flex min-h-[70px] items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu mentor"
-              className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden"
+              className="shrink-0 rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#105fbe]">
+            <div className="min-w-0">
+              <p className="truncate text-[10px] font-extrabold uppercase tracking-wider text-[#105fbe]">
                 Area Mentor BakatKita
               </p>
-              <h1 className="text-base font-extrabold text-public-navy sm:text-lg">
+              <h1 className="truncate text-base font-extrabold text-public-navy sm:text-lg">
                 {pageTitle}
               </h1>
             </div>

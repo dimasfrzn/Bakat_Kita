@@ -22,54 +22,6 @@ const AVATAR_TONES = [
   "bg-sky-700 text-white",
 ];
 
-const DUMMY_REVIEWS_PREVIEW = {
-  averageRating: 4.8,
-  reviewCount: 128,
-  distribution: { 5: 100, 4: 19, 3: 6, 2: 2, 1: 1 },
-  items: [
-    {
-      id: 1,
-      reviewerLabel: "Rizky Pratama",
-      rating: 5,
-      createdAt: "2026-11-12T08:00:00.000Z",
-      comment:
-        "Materi sangat jelas dan mudah dipahami, cocok banget untuk pemula. Pembelajarannya runtut dengan contoh praktik yang relevan.",
-    },
-    {
-      id: 2,
-      reviewerLabel: "Aulia Rahma",
-      rating: 5,
-      createdAt: "2026-11-26T09:30:00.000Z",
-      comment:
-        "Programnya bagus dan terstruktur. Banyak praktik bertahap sehingga konsepnya jauh lebih mudah dimengerti.",
-    },
-    {
-      id: 3,
-      reviewerLabel: "Dimas Saputra",
-      rating: 5,
-      createdAt: "2026-11-25T14:15:00.000Z",
-      comment:
-        "Cocok untuk yang baru mulai belajar di bidang ini. Materinya lengkap, fokus ke inti, dan tidak bertele-tele.",
-    },
-    {
-      id: 4,
-      reviewerLabel: "Andi Pratama",
-      rating: 4,
-      createdAt: "2026-11-28T10:00:00.000Z",
-      comment:
-        "Penjelasan studi kasusnya membantu memahami alur kerja nyata dari awal sampai akhir.",
-    },
-    {
-      id: 5,
-      reviewerLabel: "Budi Santoso",
-      rating: 3,
-      createdAt: "2026-11-29T11:20:00.000Z",
-      comment:
-        "Cukup baik untuk pengenalan dasar, akan lebih bagus lagi jika latihan tambahannya diperbanyak.",
-    },
-  ],
-};
-
 function StarText({ rating }) {
   const value = Number.isFinite(Number(rating)) ? Math.min(5, Math.max(0, Math.round(Number(rating)))) : 0;
   return (
@@ -276,18 +228,15 @@ export default function ProgramDetail({
   }
 
   const hasRealReviews = details.stats.reviewCount > 0;
-  const displayReviewCount = hasRealReviews ? details.stats.reviewCount : DUMMY_REVIEWS_PREVIEW.reviewCount;
-  const displayAverage = hasRealReviews ? details.stats.averageRating : DUMMY_REVIEWS_PREVIEW.averageRating;
+  const displayReviewCount = hasRealReviews ? details.stats.reviewCount : 0;
+  const displayAverage = hasRealReviews ? details.stats.averageRating : 0;
   const displayDistribution = hasRealReviews
     ? program.ratingDistribution || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
-    : DUMMY_REVIEWS_PREVIEW.distribution;
-  const featuredDummyReviews = [...DUMMY_REVIEWS_PREVIEW.items]
-    .sort((a, b) => b.rating - a.rating || new Date(b.createdAt) - new Date(a.createdAt))
-    .slice(0, 2);
-  const displayReviews = hasRealReviews ? program.reviews.slice(0, 2) : featuredDummyReviews;
+    : { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const displayReviews = hasRealReviews ? program.reviews.slice(0, 2) : [];
   const formattedAverage =
-    displayAverage === null || displayAverage === undefined
-      ? null
+    !hasRealReviews || displayAverage === null || displayAverage === undefined
+      ? "0,0"
       : Number(displayAverage).toLocaleString("id-ID", {
           minimumFractionDigits: 1,
           maximumFractionDigits: 1,
@@ -425,7 +374,7 @@ export default function ProgramDetail({
             <p className="mt-1 text-sm text-slate-600">
               {hasRealReviews
                 ? "Ulasan terverifikasi dari peserta yang telah menyelesaikan program 100% dan mengklaim sertifikat."
-                : "Pratinjau tampilan ulasan peserta. Ulasan asli hanya dapat dikirim peserta setelah menuntaskan program 100% dan mengklaim sertifikat."}
+                : "Ulasan terverifikasi akan tampil otomatis setelah peserta menuntaskan program 100% dan mengklaim sertifikat."}
             </p>
           </div>
 
@@ -473,48 +422,64 @@ export default function ProgramDetail({
               <p className="mt-4 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-5 text-slate-600">
                 {hasRealReviews
                   ? "Lihat seluruh ulasan peserta yang telah menyelesaikan program."
-                  : "Pratinjau ulasan. Ulasan asli tampil otomatis setelah peserta tuntas 100% dan klaim sertifikat."}
+                  : "Belum ada ulasan terverifikasi untuk program ini."}
               </p>
 
-              <button
-                type="button"
-                onClick={() => setReviewsModalOpen(true)}
-                className="mt-3.5 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-[#105fbe] px-4 text-sm font-bold text-white shadow-xs transition hover:bg-[#0b4f9c] active:scale-[0.99]"
-              >
-                Lihat Semua Ulasan
-              </button>
+              {hasRealReviews && (
+                <button
+                  type="button"
+                  onClick={() => setReviewsModalOpen(true)}
+                  className="mt-3.5 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-[#105fbe] px-4 text-sm font-bold text-white shadow-xs transition hover:bg-[#0b4f9c] active:scale-[0.99]"
+                >
+                  Lihat Semua Ulasan
+                </button>
+              )}
             </aside>
 
-            <ul className="space-y-3">
-              {displayReviews.map((review, index) => (
-                <li
-                  key={`${review.createdAt}-${index}`}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_20px_rgba(16,43,85,.035)]"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <ReviewerAvatar label={review.reviewerLabel} index={index} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-public-navy">{review.reviewerLabel}</p>
-                        {review.createdAt && (
-                          <time className="text-xs text-slate-500" dateTime={review.createdAt}>
-                            {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(
-                              new Date(review.createdAt)
-                            )}
-                          </time>
-                        )}
+            {hasRealReviews ? (
+              <ul className="space-y-3">
+                {displayReviews.map((review, index) => (
+                  <li
+                    key={`${review.createdAt}-${index}`}
+                    className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_20px_rgba(16,43,85,.035)]"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <ReviewerAvatar label={review.reviewerLabel} index={index} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-sm font-bold text-public-navy">{review.reviewerLabel}</p>
+                          {review.createdAt && (
+                            <time className="text-xs text-slate-500" dateTime={review.createdAt}>
+                              {new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(
+                                new Date(review.createdAt)
+                              )}
+                            </time>
+                          )}
+                        </div>
+                        <div className="mt-1">
+                          <StarText rating={review.rating} />
+                        </div>
+                        <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-slate-700">
+                          {review.comment}
+                        </p>
                       </div>
-                      <div className="mt-1">
-                        <StarText rating={review.rating} />
-                      </div>
-                      <p className="mt-2 whitespace-pre-line break-words text-sm leading-6 text-slate-700">
-                        {review.comment}
-                      </p>
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#105fbe]">
+                  <Star className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-base font-bold text-public-navy">
+                  Belum ada ulasan peserta
+                </h3>
+                <p className="mt-1.5 max-w-md text-sm leading-6 text-slate-600">
+                  Jadilah salah satu peserta pertama yang menyelesaikan program ini 100%, mengklaim sertifikat, dan membagikan pengalaman belajarmu.
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -571,7 +536,7 @@ export default function ProgramDetail({
         averageRating={displayAverage}
         totalReviews={displayReviewCount}
         distribution={displayDistribution}
-        previewFallbackReviews={DUMMY_REVIEWS_PREVIEW.items}
+        previewFallbackReviews={[]}
       />
     </main>;
 }

@@ -4,12 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
+  ArrowRight,
   CalendarDays,
   CircleCheck,
   CirclePlay,
+  Compass,
   Layers3,
+  Map,
+  Sparkles,
+  Target,
   Trophy,
   User,
+  X,
 } from "lucide-react";
 import ProgramImage from "@/components/elearning/program-image";
 
@@ -129,12 +135,48 @@ function ProgramCard({ program }) {
   );
 }
 
+const ONBOARDING_STEPS = [
+  {
+    step: "01",
+    title: "Kenali Arah Karier",
+    description: "Ikuti Career Discovery untuk menemukan jalur karier yang paling cocok.",
+    href: "/career-discovery",
+    cta: "Mulai Tes",
+    icon: Compass,
+  },
+  {
+    step: "02",
+    title: "Ukur Level Skill",
+    description: "Kerjakan Skill Assessment agar kamu tahu kekuatan dan celah skill-mu.",
+    href: "/skill-assessment",
+    cta: "Cek Skill",
+    icon: Target,
+  },
+  {
+    step: "03",
+    title: "Lihat Peta Belajar",
+    description: "Susun langkah belajarmu lewat Learning Roadmap yang terarah.",
+    href: "/roadmap",
+    cta: "Buka Roadmap",
+    icon: Map,
+  },
+  {
+    step: "04",
+    title: "Pilih Program Belajar",
+    description: "Ikuti program terstruktur untuk membangun portofolio dan sertifikat.",
+    href: "/program-belajar",
+    cta: "Lihat Katalog",
+    icon: Sparkles,
+  },
+];
+
 export default function DashboardView({
   participantName,
   userId,
   initialOverview = null,
 }) {
   const [overview, setOverview] = useState(initialOverview);
+  const [onboardingDismissed, setOnboardingDismissed] = useState(false);
   const greeting = useSyncExternalStore(
     subscribeToClock,
     getGreeting,
@@ -175,6 +217,10 @@ export default function DashboardView({
   };
   const myPrograms = overview?.myPrograms || [];
   const recentActivities = (overview?.recentActivities || []).slice(0, 3);
+  const showOnboarding =
+    !onboardingDismissed &&
+    summary.ownedProgramsCount === 0 &&
+    summary.completedProgramsCount === 0;
 
   return (
     <main className="min-h-[calc(100vh-68px)] bg-[var(--bk-secondary)] px-4 py-5 text-ink sm:px-7 sm:py-7">
@@ -365,6 +411,71 @@ export default function DashboardView({
             />
           </div>
         </section>
+
+        {/* Langkah Awal Peserta Baru */}
+        {showOnboarding && (
+          <section
+            aria-labelledby="onboarding-steps-title"
+            className="rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white via-[#f7fbff] to-[#eef6ff] p-5 shadow-sm sm:p-6"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-3 py-1 text-xs font-bold text-[#105fbe]">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  Panduan Langkah Awal
+                </p>
+                <h2
+                  id="onboarding-steps-title"
+                  className="mt-2.5 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl"
+                >
+                  Mulai Perjalanan Kariermu
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Ikuti 4 langkah singkat ini supaya proses belajarmu lebih terarah.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOnboardingDismissed(true)}
+                aria-label="Tutup panduan langkah awal"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-5 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+              {ONBOARDING_STEPS.map(({ step, title, description, href, cta, icon: StepIcon }) => (
+                <Link
+                  key={step}
+                  href={href}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-[#105fbe]/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#105fbe]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#105fbe]">
+                        <StepIcon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="text-xs font-extrabold tracking-wider text-slate-400">
+                        {step}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-base font-bold text-slate-950">
+                      {title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-slate-600">
+                      {description}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#105fbe] group-hover:underline">
+                    {cta}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Program Saya */}
         <section

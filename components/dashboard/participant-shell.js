@@ -148,18 +148,18 @@ export default function ParticipantShell({
       </Suspense>
 
       {/* SUB-BAR MENU PESERTA UNTUK MOBILE/TABLET */}
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--bk-border)] bg-white px-4 py-2.5 min-[1280px]:hidden">
+      <div className="sticky top-[76px] z-30 flex items-center justify-between gap-3 border-b border-[var(--bk-border)] bg-white/95 px-4 py-2.5 backdrop-blur-xs min-[1280px]:hidden">
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Buka menu peserta"
           aria-expanded={menuOpen}
-          className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--bk-border)] bg-white px-3 text-xs font-bold text-public-navy hover:border-[#105fbe] hover:text-[#105fbe]"
+          className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--bk-border)] bg-white px-3 text-xs font-bold text-public-navy transition hover:border-sky-600 hover:text-sky-600"
         >
           <Menu className="h-4 w-4" aria-hidden="true" />
           Menu Peserta
         </button>
-        <span className="truncate text-xs font-semibold text-slate-600">{breadcrumb}</span>
+        <span className="truncate text-xs font-bold text-slate-700">{breadcrumb}</span>
       </div>
 
       <div className="min-[1280px]:flex">
@@ -259,8 +259,17 @@ export default function ParticipantShell({
             <Navigation onNavigate={() => setMenuOpen(false)} />
             <div className="mt-auto border-t border-[var(--bk-border)] pt-4">
               <div className="mb-3 flex items-center gap-3 px-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-brand">
-                  {initials(participantName)}
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-50 text-sm font-bold text-brand">
+                  {participantAvatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={participantAvatarUrl}
+                      alt={participantName}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    initials(participantName)
+                  )}
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-ink">{participantName}</p>
@@ -274,12 +283,12 @@ export default function ParticipantShell({
                   void logout();
                 }}
                 disabled={logoutPending}
-                className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-body hover:bg-rose-50 hover:text-rose-700"
+                className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-rose-700 transition hover:bg-rose-50 disabled:opacity-60"
               >
                 {!arrowFreeLearningPage && (
                   <LogOut className="h-[18px] w-[18px]" aria-hidden="true" />
                 )}
-                Keluar
+                {logoutPending ? "Keluar…" : "Keluar"}
               </button>
             </div>
           </aside>

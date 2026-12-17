@@ -15,7 +15,7 @@ import {
 import PricingCardsGrid from "@/components/elearning/pricing-cards-grid";
 import FloatingSubscriptionCheckoutModal from "@/components/elearning/floating-subscription-checkout-modal";
 
-const REVIEW_CV_PLANS = [
+const DEFAULT_REVIEW_CV_PLANS = [
   {
     id: "starter",
     duration: "Starter",
@@ -283,9 +283,58 @@ function ComparisonCell({ value }) {
   return <span className="text-sm font-semibold text-slate-300">—</span>;
 }
 
-export default function ReviewCvLandingView() {
+const PLAN_GRADIENTS = [
+  "bg-gradient-to-br from-[#3678E8] to-[#8BB8FF]",
+  "bg-gradient-to-br from-[#104A9B] to-[#2788E8]",
+  "bg-gradient-to-br from-[#079B9B] to-[#55C9C1]",
+];
+
+function formatPlanEquivalent(plan) {
+  const quotaText =
+    plan.quotaLimit && Number(plan.quotaLimit) > 0
+      ? `${plan.quotaLimit}x Review CV`
+      : "Unlimited (Fair-Use)";
+  return `${quotaText} · Masa aktif ${plan.durationDays} hari`;
+}
+
+function buildDisplayPlans(initialPlans) {
+  if (!Array.isArray(initialPlans) || initialPlans.length === 0) {
+    return DEFAULT_REVIEW_CV_PLANS;
+  }
+
+  const fallbackBySlug = new Map(DEFAULT_REVIEW_CV_PLANS.map((item) => [item.id, item]));
+
+  return initialPlans.map((plan, index) => {
+    const slug = String(plan.slug || plan.id);
+    const fallback = fallbackBySlug.get(slug);
+    const priceIdr = Number(plan.priceIdr || 0);
+    const features =
+      Array.isArray(plan.features) && plan.features.length > 0
+        ? plan.features
+        : fallback?.features || [];
+
+    return {
+      id: slug,
+      slug,
+      duration: plan.name || fallback?.duration || slug,
+      subtitle: "Paket Review CV AI",
+      priceTopLabel: "Sekali Bayar",
+      offerPrice: `Rp ${priceIdr.toLocaleString("id-ID")}`,
+      effectivePriceIdr: priceIdr,
+      equivalent: formatPlanEquivalent(plan),
+      featured: Boolean(plan.isFeatured),
+      badge: plan.badgeText || null,
+      headerGradientClass:
+        fallback?.headerGradientClass || PLAN_GRADIENTS[index % PLAN_GRADIENTS.length],
+      features,
+    };
+  });
+}
+
+export default function ReviewCvLandingView({ initialPlans = [] }) {
   const [openFaqId, setOpenFaqId] = useState("cara-kerja");
   const [selectedPlan, setSelectedPlan] = useState(null);
+  const plans = buildDisplayPlans(initialPlans);
 
   return (
     <main className="bg-gradient-to-b from-[#eef6ff] via-[#f7fbff] to-white text-public-navy">
@@ -727,7 +776,7 @@ export default function ReviewCvLandingView() {
         eyebrow="Paket Berlangganan"
         title="Pilih Paket Review CV AI Sesuai Kebutuhanmu"
         subtitle="Tingkatkan peluang kariermu dengan paket analisis CV yang fleksibel, kuota terukur, dan terpisah dari langganan Program Belajar."
-        plans={REVIEW_CV_PLANS}
+        plans={plans}
         defaultFeaturedId="professional"
         onPlanSelect={(plan) => setSelectedPlan(plan)}
       />

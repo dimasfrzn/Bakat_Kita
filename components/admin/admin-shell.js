@@ -90,7 +90,9 @@ export default function AdminShell({ adminUser, children }) {
                 ? "Kelola Mentoring"
                 : pathname.startsWith("/admin/certificates")
                 ? "Sertifikat & Moderasi Ulasan"
-                : pathname.startsWith("/admin/analytics")
+                : pathname.startsWith("/admin/discussions")
+                  ? "Moderasi Diskusi"
+                  : pathname.startsWith("/admin/analytics")
                   ? "Analitik & Laporan"
                   : pathname.startsWith("/admin/settings")
                     ? "Pengaturan Sistem & Pengumuman"
@@ -185,7 +187,14 @@ export default function AdminShell({ adminUser, children }) {
         ))}
       </nav>
 
-      <div className="border-t border-slate-200 p-4">
+      <div className="space-y-2.5 border-t border-slate-200 p-4">
+        <Link
+          href="/"
+          onClick={() => setSidebarOpen(false)}
+          className="flex min-h-10 w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-700 transition hover:border-[#105fbe] hover:text-[#105fbe] sm:hidden"
+        >
+          Lihat Website
+        </Link>
         <div className="flex items-center gap-2.5 rounded-2xl bg-sky-50/80 px-3.5 py-3 text-xs text-public-navy">
           <ShieldCheck className="h-4 w-4 shrink-0 text-[#105fbe]" aria-hidden="true" />
           <div className="min-w-0">
@@ -220,20 +229,20 @@ export default function AdminShell({ adminUser, children }) {
       {/* Main Column */}
       <div className="flex min-h-screen flex-col lg:pl-64 print:pl-0">
         <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8 print:hidden">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Buka navigasi admin"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-public-navy hover:border-[#105fbe] hover:text-[#105fbe] lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-public-navy hover:border-[#105fbe] hover:text-[#105fbe] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[.12em] text-[#105fbe]">
+            <div className="min-w-0">
+              <p className="truncate text-[11px] font-bold uppercase tracking-[.12em] text-[#105fbe]">
                 Area Admin BakatKita
               </p>
-              <h1 className="text-base font-extrabold text-public-navy sm:text-lg">{pageTitle}</h1>
+              <h1 className="truncate text-base font-extrabold text-public-navy sm:text-lg">{pageTitle}</h1>
             </div>
           </div>
 
