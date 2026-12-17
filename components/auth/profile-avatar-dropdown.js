@@ -81,7 +81,7 @@ export default function ProfileAvatarDropdown({
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`Menu akun ${name}`}
-        className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-slate-200/85 text-sm font-bold text-slate-800 transition hover:bg-sky-100 hover:text-[#105fbe] hover:ring-2 hover:ring-[#105fbe]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-public-royal"
+        className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-sky-100 to-blue-100 text-sm font-bold text-[#005CE6] ring-1 ring-sky-200/80 transition hover:from-sky-200/80 hover:to-blue-200/80 hover:ring-2 hover:ring-[#0A98FF]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
       >
         {avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element

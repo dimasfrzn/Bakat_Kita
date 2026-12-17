@@ -16,10 +16,10 @@ import ProgramReviewsModal from "@/components/elearning/program-reviews-modal";
 import { formatProgramPrice } from "@/lib/programs/format-price";
 
 const AVATAR_TONES = [
-  "bg-slate-600 text-white",
-  "bg-teal-600 text-white",
-  "bg-indigo-600 text-white",
-  "bg-sky-700 text-white",
+  "bg-gradient-to-br from-sky-100 to-blue-100 text-[#005CE6] ring-1 ring-sky-200/80",
+  "bg-gradient-to-br from-teal-50 to-cyan-100 text-teal-700 ring-1 ring-teal-200/80",
+  "bg-gradient-to-br from-indigo-50 to-sky-100 text-indigo-700 ring-1 ring-indigo-200/80",
+  "bg-gradient-to-br from-cyan-50 to-blue-100 text-sky-700 ring-1 ring-sky-200/80",
 ];
 
 function StarText({ rating }) {
