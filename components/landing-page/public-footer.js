@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Heart } from "lucide-react";
 
 const PRODUCT_LINKS = [
   ["Career Discovery", "/career-discovery"],
@@ -183,8 +184,11 @@ export default function PublicFooter() {
 
       <div className="border-t border-[#CBD5E1]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-[#475569] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <span>© 2026 BakatKita. Hak cipta dilindungi.</span>
-          <span className="text-[#64748B]">Belajar hari ini, melangkah lebih siap.</span>
+          <span>Copyright © 2026 Universitas Mercu Buana · v2.1.1</span>
+          <span className="inline-flex items-center gap-1.5 text-[#64748B]">
+            <Heart className="h-3.5 w-3.5 text-pink-500" aria-hidden="true" />
+            <span>Crafted By Team Talentra.</span>
+          </span>
         </div>
       </div>
     </footer>
