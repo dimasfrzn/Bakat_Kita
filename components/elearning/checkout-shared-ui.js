@@ -386,7 +386,7 @@ export function PaymentInstructionPanel({
                 <button
                   type="button"
                   onClick={() => onCopyVa(order.vaNumber)}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#105fbe] px-3.5 text-xs font-bold text-white transition hover:bg-[#0b4f9c]"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] px-3.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(0,115,255,0.22)] transition hover:brightness-95"
                 >
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   {copiedVa ? "Tersalin!" : "Salin"}
@@ -409,7 +409,7 @@ export function PaymentInstructionPanel({
                         onClick={() => onChangeGuideTab(idx)}
                         className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                           activeGuideTab === idx
-                            ? "bg-[#105fbe] text-white"
+                            ? "bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] text-white shadow-2xs"
                             : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                         }`}
                       >
@@ -631,7 +631,7 @@ export function PaymentSuccessCard({
         </Link>
         <Link
           href={primaryHref}
-          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#105fbe] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#0b4f9c]"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] px-4 text-sm font-bold text-white shadow-[0_8px_22px_rgba(0,115,255,0.28)] transition hover:brightness-95"
         >
           {primaryLabel}
         </Link>
