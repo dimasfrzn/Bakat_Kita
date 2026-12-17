@@ -186,7 +186,7 @@ export default function HomeCareerExplorer({ items = [] }) {
           <div className="mt-6 flex flex-wrap gap-3 pt-1">
             <Link
               href={`/career-paths?path=${encodeURIComponent(active.slug)}`}
-              className="home-cta-primary inline-flex min-h-11 items-center justify-center rounded-xl bg-[#105fbe] px-5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(16,95,190,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-public-royal"
+              className="home-cta-primary inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] px-5 text-sm font-bold text-white shadow-[0_8px_22px_rgba(0,115,255,0.28)] transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
             >
               Lihat Peta Karier
             </Link>

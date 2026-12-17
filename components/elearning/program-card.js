@@ -78,7 +78,7 @@ export default function ProgramCard({ program, layout = "grid" }) {
             <span className="text-sm font-extrabold text-public-navy">
               {formatProgramPrice(program.priceIdr, program.currency)}
             </span>
-            <span className="inline-flex items-center justify-center rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-bold text-[#105fbe] transition group-hover:border-[#105fbe] group-hover:bg-[#105fbe] group-hover:text-white">
+            <span className="inline-flex items-center justify-center rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-bold text-[#005CE6] transition group-hover:border-transparent group-hover:bg-gradient-to-br group-hover:from-[#00D2FF] group-hover:via-[#0A98FF] group-hover:to-[#005CE6] group-hover:text-white group-hover:shadow-[0_4px_14px_rgba(0,115,255,0.24)]">
               Lihat Program
             </span>
           </div>

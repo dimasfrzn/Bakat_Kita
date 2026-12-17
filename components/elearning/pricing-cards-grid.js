@@ -132,8 +132,8 @@ export default function PricingCardsGrid({
                         href={plan.ctaHref}
                         className={`mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl border px-4 text-sm font-bold transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-public-royal ${
                           isElevated
-                            ? "border-transparent bg-[#105fbe] text-white shadow-[0_8px_18px_rgba(16,95,190,0.28)] hover:bg-[#0b4f9c]"
-                            : "border-[#105fbe] bg-white text-[#105fbe] hover:bg-sky-50"
+                            ? "border-transparent bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] text-white shadow-[0_8px_22px_rgba(0,115,255,0.28)] hover:brightness-95"
+                            : "border-[#0A98FF] bg-white text-[#005CE6] hover:bg-sky-50"
                         }`}
                       >
                         {plan.ctaLabel || "Mulai Berlangganan"}
@@ -144,8 +144,8 @@ export default function PricingCardsGrid({
                         onClick={() => onPlanSelect?.(plan)}
                         className={`mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-xl border px-4 text-sm font-bold transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-public-royal ${
                           isElevated
-                            ? "border-transparent bg-[#105fbe] text-white shadow-[0_8px_18px_rgba(16,95,190,0.28)] hover:bg-[#0b4f9c]"
-                            : "border-[#105fbe] bg-white text-[#105fbe] hover:bg-sky-50"
+                            ? "border-transparent bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] text-white shadow-[0_8px_22px_rgba(0,115,255,0.28)] hover:brightness-95"
+                            : "border-[#0A98FF] bg-white text-[#005CE6] hover:bg-sky-50"
                         }`}
                       >
                         {plan.ctaLabel || "Mulai Berlangganan"}

@@ -306,7 +306,7 @@ function FloatingCheckoutModalContent({
                   type="button"
                   onClick={handlePayNow}
                   disabled={submitting}
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#105fbe] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#0b4f9c] active:scale-[0.99] disabled:opacity-60"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] px-5 text-sm font-bold text-white shadow-[0_8px_22px_rgba(0,115,255,0.28)] transition hover:brightness-95 active:scale-[0.99] disabled:opacity-60"
                 >
                   {submitting && (
                     <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
