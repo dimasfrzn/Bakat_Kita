@@ -418,6 +418,12 @@ export default function SkillGapView({ careerPaths = [], initialCareerPathId = "
                       Belum ada hasil Skill Assessment yang selesai untuk Career Path{" "}
                       <strong className="text-ink">{data.careerPath.name}</strong>. Selesaikan assessment untuk melihat jumlah kesenjangan dan prioritas belajar.
                     </p>
+                    <Link
+                      href="/skill-assessment"
+                      className="mt-4 inline-flex min-h-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#00D2FF] via-[#0A98FF] to-[#005CE6] px-4 text-xs font-bold text-white shadow-[0_6px_18px_rgba(0,115,255,0.24)] transition hover:brightness-95"
+                    >
+                      Mulai Skill Assessment
+                    </Link>
                   </div>
                 ) : gapSkills.length === 0 ? (
                   <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-900">
