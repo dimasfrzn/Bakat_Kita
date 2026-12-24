@@ -211,21 +211,22 @@ export default function UserMentoringSessionsView() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-extrabold text-ink">Sesi Mentoring Saya</h1>
-          <p className="text-sm text-body">
-            Pantau jadwal konsultasi, link meeting, catatan sesi, pembatalan H-6, dan status refund.
-          </p>
+    <main className="min-h-[calc(100vh-68px)] bg-[var(--bk-secondary)] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center">
+          <div className="min-w-0">
+            <h1 className="text-xl font-extrabold text-ink sm:text-2xl">Sesi Mentoring Saya</h1>
+            <p className="mt-1 text-sm leading-6 text-body">
+              Pantau jadwal konsultasi, link meeting, catatan sesi, pembatalan H-6, dan status refund.
+            </p>
+          </div>
+          <Link
+            href="/mentoring"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#105fbe] px-4 text-xs font-bold text-white transition hover:bg-[#0b4f9c]"
+          >
+            Pesan Sesi Baru
+          </Link>
         </div>
-        <Link
-          href="/mentoring"
-          className="inline-flex min-h-10 items-center rounded-xl bg-[#105fbe] px-4 text-xs font-bold text-white hover:bg-[#0b4f9c]"
-        >
-          Pesan Sesi Baru
-        </Link>
-      </div>
 
       {feedback.message && (
         <div
@@ -239,13 +240,13 @@ export default function UserMentoringSessionsView() {
         </div>
       )}
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {USER_FILTER_TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setStatusFilter(t.id)}
-            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
               statusFilter === t.id
                 ? "bg-[#105fbe] text-white"
                 : "border border-slate-200 bg-white text-slate-700 hover:border-sky-300"
@@ -288,13 +289,13 @@ export default function UserMentoringSessionsView() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 {b.meetingUrl && (
                   <a
                     href={b.meetingUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#105fbe] hover:bg-sky-100"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-sky-50 px-3.5 py-2 text-xs font-bold text-[#105fbe] hover:bg-sky-100"
                   >
                     <ExternalLink className="h-3.5 w-3.5" /> Buka Meeting
                   </a>
@@ -304,7 +305,7 @@ export default function UserMentoringSessionsView() {
                     type="button"
                     disabled={Boolean(busyKey)}
                     onClick={() => handleResumePayment(b)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#105fbe] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0b4f9c] disabled:opacity-60"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#105fbe] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0b4f9c] disabled:opacity-60"
                   >
                     {busyKey === `pay-${b.id}` ? (
                       <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -318,7 +319,7 @@ export default function UserMentoringSessionsView() {
                   type="button"
                   disabled={Boolean(busyKey)}
                   onClick={() => handleViewDetail(b.id)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
                 >
                   {busyKey === `detail-${b.id}` ? (
                     <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -335,7 +336,7 @@ export default function UserMentoringSessionsView() {
                       setCancelTarget(b);
                       setCancelReason("");
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60"
                   >
                     <XCircle className="h-3.5 w-3.5" /> Batalkan
                   </button>
@@ -562,6 +563,7 @@ export default function UserMentoringSessionsView() {
           </div>
         </form>
       )}
-    </div>
+      </div>
+    </main>
   );
 }

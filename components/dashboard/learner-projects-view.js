@@ -169,8 +169,9 @@ export default function LearnerProjectsView({ initialData, initialProgramSlug = 
       activeItem.latestStatus === "REVISION_NEEDED");
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
+    <main className="min-h-[calc(100vh-68px)] bg-[var(--bk-secondary)] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-6">
+        {/* Header Banner */}
       <section className="rounded-3xl border border-sky-100 bg-gradient-to-r from-[#eef6ff] via-[#f5faff] to-white p-5 shadow-[0_10px_30px_rgba(16,43,85,.05)] sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -248,13 +249,13 @@ export default function LearnerProjectsView({ initialData, initialProgramSlug = 
       ) : (
         <>
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   filter === f.id
                     ? "bg-[#105fbe] text-white shadow-xs"
                     : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -665,6 +666,7 @@ export default function LearnerProjectsView({ initialData, initialProgramSlug = 
           </div>
         </>
       )}
-    </div>
+      </div>
+    </main>
   );
 }

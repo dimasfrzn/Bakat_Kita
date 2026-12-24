@@ -137,8 +137,9 @@ export default function LearnerAchievementsView({
   const achievementCount = certificates.filter((c) => c.certificate_type === "ACHIEVEMENT").length;
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-3xl border border-sky-100 bg-gradient-to-r from-[#eef6ff] via-[#f5faff] to-white p-5 shadow-[0_10px_30px_rgba(16,43,85,.05)] sm:p-6">
+    <main className="min-h-[calc(100vh-68px)] bg-[var(--bk-secondary)] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <section className="rounded-3xl border border-sky-100 bg-gradient-to-r from-[#eef6ff] via-[#f5faff] to-white p-5 shadow-[0_10px_30px_rgba(16,43,85,.05)] sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
@@ -531,6 +532,7 @@ export default function LearnerAchievementsView({
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </main>
   );
 }
