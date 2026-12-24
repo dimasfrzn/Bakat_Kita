@@ -42,8 +42,8 @@ export default function AdminSubscriptionsTab({ plans = [], orders = [], onEditP
         <div className="border-b border-slate-100 px-5 py-3.5">
           <h3 className="text-sm font-extrabold text-public-navy">Riwayat Order Subscription</h3>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[740px] border-collapse text-left text-xs">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-max border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                 <th className="px-4 py-3">Kode Order</th>

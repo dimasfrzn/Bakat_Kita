@@ -227,7 +227,7 @@ export default function AdminShell({ adminUser, children }) {
       )}
 
       {/* Main Column */}
-      <div className="flex min-h-screen flex-col lg:pl-64 print:pl-0">
+      <div className="flex min-h-screen min-w-0 flex-col lg:pl-64 print:pl-0">
         <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8 print:hidden">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
@@ -264,7 +264,7 @@ export default function AdminShell({ adminUser, children }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-5 lg:p-6">{children}</main>
+        <main className="min-w-0 flex-1 p-4 sm:p-5 lg:p-6">{children}</main>
       </div>
     </div>
   );

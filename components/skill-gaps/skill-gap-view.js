@@ -10,6 +10,16 @@ const LEVEL_BADGE_TONES = {
   Beginner: "bg-slate-100 text-slate-600",
 };
 
+function formatTargetLevelLabel(label) {
+  const raw = String(label || "").trim();
+  if (!raw) return "";
+  const parts = raw.split(/\s*[–-]\s*/).map((part) => part.trim()).filter(Boolean);
+  if (parts.length === 2 && parts[0].toLowerCase() === parts[1].toLowerCase()) {
+    return parts[0];
+  }
+  return raw;
+}
+
 function CareerPathSelector({ careerPaths, selectedId, onSelect }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
@@ -264,7 +274,7 @@ export default function SkillGapView({ careerPaths = [], initialCareerPathId = "
                 <p className="text-xs font-medium text-muted">Target Level</p>
                 {summary?.targetLevelLabel ? (
                   <span className="mt-1.5 inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    {summary.targetLevelLabel}
+                    {formatTargetLevelLabel(summary.targetLevelLabel)}
                   </span>
                 ) : (
                   <p className="mt-1 text-lg font-semibold text-slate-400">-</p>
@@ -274,17 +284,118 @@ export default function SkillGapView({ careerPaths = [], initialCareerPathId = "
           </section>
 
           {/* LAYOUT DUA KOLOM UTAMA */}
-          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:items-start">
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:items-start">
             {/* KOLOM KIRI: PERBANDINGAN KEMAMPUAN */}
             <section
               aria-labelledby="capability-comparison-title"
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(15,23,42,0.04)]"
+              className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-5"
             >
               <h2 id="capability-comparison-title" className="text-base font-bold text-ink">
                 Perbandingan Kemampuan
               </h2>
 
-              <div className="mt-4 overflow-x-auto">
+              {/* TAMPILAN MOBILE (< md): CARD LIST BERTUMPUK */}
+              <ul className="mt-4 space-y-3 md:hidden">
+                {skills.map((skill) => {
+                  const isTargetMet = skill.status === "AT_TARGET";
+                  const isGap = skill.status === "GAP";
+                  const barWidth =
+                    skill.assessmentScore !== null
+                      ? Math.min(100, Math.max(0, skill.assessmentScore))
+                      : 0;
+                  const barColor = isTargetMet
+                    ? "bg-emerald-500"
+                    : isGap
+                      ? "bg-brand"
+                      : "bg-slate-200";
+                  const currentTone = skill.assessmentLevelLabel
+                    ? LEVEL_BADGE_TONES[skill.assessmentLevelLabel] || LEVEL_BADGE_TONES.Beginner
+                    : "";
+                  const targetTone =
+                    LEVEL_BADGE_TONES[skill.targetLevelLabel] || LEVEL_BADGE_TONES.Beginner;
+
+                  return (
+                    <li
+                      key={skill.skillId}
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/40 p-3.5"
+                    >
+                      <div className="flex items-start justify-between gap-2.5">
+                        <p className="text-sm font-semibold leading-5 text-ink">
+                          {skill.skillName}
+                        </p>
+                        <div className="shrink-0">
+                          {isTargetMet ? (
+                            <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                              Terpenuhi
+                            </span>
+                          ) : isGap ? (
+                            <span className="inline-block rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                              Perlu ditingkatkan
+                            </span>
+                          ) : (
+                            <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                              Belum dinilai
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center gap-3">
+                        <div
+                          className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200/80"
+                          role="progressbar"
+                          aria-label={`Penguasaan ${skill.skillName}`}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={skill.assessmentScore ?? 0}
+                        >
+                          <div
+                            className={`h-full rounded-full transition-[width] duration-300 ${barColor}`}
+                            style={{ width: `${barWidth}%` }}
+                          />
+                        </div>
+                        <span
+                          className={`shrink-0 text-xs font-bold tabular-nums ${
+                            skill.assessmentScore !== null ? "text-ink" : "text-slate-400"
+                          }`}
+                        >
+                          {skill.assessmentScore !== null ? `${skill.assessmentScore}%` : "-"}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-200/70 pt-2.5">
+                        <div>
+                          <p className="text-[11px] font-medium text-muted">Level Saat Ini</p>
+                          <div className="mt-1">
+                            {skill.assessmentLevelLabel ? (
+                              <span
+                                className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${currentTone}`}
+                              >
+                                {skill.assessmentLevelLabel}
+                              </span>
+                            ) : (
+                              <span className="text-xs font-semibold text-slate-400">-</span>
+                            )}
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-medium text-muted">Target Level</p>
+                          <div className="mt-1">
+                            <span
+                              className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${targetTone}`}
+                            >
+                              {skill.targetLevelLabel}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* TAMPILAN DESKTOP (md: KE ATAS): TETAP TABEL */}
+              <div className="mt-4 hidden overflow-x-auto md:block">
                 <div className="min-w-[540px]">
                   <div className="grid grid-cols-[minmax(150px,1.4fr)_56px_110px_110px_130px] items-center gap-3 border-b border-slate-100 pb-2.5 text-xs font-semibold text-muted">
                     <span>Kompetensi</span>

@@ -151,24 +151,24 @@ export default function AssessmentResultsView({ attempt, onChooseOtherPath }) {
               Ringkasan Hasil
             </h2>
             <div className="mt-4 space-y-3.5 text-sm">
-              <div className="grid grid-cols-[140px_1fr] items-start gap-3">
-                <span className="inline-flex justify-center rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+              <div className="grid grid-cols-1 items-start gap-2 sm:grid-cols-[140px_1fr] sm:gap-3">
+                <span className="inline-flex w-fit justify-center rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 sm:w-auto">
                   Kompetensi Kuat
                 </span>
                 <p className="pt-0.5 font-medium text-ink">
                   {strongSkills.length > 0 ? strongSkills.join(", ") : "Belum ada kompetensi pada level Advanced"}
                 </p>
               </div>
-              <div className="grid grid-cols-[140px_1fr] items-start gap-3">
-                <span className="inline-flex justify-center rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">
+              <div className="grid grid-cols-1 items-start gap-2 sm:grid-cols-[140px_1fr] sm:gap-3">
+                <span className="inline-flex w-fit justify-center rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 sm:w-auto">
                   Perlu Ditingkatkan
                 </span>
                 <p className="pt-0.5 font-medium text-ink">
                   {improveSkills.length > 0 ? improveSkills.join(", ") : "Tidak ada"}
                 </p>
               </div>
-              <div className="grid grid-cols-[140px_1fr] items-start gap-3">
-                <span className="inline-flex justify-center rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-brand">
+              <div className="grid grid-cols-1 items-start gap-2 sm:grid-cols-[140px_1fr] sm:gap-3">
+                <span className="inline-flex w-fit justify-center rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-brand sm:w-auto">
                   Rekomendasi
                 </span>
                 <p className="pt-0.5 leading-6 text-body">{recommendationText}</p>
@@ -178,16 +178,56 @@ export default function AssessmentResultsView({ attempt, onChooseOtherPath }) {
         </div>
 
         {/* KOLOM KANAN */}
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           {/* HASIL PER KOMPETENSI */}
           <section
             aria-labelledby="competency-table-title"
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(15,23,42,0.04)]"
+            className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-5"
           >
             <h2 id="competency-table-title" className="text-base font-bold text-ink">
               Hasil per Kompetensi
             </h2>
-            <div className="mt-4 overflow-x-auto">
+
+            {/* TAMPILAN MOBILE (< md): CARD STACK */}
+            <ul className="mt-4 space-y-3 md:hidden">
+              {skillResults.map((item) => {
+                const badgeTone =
+                  LEVEL_BADGE_TONES[item.levelLabel] || LEVEL_BADGE_TONES.Beginner;
+                const barTone =
+                  LEVEL_BAR_TONES[item.levelLabel] || LEVEL_BAR_TONES.Beginner;
+                return (
+                  <li
+                    key={item.skillId}
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/40 p-3.5"
+                  >
+                    <div className="flex items-start justify-between gap-2.5">
+                      <span className="text-sm font-semibold leading-5 text-ink">
+                        {item.skillName}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeTone}`}
+                      >
+                        {item.levelLabel}
+                      </span>
+                    </div>
+                    <div className="mt-2.5 flex items-center gap-3">
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200/80">
+                        <div
+                          className={`h-full rounded-full ${barTone}`}
+                          style={{ width: `${Math.min(100, Math.max(0, item.score))}%` }}
+                        />
+                      </div>
+                      <span className="shrink-0 text-xs font-bold tabular-nums text-ink">
+                        {item.score}%
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* TAMPILAN DESKTOP (md: KE ATAS): TETAP TABEL */}
+            <div className="mt-4 hidden overflow-x-auto md:block">
               <div className="min-w-[420px]">
                 <div className="grid grid-cols-[minmax(130px,1.2fr)_56px_minmax(90px,1fr)_96px] items-center gap-3 border-b border-slate-100 pb-2.5 text-xs font-semibold text-muted">
                   <span>Kompetensi</span>

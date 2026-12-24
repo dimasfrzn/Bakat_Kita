@@ -228,8 +228,8 @@ export default function AdminEvaluationView({ initialData }) {
       {/* TAB 1: CERTIFICATES */}
       {tab === "certificates" && (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_6px_20px_rgba(16,43,85,.04)]">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] border-collapse text-left text-xs">
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-max border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
                   <th className="px-4 py-3">Kode</th>

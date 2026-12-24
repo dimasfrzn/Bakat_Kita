@@ -176,7 +176,7 @@ export default function MentorShell({ mentorProfile, children }) {
       )}
 
       {/* Main Content */}
-      <div className="lg:pl-64">
+      <div className="min-w-0 lg:pl-64">
         <header className="sticky top-0 z-20 flex min-h-[70px] items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
@@ -215,7 +215,7 @@ export default function MentorShell({ mentorProfile, children }) {
           </div>
         </header>
 
-        <main className="mx-auto max-w-7xl p-4 sm:p-6">{children}</main>
+        <main className="mx-auto min-w-0 max-w-7xl p-4 sm:p-6">{children}</main>
       </div>
     </div>
   );
