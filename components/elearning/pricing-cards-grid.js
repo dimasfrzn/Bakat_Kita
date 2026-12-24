@@ -43,7 +43,7 @@ export default function PricingCardsGrid({
                 setActivePlanId(defaultFeaturedId);
               }
             }}
-            className="mt-10 grid items-stretch gap-5 md:grid-cols-3"
+            className="mt-10 grid items-stretch gap-7 md:grid-cols-3 md:gap-5"
           >
             {plans.map((plan) => {
               const isElevated = activePlanId === plan.id;

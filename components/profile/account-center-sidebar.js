@@ -20,7 +20,7 @@ export default function AccountCenterSidebar({
   onTriggerAvatarUpload,
 }) {
   return (
-    <aside className="rounded-3xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(16,43,85,.045)]">
+    <aside className="min-w-0 w-full rounded-3xl border border-sky-100 bg-white p-4 shadow-[0_8px_24px_rgba(16,43,85,.045)] sm:p-5">
       <div className="flex flex-col items-center border-b border-slate-100 pb-5 text-center">
         <div className="relative">
           <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-sky-50 bg-sky-100 text-2xl font-extrabold text-[#105fbe] shadow-sm">
@@ -106,7 +106,7 @@ export default function AccountCenterSidebar({
 
       <nav
         aria-label="Navigasi Account Center"
-        className="mt-4 flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0"
+        className="mt-4 flex flex-wrap gap-1.5 lg:flex-col"
       >
         {visibleTabs.map((tab) => {
           const Icon = tab.icon;
@@ -116,7 +116,7 @@ export default function AccountCenterSidebar({
               key={tab.id}
               type="button"
               onClick={() => onSelectTab(tab.id)}
-              className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition ${
+              className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold transition sm:px-3.5 sm:py-2.5 sm:text-sm ${
                 active
                   ? "bg-sky-50 text-[#105fbe] ring-1 ring-sky-200/80"
                   : "text-slate-600 hover:bg-slate-50 hover:text-public-navy"

@@ -291,8 +291,8 @@ export default function AccountCenterView({ initialData, initialTab = "profil" }
   const BannerRoleIcon = isAdmin ? ShieldCheck : User;
 
   return (
-    <main className="min-h-[calc(100vh-77px)] bg-[#f4f8ff] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:items-start">
+    <main className="min-h-[calc(100vh-77px)] overflow-x-hidden bg-[#f4f8ff] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:items-start">
         {/* SIDEBAR INTERNAL ACCOUNT CENTER */}
         <AccountCenterSidebar
           avatarUrl={avatarUrl}
@@ -332,7 +332,7 @@ export default function AccountCenterView({ initialData, initialTab = "profil" }
 
             {/* Inner Surface: Crisp Ice Sky Blue (Left) → Luminous Sky Blue & Blue Electric (Right) */}
             <div
-              className="relative isolate grid min-w-0 items-center gap-4 overflow-hidden rounded-[1.72rem] px-6 pt-5 sm:grid-cols-[minmax(0,1.28fr)_minmax(215px,0.72fr)] sm:gap-5 sm:px-8 sm:pt-6"
+              className="relative isolate grid min-w-0 items-center gap-4 overflow-hidden rounded-[1.72rem] px-5 pt-5 sm:grid-cols-[minmax(0,1.28fr)_minmax(215px,0.72fr)] sm:gap-5 sm:px-8 sm:pt-6"
               style={{
                 background:
                   "linear-gradient(112deg, #F5FAFF 0%, #E7F4FF 34%, #B4E4FF 62%, #38B2FF 84%, #086BFF 100%)",
@@ -405,7 +405,7 @@ export default function AccountCenterView({ initialData, initialTab = "profil" }
               </div>
 
               {/* Left Content Zone — Clean Pill | Role, 2-Line Headline & Tight Subtitle */}
-              <div className="relative z-10 pb-5 sm:pb-6">
+              <div className="relative z-10 min-w-0 pb-3 sm:pb-6">
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-sky-200/90 bg-white/85 p-1 pr-4 shadow-[0_4px_14px_rgba(8,107,255,0.08)] backdrop-blur-md">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E0F2FE] to-[#DBEAFE] px-3 py-1 text-xs font-extrabold text-[#086BFF]">
                     <BannerRoleIcon className="h-3.5 w-3.5" aria-hidden="true" />
