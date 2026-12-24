@@ -287,7 +287,7 @@ export default function ProgramRoadmapWorkspace({
                       scroll: false,
                     });
                   }}
-                  className="min-h-8 rounded-full border border-white/30 bg-white/15 px-3 text-xs font-bold text-white outline-none backdrop-blur-xs focus-visible:ring-2 focus-visible:ring-white [&>option]:text-slate-900"
+                  className="min-h-8 max-w-full rounded-full border border-white/30 bg-white/15 px-3 text-xs font-bold text-white outline-none backdrop-blur-xs focus-visible:ring-2 focus-visible:ring-white [&>option]:text-slate-900"
                 >
                   {roadmaps.map((item) => (
                     <option key={item.programId} value={item.slug}>
@@ -383,9 +383,9 @@ export default function ProgramRoadmapWorkspace({
         </section>
 
         {/* 3. LAYOUT UTAMA DUA KOLOM (TAHAPAN BELAJAR + INFORMASI PROGRAM) */}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
           {/* KOLOM KIRI: TAHAPAN BELAJAR (MINIMALIS TANPA IKON DEKORATIF) */}
-          <section className="rounded-3xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(16,43,85,.045)] sm:p-6">
+          <section className="min-w-0 rounded-3xl border border-sky-100 bg-white p-4 shadow-[0_8px_24px_rgba(16,43,85,.045)] sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-lg font-extrabold text-public-navy sm:text-xl">
@@ -500,9 +500,9 @@ export default function ProgramRoadmapWorkspace({
                           </p>
                         </button>
 
-                        <div className="flex flex-wrap items-center gap-3 self-end sm:self-center">
-                          <div className="w-24">
-                            <p className="text-right text-[11px] font-semibold text-slate-600">
+                        <div className="flex w-full flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-3 sm:w-auto sm:justify-end sm:gap-3 sm:border-0 sm:pt-0">
+                          <div className="min-w-[84px] flex-1 sm:w-24 sm:flex-none">
+                            <p className="text-left text-[11px] font-semibold text-slate-600 sm:text-right">
                               {completedLessonsInStage}/{stageLessons.length} Lesson
                             </p>
                             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200">
@@ -515,36 +515,38 @@ export default function ProgramRoadmapWorkspace({
                             </div>
                           </div>
 
-                          {stageAction ? (
-                            <Link
-                              href={stageAction.href}
-                              className="inline-flex min-h-9 items-center justify-center rounded-xl bg-[#105fbe] px-4 text-xs font-bold text-white transition hover:bg-[#0b4f9c]"
-                            >
-                              {stageAction.label}
-                            </Link>
-                          ) : (
-                            <span className="inline-flex min-h-9 items-center rounded-xl border border-slate-200 bg-slate-100 px-3 text-xs font-semibold text-slate-500">
-                              Selesaikan Topik Sebelumnya
-                            </span>
-                          )}
-
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-label={
-                              isOpen
-                                ? `Tutup daftar materi ${stage.stageTitle}`
-                                : `Buka daftar materi ${stage.stageTitle}`
-                            }
-                            onClick={() => toggleStageAccordion(stage.stageId)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-sky-200 hover:text-[#105fbe]"
-                          >
-                            {isOpen ? (
-                              <Minus className="h-4 w-4" aria-hidden="true" />
+                          <div className="flex shrink-0 items-center gap-2">
+                            {stageAction ? (
+                              <Link
+                                href={stageAction.href}
+                                className="inline-flex min-h-9 items-center justify-center rounded-xl bg-[#105fbe] px-3.5 text-xs font-bold text-white transition hover:bg-[#0b4f9c] sm:px-4"
+                              >
+                                {stageAction.label}
+                              </Link>
                             ) : (
-                              <Plus className="h-4 w-4" aria-hidden="true" />
+                              <span className="inline-flex min-h-9 items-center rounded-xl border border-slate-200 bg-slate-100 px-3 text-xs font-semibold text-slate-500">
+                                Selesaikan Topik Sebelumnya
+                              </span>
                             )}
-                          </button>
+
+                            <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              aria-label={
+                                isOpen
+                                  ? `Tutup daftar materi ${stage.stageTitle}`
+                                  : `Buka daftar materi ${stage.stageTitle}`
+                              }
+                              onClick={() => toggleStageAccordion(stage.stageId)}
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:border-sky-200 hover:text-[#105fbe]"
+                            >
+                              {isOpen ? (
+                                <Minus className="h-4 w-4" aria-hidden="true" />
+                              ) : (
+                                <Plus className="h-4 w-4" aria-hidden="true" />
+                              )}
+                            </button>
+                          </div>
                         </div>
                       </div>
 
@@ -571,9 +573,9 @@ export default function ProgramRoadmapWorkspace({
                                 return (
                                   <li
                                     key={lesson.id}
-                                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/70 px-3.5 py-2.5 text-xs text-slate-500"
+                                    className="flex items-start justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/70 px-3.5 py-2.5 text-xs text-slate-500 sm:items-center"
                                   >
-                                    <span className="truncate font-medium">
+                                    <span className="min-w-0 flex-1 break-words font-medium sm:truncate">
                                       {lesson.order}. {lesson.title}
                                     </span>
                                     <span className="shrink-0 text-[11px] font-semibold text-slate-400">
@@ -587,9 +589,9 @@ export default function ProgramRoadmapWorkspace({
                                 <li key={lesson.id}>
                                   <Link
                                     href={lessonUrl}
-                                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-public-navy transition hover:border-[#105fbe] hover:bg-sky-50/40"
+                                    className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-public-navy transition hover:border-[#105fbe] hover:bg-sky-50/40 sm:items-center"
                                   >
-                                    <span className="truncate font-semibold">
+                                    <span className="min-w-0 flex-1 break-words font-semibold sm:truncate">
                                       {lesson.order}. {lesson.title}
                                     </span>
                                     <span
@@ -615,23 +617,23 @@ export default function ProgramRoadmapWorkspace({
                                   )}&programSlug=${encodeURIComponent(
                                     slug
                                   )}&stageId=${encodeURIComponent(stage.stageId)}&mode=quiz`}
-                                  className="flex items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 text-xs font-bold text-[#105fbe] transition hover:bg-sky-100/70"
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5 text-xs font-bold text-[#105fbe] transition hover:bg-sky-100/70"
                                 >
                                   <span>
                                     Quiz Topik {stage.stageNumber} (5 Soal · Min. 75%)
                                   </span>
-                                  <span>
+                                  <span className="shrink-0">
                                     {stage.quizPassed
                                       ? `Lulus (${stage.quizBestScore}%)`
                                       : "Kerjakan Quiz"}
                                   </span>
                                 </Link>
                               ) : (
-                                <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-100/70 px-3.5 py-2.5 text-xs font-semibold text-slate-500">
+                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-100/70 px-3.5 py-2.5 text-xs font-semibold text-slate-500">
                                   <span>
                                     Quiz Topik {stage.stageNumber} (5 Soal · Min. 75%)
                                   </span>
-                                  <span>
+                                  <span className="shrink-0">
                                     {stage.unlocked
                                       ? "Selesaikan semua lesson dulu"
                                       : "Terkunci"}
@@ -662,10 +664,10 @@ export default function ProgramRoadmapWorkspace({
                         : { label: "Terbuka", cls: "bg-sky-100 text-[#105fbe]" };
 
                 return (
-                  <div className="relative flex gap-4">
+                  <div className="relative flex gap-3 sm:gap-4">
                     <div className="flex flex-col items-center">
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold sm:h-9 sm:w-9 ${
                           pStatus === "APPROVED"
                             ? "bg-emerald-600 text-white"
                             : projectUnlocked
@@ -681,9 +683,9 @@ export default function ProgramRoadmapWorkspace({
                       </span>
                     </div>
 
-                    <article className="flex-1 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-5">
+                    <article className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-5">
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#105fbe]">
                               Tahap Akhir · Final Project
@@ -725,7 +727,7 @@ export default function ProgramRoadmapWorkspace({
           </section>
 
           {/* KOLOM KANAN: INFORMASI PROGRAM */}
-          <aside className="space-y-5">
+          <aside className="min-w-0 space-y-5">
             <section className="rounded-3xl border border-sky-100 bg-white p-5 shadow-[0_8px_24px_rgba(16,43,85,.045)]">
               <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#105fbe]">

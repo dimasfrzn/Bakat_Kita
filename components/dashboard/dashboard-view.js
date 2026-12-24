@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
-  ArrowRight,
   CalendarDays,
   CircleCheck,
   CirclePlay,
@@ -467,9 +466,8 @@ export default function DashboardView({
                       {description}
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#105fbe] group-hover:underline">
+                  <span className="mt-4 inline-flex items-center text-xs font-bold text-[#105fbe] group-hover:underline">
                     {cta}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>
               ))}

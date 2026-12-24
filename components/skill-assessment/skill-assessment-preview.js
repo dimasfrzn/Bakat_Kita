@@ -348,7 +348,7 @@ export default function SkillAssessmentPreview({
           description="Kerjakan setiap soal dengan teliti dan pilih jawaban yang paling tepat."
         />
 
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.75fr)] lg:items-start">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.75fr)] lg:items-start">
           <QuestionCard
             question={currentQuestion}
             questionNumber={currentIndex + 1}
@@ -369,7 +369,7 @@ export default function SkillAssessmentPreview({
             isLast={currentIndex === questions.length - 1}
           />
 
-          <aside className="space-y-4">
+          <aside className="min-w-0 space-y-4">
             <AssessmentTimer
               deadlineAt={attempt.deadlineAt}
               disabled={busy}

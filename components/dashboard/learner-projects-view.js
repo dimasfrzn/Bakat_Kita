@@ -266,9 +266,9 @@ export default function LearnerProjectsView({ initialData, initialProgramSlug = 
           </div>
 
           {/* 2-Column Workspace */}
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.32fr)]">
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.32fr)]">
             {/* Left: Program Project List */}
-            <div className="space-y-3">
+            <div className="min-w-0 space-y-3">
               {filteredItems.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-xs text-slate-500">
                   Tidak ada project dengan filter status tersebut.

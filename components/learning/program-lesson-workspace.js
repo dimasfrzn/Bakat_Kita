@@ -449,11 +449,11 @@ export default function ProgramLessonWorkspace({
           )}
         </nav>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
           {/* AREA BELAJAR & QUIZ UTAMA */}
-          <section className="space-y-5 rounded-3xl border border-sky-200/80 bg-white p-5 shadow-[0_10px_30px_rgba(16,43,85,.06)] sm:p-6">
+          <section className="min-w-0 space-y-5 rounded-3xl border border-sky-200/80 bg-white p-4 shadow-[0_10px_30px_rgba(16,43,85,.06)] sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[#105fbe]">
                   {activeMode === "project"
                     ? `Final Project · ${details.name}`

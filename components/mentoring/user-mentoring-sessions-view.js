@@ -269,9 +269,9 @@ export default function UserMentoringSessionsView() {
       ) : (
         <div className="space-y-3">
           {filteredBookings.map((b) => (
-            <div key={b.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div key={b.id} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-bold text-slate-500">{b.bookingCode}</p>
                   <h2 className="text-base font-extrabold text-ink">
                     {b.categoryName} • {b.mentorName}

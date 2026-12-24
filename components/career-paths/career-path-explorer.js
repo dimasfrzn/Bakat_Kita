@@ -73,9 +73,9 @@ export default function CareerPathExplorer({
           </p>
         </section>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
           {/* KOLOM KIRI: DAFTAR CAREER PATH */}
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {careerPaths.map((path) => {
               const isSelected = path.slug === selectedPath?.slug;
               return (
@@ -110,7 +110,7 @@ export default function CareerPathExplorer({
           {selectedPath && (
             <section
               aria-labelledby="selected-career-path-title"
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-7"
+              className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-7"
             >
               <h2
                 id="selected-career-path-title"

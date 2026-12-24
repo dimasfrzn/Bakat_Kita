@@ -242,7 +242,7 @@ export default function LearnerAchievementsView({
                         {isAchievement ? <Trophy className="h-3.5 w-3.5" aria-hidden="true" /> : <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />}
                         {isAchievement ? "Certificate of Achievement" : "Certificate of Completion"}
                       </span>
-                      <span className="font-mono text-xs font-bold text-slate-500">
+                      <span className="break-all font-mono text-xs font-bold text-slate-500">
                         {cert.certificate_code}
                       </span>
                     </div>
@@ -337,7 +337,7 @@ export default function LearnerAchievementsView({
                     </div>
 
                     <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3">
-                      <div className="flex items-center justify-between gap-1">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
                         <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Achievement</p>
                         <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${projectBadge.cls}`}>
                           {projectBadge.label}
